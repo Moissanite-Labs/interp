@@ -3,6 +3,16 @@
   "generator": "scripts/generate_paper_assets.py",
   "execution_mode": "CPU_ONLY_DETERMINISTIC_AGG",
   "svg_hashsalt": "transverse-interp-paper-assets-v1",
+  "plotting_environment": {
+    "pinned_requirements": "requirements-paper-assets.txt",
+    "matplotlib_version": "3.10.8",
+    "freetype_version": "2.6.1",
+    "freetype_build_type": "local",
+    "numpy_version": "2.5.5",
+    "font_family": "DejaVu Sans",
+    "svg_fonttype": "path",
+    "pdf_fonttype": 42
+  },
   "input_verdict_count": 9,
   "generated_asset_count": 12,
   "input_verdicts": {
@@ -54,8 +64,8 @@
   },
   "generated_assets": {
     "table_01_all_arms_scorecard.tex": {
-      "bytes": 2870,
-      "sha256": "a42fc1f86cc392b6fdbf4bed9ac6892c7d602fe0bb1d27b5c6fc75a14c339561"
+      "bytes": 2869,
+      "sha256": "0fc892bf5ca42e1aed3371fe26c9e00b483d4b18eee30717e771d4966734b2cb"
     },
     "table_02_formal_lean_axioms.tex": {
       "bytes": 1264,
@@ -70,37 +80,37 @@
       "sha256": "3bdbe04fbecf63f79233bd046039f7b839b9c6e5bc43ac87209d85398fbcac79"
     },
     "fig_01_superposition_vs_sae.svg": {
-      "bytes": 148333,
-      "sha256": "e1e639885504f353770e41915849b88d29c983c66be74c6fd97ed22b30086a76"
+      "bytes": 149043,
+      "sha256": "ea6f416e06f8e1a14ee663367e089ef46577619725062f03510ae6951732a14f"
     },
     "fig_01_superposition_vs_sae.pdf": {
-      "bytes": 39657,
-      "sha256": "2228e167c7d687ef621fff543d7eabaf054c259b8814c8a67a290695a76a9e85"
+      "bytes": 38171,
+      "sha256": "81cfec58cde610bb9e88c979859767ebb1e224759a6b3180bdf8b72a5953f69e"
     },
     "fig_02_real_llm_causal_and_prefix_kv.svg": {
-      "bytes": 151918,
-      "sha256": "b2b82e284d3a6d0e034adb73508ed13d37a02f50baf0e650adacc47485af409e"
+      "bytes": 154632,
+      "sha256": "df8b72081aa311e88d563fc0a3a37685b4383fa3f9c26e9f2c442a1c960e1e19"
     },
     "fig_02_real_llm_causal_and_prefix_kv.pdf": {
-      "bytes": 53171,
-      "sha256": "90955c55414f3e4b0ef79e506026ca6f7a50d08ef819402bdbbed7f6c508a199"
+      "bytes": 39344,
+      "sha256": "64228a188c48af1120def2ae7c9f477e0d6cd05d853903514fa7ce39cb0ec3c1"
     },
     "fig_03_whitened_procrustes_closure.svg": {
-      "bytes": 140606,
-      "sha256": "d503de360868154b16cb35f54d92eba1ea49616b54fef63ff60eda021378c86c"
+      "bytes": 141239,
+      "sha256": "9b7ef617e0454333ca9c2419674fee8341530d8c98734d892c53f86a88706102"
     },
     "fig_03_whitened_procrustes_closure.pdf": {
-      "bytes": 43350,
-      "sha256": "3ee75f43654e4c73a6fb1f93a1744d4d7773aac6c933d098888d95a0bddf9f8d"
+      "bytes": 36554,
+      "sha256": "56de7f15997300e204e4675909b1ed75e4f49c127b713ecf026847d0e5a8f78a"
     },
     "fig_04_simplex_polymer_and_lean_axioms.svg": {
-      "bytes": 131375,
-      "sha256": "61054e14f8cd76fbbf75f98ce5b8ed3c015b15e062fd4cdc64fe240e524ec825"
+      "bytes": 131963,
+      "sha256": "3ed15d01e96779f201424c97eb461bf2c63b17c5c283081361e11326da8e1ee3"
     },
     "fig_04_simplex_polymer_and_lean_axioms.pdf": {
-      "bytes": 48811,
-      "sha256": "bb35f1e946d6022905652c186679d763b5a9834288c8eb1c62f25af247ab8609"
+      "bytes": 36057,
+      "sha256": "cff7704974d5fcab96762fd802ad39e36bb61d04f99a60d01aa55bddc752063d"
     }
   },
-  "bundle_sha256": "5a150a1b9f29e1706dbc909687d851ef5489e05b0aab5bf8facf131b9ca693f0"
+  "bundle_sha256": "d21f1a03e7c6b097d0ce5e438fa030880c861a221d79d2ed4f74e1c38311027c"
 }

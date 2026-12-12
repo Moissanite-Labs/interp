@@ -219,6 +219,47 @@ class PaperAssetsGeneratorTests(unittest.TestCase):
                 self.gen.read_regular_bytes(sym_parent / "manifest.json")
             self.assertEqual(ctx_d.exception.code, "IO_SYMLINK_ANCESTOR")
 
+    def test_08_fig02_panel_b_measured_points_provenance_and_env_pin(self) -> None:
+        pb = self.gen.extract_fig_02_panel_b_series(self.verdicts)
+        g3_b2i = self.verdicts["platos_key"]["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["base_to_inst"]
+        g3_i2b = self.verdicts["platos_key"]["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["inst_to_base"]
+        deep_keys = ("L22", "L24", "L26", "L27")
+        deep_layers = [22, 24, 26, 27]
+
+        # Only measured validation + deep layers are plotted; no fabricated early zeros at L0/L19/other-val.
+        expected_b2i_layers = [int(g3_b2i["val_selected_layer"]), *deep_layers]
+        expected_i2b_layers = [int(g3_i2b["val_selected_layer"]), *deep_layers]
+        self.assertEqual(pb["b2i_layers"], expected_b2i_layers)
+        self.assertEqual(pb["i2b_layers"], expected_i2b_layers)
+        self.assertNotIn(0, pb["b2i_layers"])
+        self.assertNotIn(19, pb["b2i_layers"])
+        self.assertNotIn(0, pb["i2b_layers"])
+        self.assertNotIn(19, pb["i2b_layers"])
+        self.assertEqual(
+            pb["b2i_sr"],
+            [float(g3_b2i["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"])]
+            + [float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys],
+        )
+        self.assertEqual(
+            pb["b2i_pobl"],
+            [float(g3_b2i["val_layer_methods"]["oblique_pobl"]["factual_swap_top1"])]
+            + [float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["oblique_pobl_factual_swap"]) for k in deep_keys],
+        )
+        self.assertEqual(
+            pb["i2b_sr"],
+            [float(g3_i2b["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"])]
+            + [float(g3_i2b["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys],
+        )
+
+        # Manifest documents pinned plotting environment matching requirements-paper-assets.txt
+        manifest = self.gen.parse_json_strict((COMMITTED_ASSETS_DIR / "manifest.json").read_bytes(), "manifest.json")
+        pe = manifest["plotting_environment"]
+        self.assertEqual(pe["pinned_requirements"], "requirements-paper-assets.txt")
+        req_txt = (REPO_ROOT / "requirements-paper-assets.txt").read_text(encoding="utf-8")
+        self.assertIn(f"matplotlib=={pe['matplotlib_version']}", req_txt)
+        self.assertIn(f"numpy=={pe['numpy_version']}", req_txt)
+        self.assertEqual(pe["freetype_build_type"], "local")
+
 
 if __name__ == "__main__":
     unittest.main()

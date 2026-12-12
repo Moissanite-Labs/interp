@@ -17,23 +17,32 @@ inode-parity directory walks.
 from __future__ import annotations
 
 import argparse
+import atexit
 import hashlib
 import io
 import json
 import math
 import os
 from pathlib import Path
+import shutil
 import stat
 import sys
 import tempfile
 from typing import Any
 
-# Pin deterministic environment variables prior to importing Matplotlib backends.
+# Pin deterministic environment variables and isolate MPLCONFIGDIR prior to importing Matplotlib
+# so user ~/.config/matplotlib/matplotlibrc files and stale font caches cannot drift SVG/PDF bytes.
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["SOURCE_DATE_EPOCH"] = "0"
 os.environ["TZ"] = "UTC"
+os.environ["MPLBACKEND"] = "Agg"
+_ISOLATED_MPL_DIR = tempfile.mkdtemp(prefix="ti_mpl_cfg_")
+os.environ["MPLCONFIGDIR"] = _ISOLATED_MPL_DIR
+atexit.register(lambda d=_ISOLATED_MPL_DIR: shutil.rmtree(d, ignore_errors=True))
 
 import matplotlib  # noqa: E402
+import matplotlib.ft2font as _mpl_ft2font  # noqa: E402
+import numpy as _np  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -372,6 +381,8 @@ def render_table_01_all_arms_scorecard(verdicts: dict[str, dict[str, Any]]) -> s
 
     obs_fams = sum(1 for m in v3["kg31_observational_summary"].values() if m["model_pass"] is True)
     obs_tot = len(v3["kg31_observational_summary"])
+    causal_pass = sum(1 for m in v3["kg33_causal_summary"].values() if m["model_clears_paper_bar_clause"] is True)
+    causal_tot = len(v3["kg33_causal_summary"])
     g4_ioi_tdt = _fmt_f(v3["kg33_causal_summary"]["gemma4"]["ablation"]["ioi"]["comb_auc_by_method"]["tdt_oblique"], 4)
     g4_ioi_eapig = _fmt_f(v3["kg33_causal_summary"]["gemma4"]["ablation"]["ioi"]["comb_auc_by_method"]["eap_ig"], 4)
     g4_ind_tdt = _fmt_f(v3["kg33_causal_summary"]["gemma4"]["ablation"]["induction"]["comb_auc_by_method"]["tdt_oblique"], 4)
@@ -380,21 +391,28 @@ def render_table_01_all_arms_scorecard(verdicts: dict[str, dict[str, Any]]) -> s
     b2i_g3 = v3b["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["base_to_inst"]
     b2i_kl_pobl = _fmt_f(b2i_g3["mid_layers_5_22_mean"]["oblique_pobl"]["heldout_kl_mean"], 4)
     b2i_lt_val = _fmt_f(b2i_g3["val_layer_methods"]["procrustes_sr"]["combined_swap_top1"], 3)
+    b2i_val_layer = int(b2i_g3["val_selected_layer"])
     b2i_l26_self = _fmt_f(b2i_g3["self_swap_depth_profile"]["peak_factual_self_swap_top1"], 4)
+    b2i_peak_layer = int(b2i_g3["self_swap_depth_profile"]["peak_factual_self_swap_layer"])
 
     c2_gq = v3c["part_c2_crossfamily_geometry"]["gemma4_to_qwen"]
     c2_r2_wlin = _fmt_f(c2_gq["mean_28_test_r2"]["ridge_wlin"], 4)
     c2_r2_pobl = _fmt_f(c2_gq["mean_28_strict_kltm_r2"], 4)
     c2_r2_sr = _fmt_f(c2_gq["mean_28_test_r2"]["procrustes_sr"], 4)
     c2_holm_p = _fmt_f(v3c["part_c2_crossfamily_grafting"]["gemma4_to_qwen"]["oblique_vs_sr_mid_fp_swap_holm_p"], 4)
+    c2_curl_pass = len(v3c["kill_gates"]["G1_INNER_CV_CURL_STEERING"]["passing_curl_cells"])
 
     w_gq_clos = _fmt_pct(v3d["g1_whitened_procrustes_by_pair"]["gemma4_to_qwen"]["nmse_gap_closure_white"], 2)
     w_qg_clos = _fmt_pct(v3d["g1_whitened_procrustes_by_pair"]["qwen_to_gemma4"]["nmse_gap_closure_white"], 2)
     w_mean6 = _fmt_pct(v3d["kill_gates"]["G1_WHITENED_PROCRUSTES"]["mean_closure_all6_white"], 2)
     w_gi_clos = _fmt_pct(v3d["g1_whitened_procrustes_by_pair"]["gemma4_to_inkling"]["nmse_gap_closure_white"], 2)
+    w_g3_pass = len(v3d["kill_gates"]["G3_READOUT_ALIGNMENT_PREDICTOR"]["passing_combinations"])
 
     e1_shift = int(v3e["e1_summary"]["transfer_shift_pass_cnt"])
     e1_drop = int(v3e["e1_summary"]["conflict_drop_pass_cnt"])
+    e1_xf_tot = len(v3e["e1_summary"]["cross_family_transfer"])
+    e4_live_pass = int(v3e["e4_summary"]["live_helper_pass_cnt"])
+    e4_live_tot = len(v3e["e4_summary"]["live_helper_ablation"])
     e2a_s = v3e["e2_summary"]["e2a_synthetic_relu"]
     e2a_tdt_f1 = _fmt_f(e2a_s["tdt_f1"], 4)
     e2a_flops = _fmt_f(e2a_s["tdt_flop_reduction_ratio"], 1)
@@ -424,11 +442,11 @@ def render_table_01_all_arms_scorecard(verdicts: dict[str, dict[str, Any]]) -> s
         "\\midrule",
         f"\\texttt{{theory-lean}} & Lean 4.36 + \\texttt{{Dec({v1_prec})}} & {v1['novelty_tag']} & {g1_p}/{g1_t} & PASS & {v1_decls} Pure-\\texttt{{Init}} decls; $\\kappa_2^{{\\mathrm{{norm}}}}\\in\\{{-1,0,+1\\}}$; SwiGLU curl ${v1_swiglu_curl}$ & $\\beta\\to 0$ quadratic washout ({v1_wash}); tied-grad curl $0$ \\\\",
         f"\\texttt{{superposition-grokking}} & Synth ReLU/Smooth + Grok & {v2['novelty_tag']} & {g2_p}/{g2_t} & PARTIAL & $d=16,m=32$ TDT $F_1={tdt_f1}$ vs.\\ TopK SAE ${sae_f1}$ (${flop_ratio}\\times$ fewer FLOPs) & $m/d=8$ crowding ($F_1={r8_f1}$); smooth $R=2$ $F_1={gelu_r2_f1}$; Welch {welch_p}/{welch_t} \\\\",
-        f"\\texttt{{real-llm-tomography}} & 7 Real-LLM Runs & {v3['novelty_tag']} & {g3_p}/{g3_t} & PARTIAL & Observational separation in {obs_fams}/{obs_tot} families; Gemma-4 IOI AUC ${g4_ioi_tdt}$ vs.\\ ${g4_ioi_eapig}$ & Causal paper bar $0/4$ (Induction TDT ${g4_ind_tdt}$ vs.\\ EAP-IG ${g4_ind_eapig}$) \\\\",
-        f"\\texttt{{platos-key-base-instruct}} & Qwen2.5 Base$\\leftrightarrow$Inst & {v3b['novelty_tag']} & {g3b_p}/{g3b_t} & FAIL & Mid-layer held-out KL ${b2i_kl_pobl}$ ($P_{{\\mathrm{{obl}}}}$); null separation passes & $L_0\\text{{--}}L_{{19}}$ last-token swap ${b2i_lt_val}$ (prefix-KV dominates; $L_{{26}}$ self-swap ${b2i_l26_self}$) \\\\",
-        f"\\texttt{{cross-family-stitching}} & Inner-CV + Gemma$\\leftrightarrow$Qwen & {v3c['novelty_tag']} & {g3c_p}/{g3c_t} & FAIL & Gemma-4$\\to$Qwen 28-layer $R^2$: $W_{{\\mathrm{{lin}}}}={c2_r2_wlin}$, $P_{{\\mathrm{{obl}}}}={c2_r2_pobl}$ vs.\\ $sR={c2_r2_sr}$ & Inner-CV curl $0$ cells pass; $P_{{\\mathrm{{obl}}}}$ swap Holm $p={c2_holm_p}$ \\\\",
-        f"\\texttt{{whitened-platos-key}} & 6-Pair ZCA Procrustes & {v3d['novelty_tag']} & {g3d_p}/{g3d_t} & FAIL & $W_{{\\mathrm{{white}}}}$ closes {w_gq_clos}/{w_qg_clos} (Gemma$\\leftrightarrow$Qwen) and {w_mean6} 6-pair mean gap & Gemma-4$\\to$Inkling closure {w_gi_clos} ($<80\\%$); universal readout predictor $0$ pass \\\\",
-        f"\\texttt{{simplex-polymer}} & 7-Config Polymer ($E_1,E_2,E_4$) & {v3e['novelty_classification']} & {g3e_p}/{g3e_t} & PARTIAL & $c\\to r$ shift {e1_shift}/4; synth TDT $F_1={e2a_tdt_f1}$ (${e2a_flops}\\times$ FLOP cut); Had.16.3 drop {had_drop} vs.\\ {bh4_drop} & Conflict drop {e1_drop}/4; real-LLM Qwen dead-zone $+{qwen_dead_inc}$; live helper $0/3$ \\\\",
+        f"\\texttt{{real-llm-tomography}} & 7 Real-LLM Runs & {v3['novelty_tag']} & {g3_p}/{g3_t} & PARTIAL & Observational separation in {obs_fams}/{obs_tot} families; Gemma-4 IOI AUC ${g4_ioi_tdt}$ vs.\\ ${g4_ioi_eapig}$ & Causal paper bar {causal_pass}/{causal_tot} (Induction TDT ${g4_ind_tdt}$ vs.\\ EAP-IG ${g4_ind_eapig}$) \\\\",
+        f"\\texttt{{platos-key-base-instruct}} & Qwen2.5 Base$\\leftrightarrow$Inst & {v3b['novelty_tag']} & {g3b_p}/{g3b_t} & FAIL & Mid-layer held-out KL ${b2i_kl_pobl}$ ($P_{{\\mathrm{{obl}}}}$); null separation passes & $L_{{{b2i_val_layer}}}$ val-layer $sR$ swap ${b2i_lt_val}$ ($L_0\\text{{--}}L_{{19}}$ self-swap $0$; $L_{{{b2i_peak_layer}}}$ self-swap ${b2i_l26_self}$) \\\\",
+        f"\\texttt{{cross-family-stitching}} & Inner-CV + Gemma$\\leftrightarrow$Qwen & {v3c['novelty_tag']} & {g3c_p}/{g3c_t} & FAIL & Gemma-4$\\to$Qwen 28-layer $R^2$: $W_{{\\mathrm{{lin}}}}={c2_r2_wlin}$, $P_{{\\mathrm{{obl}}}}={c2_r2_pobl}$ vs.\\ $sR={c2_r2_sr}$ & Inner-CV curl {c2_curl_pass} cells pass; $P_{{\\mathrm{{obl}}}}$ swap Holm $p={c2_holm_p}$ \\\\",
+        f"\\texttt{{whitened-platos-key}} & 6-Pair ZCA Procrustes & {v3d['novelty_tag']} & {g3d_p}/{g3d_t} & FAIL & $W_{{\\mathrm{{white}}}}$ closes {w_gq_clos}/{w_qg_clos} (Gemma$\\leftrightarrow$Qwen) and {w_mean6} 6-pair mean gap & Gemma-4$\\to$Inkling closure {w_gi_clos} ($<80\\%$); universal readout predictor {w_g3_pass} pass \\\\",
+        f"\\texttt{{simplex-polymer}} & 7-Config Polymer ($E_1,E_2,E_4$) & {v3e['novelty_classification']} & {g3e_p}/{g3e_t} & PARTIAL & $c\\to r$ shift {e1_shift}/{e1_xf_tot}; synth TDT $F_1={e2a_tdt_f1}$ (${e2a_flops}\\times$ FLOP cut); Had.16.3 drop {had_drop} vs.\\ {bh4_drop} & Conflict drop {e1_drop}/{e1_xf_tot}; real-LLM Qwen dead-zone $+{qwen_dead_inc}$; live helper {e4_live_pass}/{e4_live_tot} \\\\",
         f"\\texttt{{gl-gauge-theory}} & Lean 4.36 \\texttt{{GLGaugeTheory}} & {v4['novelty_tag']} & {g4_p}/{g4_t} & PASS & {v4_decls} decls ({v4_thms} thms); $\\mathrm{{GL}}(d)$ Procrustes LB; Hankel $m\\le d$; Walsh Parseval & Unwhitened $\\mathrm{{diag}}(1,4)$ Procrustes gap $\\ge 9/2>0$; rank-$r$ Hankel collapse \\\\",
         f"\\texttt{{polymer-lean}} & Lean 4.36 \\texttt{{PolymerLean}} & {vp['novelty_tag']} & {gp_p}/{gp_t} & PASS & {vp_decls} decls ({vp_thms} thms, {vp_pins} pinned sigs); simplex face, SAE dead-zone, KV bypass & Unguarded outlier quantization amplifies step error ${vp_amp}\\times$ vs.\\ $1\\times$ protected \\\\",
         "\\bottomrule",
@@ -716,6 +734,7 @@ def render_table_04_arm3e_simplex_polymer(verdicts: dict[str, dict[str, Any]]) -
 # ==========================================================================
 
 def _configure_deterministic_rcparams() -> None:
+    matplotlib.rcdefaults()
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
         "font.size": 9.5,
@@ -889,13 +908,63 @@ def build_fig_01_superposition_vs_sae(
     return _serialize_figure_svg_pdf(fig, png_preview_path=png_preview_path)
 
 
+def extract_fig_02_panel_b_series(verdicts: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Extract only measured method/layer points from platos-key-base-instruct/verdict.json (no fabricated zeros)."""
+    v3b = verdicts["platos_key"]
+    g3_b2i = v3b["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["base_to_inst"]
+    g3_i2b = v3b["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["inst_to_base"]
+
+    val_l_b2i = int(g3_b2i["val_selected_layer"])
+    val_l_i2b = int(g3_i2b["val_selected_layer"])
+    deep_keys = ("L22", "L24", "L26", "L27")
+    deep_layers = [int(k[1:]) for k in deep_keys]
+
+    zero_band = str(g3_b2i["self_swap_depth_profile"]["zero_self_swap_band"])
+    require(zero_band == "L0..L19", "ARM3B_BAND", f"Unexpected zero self-swap band: {zero_band}")
+    require(
+        str(g3_i2b["self_swap_depth_profile"]["zero_self_swap_band"]) == "L0..L19",
+        "ARM3B_BAND",
+        "Mismatched i2b zero self-swap band",
+    )
+
+    b2i_layers = [val_l_b2i, *deep_layers]
+    i2b_layers = [val_l_i2b, *deep_layers]
+
+    b2i_self = [float(g3_b2i["self_swap_at_val_layer"]["factual_swap_top1"])] + [
+        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["self_swap_factual"]) for k in deep_keys
+    ]
+    b2i_sr = [float(g3_b2i["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"])] + [
+        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys
+    ]
+    b2i_pobl = [float(g3_b2i["val_layer_methods"]["oblique_pobl"]["factual_swap_top1"])] + [
+        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["oblique_pobl_factual_swap"]) for k in deep_keys
+    ]
+    i2b_self = [float(g3_i2b["self_swap_at_val_layer"]["factual_swap_top1"])] + [
+        float(g3_i2b["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["self_swap_factual"]) for k in deep_keys
+    ]
+    i2b_sr = [float(g3_i2b["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"])] + [
+        float(g3_i2b["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys
+    ]
+    return {
+        "zero_self_swap_band": zero_band,
+        "val_layer_b2i": val_l_b2i,
+        "val_layer_i2b": val_l_i2b,
+        "b2i_layers": b2i_layers,
+        "i2b_layers": i2b_layers,
+        "b2i_self": b2i_self,
+        "b2i_sr": b2i_sr,
+        "b2i_pobl": b2i_pobl,
+        "i2b_self": i2b_self,
+        "i2b_sr": i2b_sr,
+    }
+
+
 def build_fig_02_real_llm_causal_and_prefix_kv(
     verdicts: dict[str, dict[str, Any]],
     png_preview_path: Path | None = None,
 ) -> tuple[bytes, bytes]:
     _configure_deterministic_rcparams()
     v3 = verdicts["real_llm_tomography"]
-    v3b = verdicts["platos_key"]
 
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(11.8, 4.7), constrained_layout=True)
     fig.suptitle("Arms 3 & 3B: Guarded Real-LLM Causal Faithfulness AUC & Prefix-KV Dominance")
@@ -940,6 +1009,7 @@ def build_fig_02_real_llm_causal_and_prefix_kv(
 
     obs = v3["kg31_observational_summary"]
     obs_pass_cnt = sum(1 for v in obs.values() if v["model_pass"] is True)
+    causal_bar_pass = sum(1 for v in causal.values() if v["model_clears_paper_bar_clause"] is True)
     ax_a.axvline(2.5, color="#7F8C8D", linestyle=":", linewidth=1.0)
     ax_a.axvline(5.5, color="#7F8C8D", linestyle=":", linewidth=1.0)
     for g_idx, (_, mshort) in enumerate(model_order):
@@ -950,46 +1020,21 @@ def build_fig_02_real_llm_causal_and_prefix_kv(
     ax_a.set_ylim(0.0, 1.28)
     ax_a.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax_a.set_ylabel("Combined Deletion/Insertion Faithfulness AUC")
-    ax_a.set_xlabel(f"Model & Task (G1 Obs. Pass: {obs_pass_cnt}/{len(obs)}; G3 +0.03 Causal Bar: 0/4)")
+    ax_a.set_xlabel(f"Model & Task (G1 Obs. Pass: {obs_pass_cnt}/{len(obs)}; G3 +0.03 Causal Bar: {causal_bar_pass}/{len(causal)})")
     ax_a.set_title("(a) Arm 3 Guarded Causal Faithfulness AUC (9 Model-Task Cells)")
     ax_a.legend(loc="upper center", ncol=3, frameon=True, framealpha=0.94, fontsize=7.6)
 
-    # Panel (b): Arm 3B Base <-> Instruct Last-Token Swap Depth Profile (L0..L19 = 0 vs L22..L27)
-    g3_b2i = v3b["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["base_to_inst"]
-    g3_i2b = v3b["kill_gates"]["G3_ZERO_SHOT_GRAFTING"]["directions"]["inst_to_base"]
+    # Panel (b): Arm 3B Base <-> Instruct Last-Token Swap Measured Points (Self-Swap Zero Band L0..L19 Only)
+    pb = extract_fig_02_panel_b_series(verdicts)
+    val_l_b2i = pb["val_layer_b2i"]
+    val_l_i2b = pb["val_layer_i2b"]
 
-    val_l_b2i = int(g3_b2i["val_selected_layer"])
-    val_l_i2b = int(g3_i2b["val_selected_layer"])
-    deep_keys = ["L22", "L24", "L26", "L27"]
-    deep_layers = [int(k[1:]) for k in deep_keys]
-
-    require(g3_b2i["self_swap_depth_profile"]["zero_self_swap_band"] == "L0..L19", "ARM3B_BAND", "Unexpected zero band")
-    b2i_val_swap = float(g3_b2i["self_swap_at_val_layer"]["factual_swap_top1"])
-    i2b_val_swap = float(g3_i2b["self_swap_at_val_layer"]["factual_swap_top1"])
-
-    layers_x = [0, val_l_i2b, val_l_b2i, 19, *deep_layers]
-    b2i_self = [0.0, 0.0, b2i_val_swap, 0.0] + [
-        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["self_swap_factual"]) for k in deep_keys
-    ]
-    b2i_sr = [0.0, 0.0, float(g3_b2i["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"]), 0.0] + [
-        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys
-    ]
-    b2i_pobl = [0.0, 0.0, float(g3_b2i["val_layer_methods"]["oblique_pobl"]["factual_swap_top1"]), 0.0] + [
-        float(g3_b2i["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["oblique_pobl_factual_swap"]) for k in deep_keys
-    ]
-    i2b_self = [0.0, i2b_val_swap, 0.0, 0.0] + [
-        float(g3_i2b["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["self_swap_factual"]) for k in deep_keys
-    ]
-    i2b_sr = [0.0, float(g3_i2b["val_layer_methods"]["procrustes_sr"]["factual_swap_top1"]), 0.0, 0.0] + [
-        float(g3_i2b["self_swap_depth_profile"]["deep_layers_l22_l27"][k]["procrustes_sr_factual_swap"]) for k in deep_keys
-    ]
-
-    ax_b.axvspan(0, 19, color="#FADBD8", alpha=0.28, label="Zero Self-Swap Band (L0..L19: Prefix-KV Intact)")
-    ax_b.plot(layers_x, b2i_self, marker="o", linewidth=1.9, color=PALETTE["primary_navy"], label="Base->Inst Self-Swap Ceiling")
-    ax_b.plot(layers_x, b2i_sr, marker="s", linestyle="--", linewidth=1.6, color=PALETTE["teal"], label="Base->Inst Procrustes sR")
-    ax_b.plot(layers_x, b2i_pobl, marker="^", linestyle=":", linewidth=1.6, color=PALETTE["purple"], label="Base->Inst Oblique P_obl")
-    ax_b.plot(layers_x, i2b_self, marker="D", linewidth=1.7, color=PALETTE["amber"], label="Inst->Base Self-Swap Ceiling")
-    ax_b.plot(layers_x, i2b_sr, marker="v", linestyle="--", linewidth=1.4, color=PALETTE["crimson"], label="Inst->Base Procrustes sR")
+    ax_b.axvspan(0, 19, color="#FADBD8", alpha=0.28, label="Self-Swap Zero Band Only (L0..L19; Prefix-KV Intact)")
+    ax_b.plot(pb["b2i_layers"], pb["b2i_self"], marker="o", linewidth=1.9, color=PALETTE["primary_navy"], label="Base->Inst Self-Swap (Measured)")
+    ax_b.plot(pb["b2i_layers"], pb["b2i_sr"], marker="s", linestyle="--", linewidth=1.6, color=PALETTE["teal"], label="Base->Inst Procrustes sR (Measured)")
+    ax_b.plot(pb["b2i_layers"], pb["b2i_pobl"], marker="^", linestyle=":", linewidth=1.6, color=PALETTE["purple"], label="Base->Inst Oblique P_obl (Measured)")
+    ax_b.plot(pb["i2b_layers"], pb["i2b_self"], marker="D", linewidth=1.7, color=PALETTE["amber"], label="Inst->Base Self-Swap (Measured)")
+    ax_b.plot(pb["i2b_layers"], pb["i2b_sr"], marker="v", linestyle="--", linewidth=1.4, color=PALETTE["crimson"], label="Inst->Base Procrustes sR (Measured)")
 
     ax_b.axvline(val_l_b2i, color=PALETTE["primary_navy"], linestyle="-.", linewidth=0.9, alpha=0.65)
     ax_b.axvline(val_l_i2b, color=PALETTE["amber"], linestyle="-.", linewidth=0.9, alpha=0.65)
@@ -998,11 +1043,11 @@ def build_fig_02_real_llm_causal_and_prefix_kv(
 
     ax_b.set_xlim(-0.6, 28.0)
     ax_b.set_ylim(-0.02, 0.72)
-    ax_b.set_xticks([0, 5, 10, 13, 19, 22, 24, 26, 27])
+    ax_b.set_xticks([0, 5, val_l_i2b, val_l_b2i, 19, 22, 24, 26, 27])
     ax_b.set_ylabel("Factual Last-Token Swap Top-1 Recovery")
-    ax_b.set_xlabel("Intervention Layer l (Qwen2.5-1.5B, 28 Layers)")
+    ax_b.set_xlabel("Intervention Layer l (Measured Val & Deep Layers Only; Unmeasured Layers Omitted)")
     ax_b.set_title("(b) Arm 3B Last-Token Graft Recovery vs. Prefix-KV Bypass")
-    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=7.6)
+    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=7.3)
 
     return _serialize_figure_svg_pdf(fig, png_preview_path=png_preview_path)
 
@@ -1116,8 +1161,13 @@ def build_fig_04_simplex_polymer_and_lean_axioms(
     v4_live = verdicts["gl_gauge_theory"]["lean_live_audit"]
     vp_live = verdicts["polymer_lean"]["lean_live_audit"]
 
+    vp_decls = int(vp_live["audited_decls"])
+    v4_decls = int(v4_live["audited_decls"])
+    v1_decls = int(v1_live["total_decls_checked"])
+    tot_all_decl = vp_decls + v4_decls + v1_decls
+
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(11.8, 4.7), constrained_layout=True)
-    fig.suptitle("Arm 3E Simplex Polymer Transfer / Quantization Warp & 906-Decl Pure-Init Lean Axiom Profile")
+    fig.suptitle(f"Arm 3E Simplex Polymer Transfer / Quantization Warp & {tot_all_decl}-Decl Pure-Init Lean Axiom Profile")
 
     # Panel (a): E1 4-pair c -> r target transfer + E2b Had.16.3 vs Block-H4 preservation summary in xlabel
     e1_xf = v3e["e1_summary"]["cross_family_transfer"]
@@ -1153,24 +1203,24 @@ def build_fig_04_simplex_polymer_and_lean_axioms(
     ax_a.set_title("(a) E1 Cross-Family c -> r Transfer & E2b Quantization Drop")
     ax_a.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, fontsize=7.9)
 
-    # Panel (b): 906-decl Pure-Init Lean 4.36.0 Axiom Audit Profile (Stacked Horizontal Bars)
+    # Panel (b): Pure-Init Lean 4.36.0 Axiom Audit Profile (Stacked Horizontal Bars)
     lean_pkgs = [
         (
-            "PolymerLean\n(400 decls)",
+            f"PolymerLean\n({vp_decls} decls)",
             int(vp_live["zero_axiom_decls"]),
             int(vp_live["propext_only_decls"]),
             int(vp_live["quot_sound_only_decls"]),
             int(vp_live["propext_and_quot_sound_decls"]),
         ),
         (
-            "GLGaugeTheory\n(315 decls)",
+            f"GLGaugeTheory\n({v4_decls} decls)",
             int(v4_live["zero_axiom_decls"]),
             int(v4_live["propext_only_decls"]),
             int(v4_live["quot_sound_only_decls"]),
             int(v4_live["propext_and_quot_sound_decls"]),
         ),
         (
-            "TransverseDAG\n(191 decls)",
+            f"TransverseDAG\n({v1_decls} decls)",
             int(v1_live["zero_axioms_count"]),
             int(v1_live["propext_only_count"]),
             int(v1_live["other_permitted_count"]),
@@ -1209,7 +1259,7 @@ def build_fig_04_simplex_polymer_and_lean_axioms(
     ax_b.set_yticklabels([r[0] for r in lean_rows], fontsize=8.5)
     ax_b.set_xlim(0, 1290)
     ax_b.set_xlabel("Explicit Verified Declarations (Lean 4.36.0, packages = [])")
-    ax_b.set_title("(b) 906-Decl Pure-Init Lean 4.36.0 Kernel Axiom Profile")
+    ax_b.set_title(f"(b) {tot_all}-Decl Pure-Init Lean 4.36.0 Kernel Axiom Profile")
     ax_b.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=8.0)
 
     return _serialize_figure_svg_pdf(fig, png_preview_path=png_preview_path)
@@ -1277,6 +1327,16 @@ def build_all_assets_in_memory(
         "generator": "scripts/generate_paper_assets.py",
         "execution_mode": "CPU_ONLY_DETERMINISTIC_AGG",
         "svg_hashsalt": SVG_HASHSALT,
+        "plotting_environment": {
+            "pinned_requirements": "requirements-paper-assets.txt",
+            "matplotlib_version": str(matplotlib.__version__),
+            "freetype_version": str(getattr(_mpl_ft2font, "__freetype_version__", "unknown")),
+            "freetype_build_type": str(getattr(_mpl_ft2font, "__freetype_build_type__", "unknown")),
+            "numpy_version": str(_np.__version__),
+            "font_family": "DejaVu Sans",
+            "svg_fonttype": "path",
+            "pdf_fonttype": 42,
+        },
         "input_verdict_count": len(input_manifest),
         "generated_asset_count": len(generated_records),
         "input_verdicts": input_manifest,
