@@ -1607,16 +1607,19 @@ def evaluate_results(raw: dict[str, Any]) -> dict[str, Any]:
             kv_ioi = exact_permutation_diff_p(ioi_vals[:first_kv_shared], ioi_vals[first_kv_shared:], seed=202654)
             kv_prose = exact_permutation_diff_p(prose_vals[:first_kv_shared], prose_vals[first_kv_shared:], seed=202655)
             kv_transfers = (kv_ioi["ratio"] >= HENRICI_KV_DROP_THRESH and kv_ioi["p_value"] < 0.05)
+            boundary_status = "TRANSFERS" if kv_transfers else "MEASURED_FALSIFIED"
         else:
             kv_ioi = None
             kv_prose = None
             kv_transfers = False
+            boundary_status = "NOT_APPLICABLE"
 
         henrici_summary[mk] = {
             "num_hidden_layers": n_layers,
             "num_kv_shared_layers": num_kv_shared,
             "first_kv_shared_layer_idx": first_kv_shared,
             "kv_sharing_present": bool(kv_present),
+            "boundary_effect_status": boundary_status,
             "enable_moe_block": bool(cfg.get("enable_moe_block", False)),
             "mean_henrici_ioi_all": _norm_f(_mean_f(ioi_vals), 6),
             "mean_henrici_prose_all": _norm_f(_mean_f(prose_vals), 6),
@@ -1632,12 +1635,30 @@ def evaluate_results(raw: dict[str, Any]) -> dict[str, Any]:
             g4_kv_pass[mk] = bool(kv_transfers)
 
     g2_pass = bool(g4_kv_pass.get("gemma4_26b", False) and g4_kv_pass.get("gemma4_31b", False))
+    g2_any_kv_present = bool(
+        henrici_summary["gemma4_26b"]["kv_sharing_present"]
+        or henrici_summary["gemma4_31b"]["kv_sharing_present"]
+    )
+    if g2_pass:
+        g2_status = "PROMOTE"
+        g2_outcome_kind = "promoted"
+    elif not g2_any_kv_present:
+        g2_status = "NOT_APPLICABLE"
+        g2_outcome_kind = "architecture_absence_zero_kv_shared_layers"
+    else:
+        g2_status = "FALSIFIED_AT_SCALE"
+        g2_outcome_kind = "measured_falsification"
     gate_2 = {
-        "status": "PROMOTE" if g2_pass else "FALSIFIED_AT_SCALE",
+        "status": g2_status,
         "passed": bool(g2_pass),
+        "transfer_criterion_met": bool(g2_pass),
+        "boundary_effect_applicable": bool(g2_any_kv_present),
+        "outcome_kind": g2_outcome_kind,
         "threshold_drop_ratio_min": HENRICI_KV_DROP_THRESH,
         "gemma4_26b_transfers": bool(g4_kv_pass.get("gemma4_26b", False)),
         "gemma4_31b_transfers": bool(g4_kv_pass.get("gemma4_31b", False)),
+        "gemma4_26b_boundary_status": henrici_summary["gemma4_26b"]["boundary_effect_status"],
+        "gemma4_31b_boundary_status": henrici_summary["gemma4_31b"]["boundary_effect_status"],
         "by_model": henrici_summary,
     }
 
@@ -1829,8 +1850,9 @@ def render_report(results: dict[str, Any]) -> str:
         ),
         (
             f"| **Gate 2: Gemma-4 Non-Normality KV-Sharing Drop (`>= 2.0x`)** | **`{g2['status']}`** | "
-            f"`26B_kv_present={g2['by_model']['gemma4_26b']['kv_sharing_present']}` (`transfers={g2['gemma4_26b_transfers']}`), "
-            f"`31B_kv_present={g2['by_model']['gemma4_31b']['kv_sharing_present']}` (`transfers={g2['gemma4_31b_transfers']}`) |"
+            f"`transfer_criterion_met={g2['transfer_criterion_met']}` (`outcome={g2['outcome_kind']}`); "
+            f"`26B={g2['gemma4_26b_boundary_status']}` (`kv_present={g2['by_model']['gemma4_26b']['kv_sharing_present']}`), "
+            f"`31B={g2['gemma4_31b_boundary_status']}` (`kv_present={g2['by_model']['gemma4_31b']['kv_sharing_present']}`) |"
         ),
         (
             f"| **Gate 3: `Had.16.3` vs `Block-H4` Peak Drop (`14B-31B`)** | **`{g3['status']}`** | "
@@ -1860,9 +1882,9 @@ def render_report(results: dict[str, Any]) -> str:
         frac_idx = int(hs["e2b_fractional_split_idx"])
         frac_u_ioi = exact_permutation_diff_p(ioi_u_vals[:frac_idx], ioi_u_vals[frac_idx:], seed=202651)
         kv_str = (
-            f"`{hs['kv_boundary_ioi']['ratio']:.2f}x` (`p={hs['kv_boundary_ioi']['p_value']:.4f}`)"
+            f"`{hs['kv_boundary_ioi']['ratio']:.2f}x` (`p={hs['kv_boundary_ioi']['p_value']:.4f}`, `{hs['boundary_effect_status']}`)"
             if hs["kv_boundary_ioi"] is not None
-            else "`N/A (0 KV-shared layers)`"
+            else f"`{hs['boundary_effect_status']}` (`0` KV-shared layers)"
         )
         frac = hs["e2b_fractional_ioi"]
         lines.append(
@@ -1882,7 +1904,7 @@ def render_report(results: dict[str, Any]) -> str:
 
     lines.extend([
         "",
-        "- **Non-Normality Operator & `layer_scalar` Note:** The `henrici_nn_*` fields in `results.json` measure the dimensionless **normalized Frobenius commutator non-normality** $\\nu_{\\mathrm{comm}}(J) = \\|J J^T - J^T J\\|_F / (\\|J\\|_F^2 + 10^{-12})$ on the $8 \\times 8$ QR-projected residual update Jacobian $J_\\Delta = Q (\\partial(y - h)/\\partial h) Q^T$ (scale-invariant in $J \\mapsto cJ$, $0$ iff $J$ is normal, bounded by $\\sqrt{2}$ for real matrices). This is mathematically distinct from both the classical Schur Henrici departure $\\Delta_F(J)/\\|J\\|_F = \\sqrt{\\|J\\|_F^2 - \\sum_i |\\lambda_i|^2}/\\|J\\|_F \\in [0, 1]$ (also computed in `analyze_projected_jacobian_np` for CPU pre-flight and future runs) and the unnormalized square-root commutator norm $\\|J^T J - J J^T\\|_F^{1/2}$ (which carries linear Jacobian units). On Gemma-4 ($y = s(h + f(h))$), small `layer_scalar` $s \\ll 1$ causes $(s - 1)I$ to dominate $\\|J_\\Delta\\|_F^2$ and depresses scaled $\\nu_{\\mathrm{comm}}(J_\\Delta)$; removing the scalar via $J_u = (J_\\Delta - (s - 1)I)/s$ yields `henrici_nn_*_unscaled`, which stays flat across layers (confirming Gate 2 `FALSIFIED_AT_SCALE` is invariant to unscaling):",
+        "- **Non-Normality Operator & `layer_scalar` Note:** The `henrici_nn_*` fields in `results.json` measure the dimensionless **normalized Frobenius commutator non-normality** $\\nu_{\\mathrm{comm}}(J) = \\|J J^T - J^T J\\|_F / (\\|J\\|_F^2 + 10^{-12})$ on the $8 \\times 8$ QR-projected residual update Jacobian $J_\\Delta = Q (\\partial(y - h)/\\partial h) Q^T$ (scale-invariant in $J \\mapsto cJ$, $0$ iff $J$ is normal, bounded by $\\sqrt{2}$ for real matrices). This is mathematically distinct from both the classical Schur Henrici departure $\\Delta_F(J)/\\|J\\|_F = \\sqrt{\\|J\\|_F^2 - \\sum_i |\\lambda_i|^2}/\\|J\\|_F \\in [0, 1]$ (also computed in `analyze_projected_jacobian_np` for CPU pre-flight and future runs) and the unnormalized square-root commutator norm $\\|J^T J - J J^T\\|_F^{1/2}$ (which carries linear Jacobian units). On Gemma-4 ($y = s(h + f(h))$), small `layer_scalar` $s \\ll 1$ causes $(s - 1)I$ to dominate $\\|J_\\Delta\\|_F^2$ and depresses scaled $\\nu_{\\mathrm{comm}}(J_\\Delta)$; removing the scalar via $J_u = (J_\\Delta - (s - 1)I)/s$ yields `henrici_nn_*_unscaled`, which stays flat across layers (fractional-split ratios remain ~1.0x after unscaling, while Gate 2 itself is `NOT_APPLICABLE` rather than measured falsification because both larger Gemmas have `0` KV-shared layers):",
     ])
     for note in l0_notes:
         lines.append(f"  - {note}")
@@ -2588,11 +2610,62 @@ def run_negative_control_tests() -> dict[str, Any]:
 
     def _t_g2_no_kv() -> None:
         bad = copy.deepcopy(base)
+        bad["models"]["gemma4_26b"]["architecture"]["num_kv_shared_layers"] = 0
+        bad["models"]["gemma4_26b"]["architecture"]["first_kv_shared_layer_idx"] = 6
         bad["models"]["gemma4_31b"]["architecture"]["num_kv_shared_layers"] = 0
         bad["models"]["gemma4_31b"]["architecture"]["first_kv_shared_layer_idx"] = 6
         re_b = evaluate_results(bad)
+        g2_re = re_b["derived"]["kill_gates"]["gate_2_henrici_kv_sharing"]
+        require(
+            g2_re["status"] == "NOT_APPLICABLE"
+            and g2_re["passed"] is False
+            and g2_re["transfer_criterion_met"] is False
+            and g2_re["boundary_effect_applicable"] is False
+            and g2_re["gemma4_26b_boundary_status"] == "NOT_APPLICABLE"
+            and g2_re["gemma4_31b_boundary_status"] == "NOT_APPLICABLE",
+            "Expected NOT_APPLICABLE when both Gemmas have 0 KV-shared layers",
+            "VERDICT_MISMATCH",
+        )
         verify_results_bundle(re_b, render_report(re_b) + "extra\n")
     passed.append(_expect_code("gate2_no_kv_and_report_mismatch", "REPORT_MISMATCH", _t_g2_no_kv))
+
+    def _t_g2_architecture_vs_measured_falsification() -> None:
+        # Architecture absence (0 KV-shared) must reject conflating status with FALSIFIED_AT_SCALE
+        no_kv = copy.deepcopy(base)
+        no_kv["models"]["gemma4_26b"]["architecture"]["num_kv_shared_layers"] = 0
+        no_kv["models"]["gemma4_26b"]["architecture"]["first_kv_shared_layer_idx"] = 6
+        no_kv["models"]["gemma4_31b"]["architecture"]["num_kv_shared_layers"] = 0
+        no_kv["models"]["gemma4_31b"]["architecture"]["first_kv_shared_layer_idx"] = 6
+        re_no_kv = evaluate_results(no_kv)
+        tampered = copy.deepcopy(re_no_kv)
+        tampered["derived"]["kill_gates"]["gate_2_henrici_kv_sharing"]["status"] = "FALSIFIED_AT_SCALE"
+        verify_results_bundle(tampered, render_report(re_no_kv))
+    passed.append(_expect_code("gate2_conflate_na_with_falsified", "VERDICT_MISMATCH", _t_g2_architecture_vs_measured_falsification))
+
+    def _t_g2_measured_falsification_when_kv_present() -> None:
+        # When KV-shared layers ARE present and flat (no drop), status must be MEASURED_FALSIFIED / FALSIFIED_AT_SCALE
+        with_kv = copy.deepcopy(base)
+        for mk in ("gemma4_26b", "gemma4_31b"):
+            with_kv["models"][mk]["architecture"]["num_kv_shared_layers"] = 3
+            with_kv["models"][mk]["architecture"]["first_kv_shared_layer_idx"] = 3
+            for row in with_kv["models"][mk]["per_layer_henrici"]:
+                row["henrici_nn_ioi"] = 0.35
+                row["henrici_nn_prose"] = 0.35
+        re_kv = evaluate_results(with_kv)
+        g2_kv = re_kv["derived"]["kill_gates"]["gate_2_henrici_kv_sharing"]
+        require(
+            g2_kv["status"] == "FALSIFIED_AT_SCALE"
+            and g2_kv["passed"] is False
+            and g2_kv["boundary_effect_applicable"] is True
+            and g2_kv["gemma4_26b_boundary_status"] == "MEASURED_FALSIFIED"
+            and g2_kv["gemma4_31b_boundary_status"] == "MEASURED_FALSIFIED",
+            "Expected MEASURED_FALSIFIED when KV-shared boundary exists without >=2x drop",
+            "VERDICT_MISMATCH",
+        )
+        tampered = copy.deepcopy(re_kv)
+        tampered["derived"]["kill_gates"]["gate_2_henrici_kv_sharing"]["status"] = "NOT_APPLICABLE"
+        verify_results_bundle(tampered, render_report(re_kv))
+    passed.append(_expect_code("gate2_measured_falsified_not_na", "VERDICT_MISMATCH", _t_g2_measured_falsification_when_kv_present))
 
     def _t_g3_falsify() -> None:
         bad = copy.deepcopy(base)

@@ -3757,8 +3757,10 @@
         "threshold_shuffled_null_max": 0.05
       },
       "gate_2_henrici_kv_sharing": {
+        "boundary_effect_applicable": false,
         "by_model": {
           "gemma4_26b": {
+            "boundary_effect_status": "NOT_APPLICABLE",
             "e2b_fractional_ioi": {
               "diff": -0.018334,
               "mean_early": 0.337735,
@@ -3799,6 +3801,7 @@
             }
           },
           "gemma4_31b": {
+            "boundary_effect_status": "NOT_APPLICABLE",
             "e2b_fractional_ioi": {
               "diff": -0.040416,
               "mean_early": 0.317538,
@@ -3839,6 +3842,7 @@
             }
           },
           "qwen3_14b": {
+            "boundary_effect_status": "NOT_APPLICABLE",
             "e2b_fractional_ioi": {
               "diff": -0.097789,
               "mean_early": 0.075761,
@@ -3871,11 +3875,15 @@
             "sliding_vs_full_ioi": null
           }
         },
+        "gemma4_26b_boundary_status": "NOT_APPLICABLE",
         "gemma4_26b_transfers": false,
+        "gemma4_31b_boundary_status": "NOT_APPLICABLE",
         "gemma4_31b_transfers": false,
+        "outcome_kind": "architecture_absence_zero_kv_shared_layers",
         "passed": false,
-        "status": "FALSIFIED_AT_SCALE",
-        "threshold_drop_ratio_min": 2.0
+        "status": "NOT_APPLICABLE",
+        "threshold_drop_ratio_min": 2.0,
+        "transfer_criterion_met": false
       },
       "gate_3_polymer_had163_vs_h4": {
         "all_3_models_win_cr_peak_drop": false,
@@ -14448,6 +14456,6 @@
       }
     }
   },
-  "payload_sha256": "27cfc9fc658ecc11015724eb1fe1d4dc6c9a31d39419b3c8562c70c12aa00468",
+  "payload_sha256": "009cc071bb5397bcd3d5b2e150578c6f588effec9a1b45d57ee6358fe2ead399",
   "schema": "transverse_interp_scale_14b_31b.v1"
 }

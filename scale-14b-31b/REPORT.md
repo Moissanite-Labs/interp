@@ -2,7 +2,7 @@
 
 - **Schema:** `transverse_interp_scale_14b_31b.v1`
 - **Overall Outcome:** **`MIXED_PARTIAL_FALSIFICATION_AT_SCALE`** (`1/3` preregistered gates promoted; `engineering_integrity_passed=True`)
-- **Payload SHA-256:** `sha256:27cfc9fc658ecc11015724eb1fe1d4dc6c9a31d39419b3c8562c70c12aa00468`
+- **Payload SHA-256:** `sha256:009cc071bb5397bcd3d5b2e150578c6f588effec9a1b45d57ee6358fe2ead399`
 - **Disjoint Aligned Corpus:** `Train=6952` / `Val=1721` / `Test=3381` 1-to-1 aligned tokens (`word_overlap=0`, `stem4_overlap=0`, `passage_overlap=0`)
 - **Compute & Spend:** `NVIDIA H200 141GB`, `wall=839.2s`, estimated spend **`$1.0584`** (cap `<= $2.50`, `HF_HUB_OFFLINE=True`, `volume_read_only=True`, `$0` re-download)
 - **NVML Energy Telemetry:** `avg_power=284.42 W`, `energy=66.3008 Wh`, `peak_temp=59.0 C`, `max_vram=106.25 GiB`, `throttle_mask=0x5` (`GpuIdle|SwPowerCap`; `fatal_hw_bits=0x0`), `telemetry_complete=True`
@@ -14,18 +14,18 @@
 | Kill Gate | Status | Key Measured Evidence |
 | :--- | :---: | :--- |
 | **Gate 1: `W_white` Alignment (`>= 50%` closure, `<= 5%` shuffled null)** | **`PROMOTE`** | `mean_cf_closure=90.85%`, `min_cf_closure=88.34%`, `max_shuffled=-58.90%`, `beats_nulls=True` |
-| **Gate 2: Gemma-4 Non-Normality KV-Sharing Drop (`>= 2.0x`)** | **`FALSIFIED_AT_SCALE`** | `26B_kv_present=False` (`transfers=False`), `31B_kv_present=False` (`transfers=False`) |
+| **Gate 2: Gemma-4 Non-Normality KV-Sharing Drop (`>= 2.0x`)** | **`NOT_APPLICABLE`** | `transfer_criterion_met=False` (`outcome=architecture_absence_zero_kv_shared_layers`); `26B=NOT_APPLICABLE` (`kv_present=False`), `31B=NOT_APPLICABLE` (`kv_present=False`) |
 | **Gate 3: `Had.16.3` vs `Block-H4` Peak Drop (`14B-31B`)** | **`FALSIFIED_AT_SCALE`** | `wins_vs_h4=1/3`, `wins_vs_rand_orth=0/3` (`spec_drift_wins=3/3`), `mean_clamped_drop: Had.16.3=0.0361 vs Block-H4=0.0403 vs RandOrth16=0.0000` |
 
 ## 2. Per-Model Architecture, Spectrum (`PR`, `kappa_64`), & Commutator Non-Normality (`henrici_nn`)
 
 | Model | Layers | Hidden | MoE | KV-Shared | Mean `PR` | Median `kappa_64` | Scaled Commutator `henrici_nn` (IOI / Prose) | Unscaled `henrici_nn_unscaled` (IOI / Prose) | KV Boundary Ratio (IOI) | E2B-Frac Ratio Scaled / Unscaled (IOI, `p`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Qwen/Qwen3-14B` | `40` | `5120` | `False` | `0` | `12.59` | `77087.7` | `0.1320` / `0.1343` | `0.1320` / `0.1343` | `N/A (0 KV-shared layers)` | `0.44x` (`p=0.9525`) / `0.44x` (`p=0.9525`) |
-| `google/gemma-4-26B-A4B-it` | `30` | `2816` | `True` | `0` | `33.90` | `54.6` | `0.3481` / `0.3463` | `0.5289` / `0.5276` | `N/A (0 KV-shared layers)` | `0.95x` (`p=0.5957`) / `1.03x` (`p=0.1864`) |
-| `google/gemma-4-31B-it` | `60` | `5376` | `False` | `0` | `49.34` | `49.5` | `0.3404` / `0.3407` | `0.5102` / `0.5172` | `N/A (0 KV-shared layers)` | `0.89x` (`p=0.7486`) / `1.02x` (`p=0.3668`) |
+| `Qwen/Qwen3-14B` | `40` | `5120` | `False` | `0` | `12.59` | `77087.7` | `0.1320` / `0.1343` | `0.1320` / `0.1343` | `NOT_APPLICABLE` (`0` KV-shared layers) | `0.44x` (`p=0.9525`) / `0.44x` (`p=0.9525`) |
+| `google/gemma-4-26B-A4B-it` | `30` | `2816` | `True` | `0` | `33.90` | `54.6` | `0.3481` / `0.3463` | `0.5289` / `0.5276` | `NOT_APPLICABLE` (`0` KV-shared layers) | `0.95x` (`p=0.5957`) / `1.03x` (`p=0.1864`) |
+| `google/gemma-4-31B-it` | `60` | `5376` | `False` | `0` | `49.34` | `49.5` | `0.3404` / `0.3407` | `0.5102` / `0.5172` | `NOT_APPLICABLE` (`0` KV-shared layers) | `0.89x` (`p=0.7486`) / `1.02x` (`p=0.3668`) |
 
-- **Non-Normality Operator & `layer_scalar` Note:** The `henrici_nn_*` fields in `results.json` measure the dimensionless **normalized Frobenius commutator non-normality** $\nu_{\mathrm{comm}}(J) = \|J J^T - J^T J\|_F / (\|J\|_F^2 + 10^{-12})$ on the $8 \times 8$ QR-projected residual update Jacobian $J_\Delta = Q (\partial(y - h)/\partial h) Q^T$ (scale-invariant in $J \mapsto cJ$, $0$ iff $J$ is normal, bounded by $\sqrt{2}$ for real matrices). This is mathematically distinct from both the classical Schur Henrici departure $\Delta_F(J)/\|J\|_F = \sqrt{\|J\|_F^2 - \sum_i |\lambda_i|^2}/\|J\|_F \in [0, 1]$ (also computed in `analyze_projected_jacobian_np` for CPU pre-flight and future runs) and the unnormalized square-root commutator norm $\|J^T J - J J^T\|_F^{1/2}$ (which carries linear Jacobian units). On Gemma-4 ($y = s(h + f(h))$), small `layer_scalar` $s \ll 1$ causes $(s - 1)I$ to dominate $\|J_\Delta\|_F^2$ and depresses scaled $\nu_{\mathrm{comm}}(J_\Delta)$; removing the scalar via $J_u = (J_\Delta - (s - 1)I)/s$ yields `henrici_nn_*_unscaled`, which stays flat across layers (confirming Gate 2 `FALSIFIED_AT_SCALE` is invariant to unscaling):
+- **Non-Normality Operator & `layer_scalar` Note:** The `henrici_nn_*` fields in `results.json` measure the dimensionless **normalized Frobenius commutator non-normality** $\nu_{\mathrm{comm}}(J) = \|J J^T - J^T J\|_F / (\|J\|_F^2 + 10^{-12})$ on the $8 \times 8$ QR-projected residual update Jacobian $J_\Delta = Q (\partial(y - h)/\partial h) Q^T$ (scale-invariant in $J \mapsto cJ$, $0$ iff $J$ is normal, bounded by $\sqrt{2}$ for real matrices). This is mathematically distinct from both the classical Schur Henrici departure $\Delta_F(J)/\|J\|_F = \sqrt{\|J\|_F^2 - \sum_i |\lambda_i|^2}/\|J\|_F \in [0, 1]$ (also computed in `analyze_projected_jacobian_np` for CPU pre-flight and future runs) and the unnormalized square-root commutator norm $\|J^T J - J J^T\|_F^{1/2}$ (which carries linear Jacobian units). On Gemma-4 ($y = s(h + f(h))$), small `layer_scalar` $s \ll 1$ causes $(s - 1)I$ to dominate $\|J_\Delta\|_F^2$ and depresses scaled $\nu_{\mathrm{comm}}(J_\Delta)$; removing the scalar via $J_u = (J_\Delta - (s - 1)I)/s$ yields `henrici_nn_*_unscaled`, which stays flat across layers (fractional-split ratios remain ~1.0x after unscaling, while Gate 2 itself is `NOT_APPLICABLE` rather than measured falsification because both larger Gemmas have `0` KV-shared layers):
   - `Qwen/Qwen3-14B` (`layer_scalar` range `[1.000000, 1.000000]`, L0 `s=1.000000`): scaled IOI/Prose=`0.516968`/`0.515368` vs unscaled=`0.516968`/`0.515368`
   - `google/gemma-4-26B-A4B-it` (`layer_scalar` range `[0.070312, 0.816406]`, L0 `s=0.070312`): scaled IOI/Prose=`0.000052`/`0.000028` vs unscaled=`0.571210`/`0.686573`
   - `google/gemma-4-31B-it` (`layer_scalar` range `[0.036377, 0.992188]`, L0 `s=0.089355`): scaled IOI/Prose=`0.000004`/`0.000013` vs unscaled=`0.652490`/`1.043750`
