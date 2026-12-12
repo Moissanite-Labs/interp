@@ -1,0 +1,6 @@
+{
+  "c11_paths_per_second": 18195.52834665294,
+  "max_ladder_error": 1.3704315460216776e-14,
+  "max_path_error": 1.3877787807814457e-16,
+  "numpy_paths_per_second": 1949.9681471753274
+}

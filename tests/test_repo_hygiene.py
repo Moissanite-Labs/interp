@@ -47,7 +47,7 @@ BANNED_EXTS = {
     ".pt", ".pth", ".ckpt", ".npy", ".npz", ".pkl", ".pickle",
     ".onnx", ".h5", ".hdf5", ".so", ".o", ".a", ".olean", ".ilean",
 }
-TEXT_EXTS = {".py", ".lean", ".md", ".json", ".yml", ".yaml", ".toml", ".txt", ".tex", ".svg"}
+TEXT_EXTS = {".py", ".c", ".h", ".lean", ".md", ".json", ".yml", ".yaml", ".toml", ".txt", ".tex", ".svg"}
 
 
 def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -218,6 +218,12 @@ def run_hygiene_check() -> dict[str, object]:
         "README.md",
         "LICENSE",
         "Makefile",
+        "fisher-geodesic/README.md",
+        "fisher-geodesic/run.py",
+        "fisher-geodesic/verify.py",
+        "fisher-geodesic/csrc/geodesic_relax.c",
+        "fisher-geodesic/results/paths.json",
+        "fisher-geodesic/results/steering.json",
         "theory-lean/PROTOCOL.md",
         "theory-lean/verify_theory.py",
         "theory-lean/verdict.json",

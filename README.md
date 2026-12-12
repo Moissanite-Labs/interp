@@ -6,6 +6,12 @@ This repository packages all **9/9 core verified interpretability research modul
 
 ---
 
+## Pullback Fisher geometry on SmolLM2-135M
+
+The [geodesic and steering module](fisher-geodesic/) studies 24 paired prompts at eight depths in the 30-block base model. It computes directional derivatives through the downstream Transformer, measures curvature and parallel transport on selected residual planes, and compares interventions on 72 held-out prompts. The [results](fisher-geodesic/REPORT.md) include finer quadrature checks, matched logit and norm budgets, and simpler steering controls.
+
+Only blocks 18, 22 and 29 improved both energy estimates and all three peak barriers over LERP and SLERP. At block 26, steering by 0.5 logits reduced mean masked KL on all three tasks. Neutral-token KL got worse on polarity. A single projected natural-gradient step recovered at least 99.98% of the four-step KL savings on every task.
+
 ## Executive Scorecard (Verified Wins vs. Falsified Hypotheses)
 
 | Module | Scope | Verified Wins & Empirical Discoveries | Falsified Hypotheses & Failure Ceilings | Status |
@@ -241,6 +247,11 @@ All GPU experiments (`real-llm-tomography/`, `platos-key-base-instruct/`, `cross
 
 ```text
 transverse-interp/
+├── fisher-geodesic/             # CPU pullback Fisher geometry and steering
+│   ├── csrc/                    # C11 path relaxation and Schild's ladder
+│   ├── run.py                   # Optional pinned SmolLM2-135M experiment
+│   ├── results/                  # Per-prompt measurements and native throughput
+│   └── REPORT.md                # Path and intervention comparisons
 ├── theory-lean/                 # Arm 1: Pure-Init Lean 4.36.0 DAG Core (191 decls) + Decimal(96) verifier
 │   ├── lean/                    #   TransverseDAG/{FieldQ,DirectedDAGCumulant,BilinearCurl,GaugeObstructions}.lean + VerifyAxioms.lean
 │   ├── PROTOCOL.md              #   Locked mathematical protocol & acceptance gates
@@ -331,6 +342,9 @@ make verify-polymer-lean
 # 6. Arms 2, 3, 3B, 3C, 3D, & 3E: Offline CPU receipt re-derivation, R5 tamper controls, & self-tests
 #    (requires numpy, scipy, and CPU-only torch)
 PYTHON=python3 make verify-arms
+
+# Pullback Fisher geometry, miniature Transformer and C11 parity (NumPy, SciPy, cc)
+make verify-fisher sanitize-fisher
 ```
 
 ---
