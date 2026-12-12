@@ -10,6 +10,8 @@ This repository packages all **9/9 core verified interpretability research modul
 
 The [geodesic and steering module](fisher-geodesic/) studies 24 paired prompts at eight depths in the 30-block base model. It computes directional derivatives through the downstream Transformer, measures curvature and parallel transport on selected residual planes, and compares interventions on 72 held-out prompts. The [results](fisher-geodesic/REPORT.md) include finer quadrature checks, matched logit and norm budgets, and simpler steering controls.
 
+The [cloud and packet experiments](fisher-geodesic/CLOUD.md) compare activation paths with an ambient CAT(0) geodesic, penalize excess volume on neutral continuations, and test second-order probes under whole-node corruption.
+
 Only blocks 18, 22 and 29 improved both energy estimates and all three peak barriers over LERP and SLERP. At block 26, steering by 0.5 logits reduced mean masked KL on all three tasks. Neutral-token KL got worse on polarity. A single projected natural-gradient step recovered at least 99.98% of the four-step KL savings on every task.
 
 ## Executive Scorecard (Verified Wins vs. Falsified Hypotheses)

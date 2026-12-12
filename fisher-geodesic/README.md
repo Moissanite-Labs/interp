@@ -2,6 +2,8 @@
 
 [Measured results](REPORT.md) · [Path records](results/paths.json) · [Steering records](results/steering.json) · [Prompts](prompts.py)
 
+[Cloud paths, neutral steering and faulty probes](CLOUD.md) extends these experiments with C11 spectral interpolation, a directed gap penalty and rational and FP64 multiplicity-code decoders. The companion report includes the corruption sweep, live model measurements and reproduction commands.
+
 We ask two questions. Can a path between two last-token residuals avoid a large change in the next-token distribution? Can a local intervention change a specified logit margin with less damage to other predictions? The measurements use the base [SmolLM2-135M checkpoint](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2) (Apache-2.0). The code here uses the repository MIT license. **WEIGHTS=0** in this repository.
 
 ## Findings

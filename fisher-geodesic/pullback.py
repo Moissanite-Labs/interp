@@ -81,7 +81,7 @@ class Chart:
         return tuple(np.concatenate(seq).reshape(n, m, *seq[0].shape[1:]) for seq in zip(*blocks))
 
 
-def action(chart, path):
+def action(chart, path, penalty=None):
     """Discrete midpoint energy, length and exact variation in the active plane."""
     delta = np.diff(path, axis=1)
     g, lower = chart.geometry((path[:, 1:] + path[:, :-1]) * 0.5)
@@ -89,13 +89,19 @@ def action(chart, path):
     squared = (flux * delta).sum(axis=2)
     # A midpoint moves half as far as either endpoint.
     half = 0.5 * np.einsum("bmijk,bmj,bmk->bmi", lower, delta, delta)
+    energy = 0.5 * squared.sum(axis=1)
+    if penalty is not None:
+        # A scalar function of each midpoint contributes equally to its endpoints.
+        extra, derivative = penalty(g, lower)
+        energy += extra.sum(axis=1)
+        half += 0.5 * derivative
     grad = flux[:, :-1] - flux[:, 1:] + half[:, :-1] + half[:, 1:]
-    return 0.5 * squared.sum(axis=1), np.sqrt(squared).sum(axis=1), g, grad
+    return energy, np.sqrt(squared).sum(axis=1), g, grad
 
 
-def relax(chart, native, lerp, slerp, iterations=9):
+def relax(chart, native, lerp, slerp, iterations=9, *, penalty=None):
     """Batched line search with separate acceptance and damping for every prompt."""
-    left, sphere = action(chart, lerp), action(chart, slerp)
+    left, sphere = action(chart, lerp, penalty), action(chart, slerp, penalty)
     use = sphere[0] < left[0]
     x = np.where(use[:, None, None], slerp, lerp)
     state = [np.where(use.reshape((-1,) + (1,) * (a.ndim - 1)), b, a) for a, b in zip(left, sphere)]
@@ -110,7 +116,7 @@ def relax(chart, native, lerp, slerp, iterations=9):
         step = np.minimum(step, (bound / np.maximum(peak, 1e-15))[:, None, None])
         trial = x.copy()
         trial[:, 1:-1] += step * direction
-        new = action(chart, trial)
+        new = action(chart, trial, penalty)
         ok = new[0] < energy
         x[ok] = trial[ok]
         for a, b in zip(state, new):

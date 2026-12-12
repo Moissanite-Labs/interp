@@ -42,6 +42,8 @@ def render(paths, steering):
     lines = [
         "# SmolLM2-135M measurements",
         "",
+        "See [Cloud paths, neutral steering and faulty probes](CLOUD.md) for the follow-up experiments.",
+        "",
         "Each row covers the same 24 prompt pairs. Block indices start at zero. "
         "The first table measures the two-dimensional agreement and polarity slice. "
         "K is signed Gaussian curvature. Angles are in radians. The defect is the mean "
