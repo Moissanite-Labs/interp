@@ -102,3 +102,27 @@ jobs:
           HF_HUB_OFFLINE: "1"
           PYTHONDONTWRITEBYTECODE: "1"
         run: make verify-arms
+
+  paper-assets-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned plotting environment (Matplotlib 3.10.8 / local FreeType 2.6.1)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements-paper-assets.txt
+      - name: Regenerate and verify byte-exact paper assets & point-to-source tests
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          SOURCE_DATE_EPOCH: "0"
+          TZ: "UTC"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          make check-paper-assets
+          make test-paper-assets

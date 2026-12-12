@@ -1,0 +1,116 @@
+{
+  "schema": "transverse_interp_paper_assets_manifest.v1",
+  "generator": "scripts/generate_paper_assets.py",
+  "execution_mode": "CPU_ONLY_DETERMINISTIC_AGG",
+  "svg_hashsalt": "transverse-interp-paper-assets-v1",
+  "plotting_environment": {
+    "pinned_requirements": "requirements-paper-assets.txt",
+    "matplotlib_version": "3.10.8",
+    "freetype_version": "2.6.1",
+    "freetype_build_type": "local",
+    "numpy_version": "2.5.5",
+    "font_family": "DejaVu Sans",
+    "svg_fonttype": "path",
+    "pdf_fonttype": 42
+  },
+  "input_verdict_count": 9,
+  "generated_asset_count": 12,
+  "input_verdicts": {
+    "theory-lean/verdict.json": {
+      "arm_key": "theory_lean",
+      "bytes": 11718,
+      "sha256": "4d3d831bf8100289e9173860fa4a6a22a0e237cf9f84f30e3ffe1e28fc26bbc6"
+    },
+    "superposition-grokking/verdict.json": {
+      "arm_key": "superposition_grokking",
+      "bytes": 724921,
+      "sha256": "c7c60d63baddb7f7e0998255c6b700423cd1328e9b2972fc34c667f2a8a504e4"
+    },
+    "real-llm-tomography/verdict.json": {
+      "arm_key": "real_llm_tomography",
+      "bytes": 126474,
+      "sha256": "9d8e995301c1c35ef211388114b8a0de8ac00d3c561bc3b1474d924bb6f0237f"
+    },
+    "platos-key-base-instruct/verdict.json": {
+      "arm_key": "platos_key",
+      "bytes": 70322,
+      "sha256": "13e494037e3104c6f665bfb53541364bb003e4027cec24f24fd107a75db781f4"
+    },
+    "cross-family-stitching/verdict.json": {
+      "arm_key": "cross_family",
+      "bytes": 78102,
+      "sha256": "1fbd03b5ea3d44bb8d903892b7582b08a0982315c765f38809da66e84e3df943"
+    },
+    "whitened-platos-key/verdict.json": {
+      "arm_key": "whitened_platos_key",
+      "bytes": 249381,
+      "sha256": "7481ebfd1a29e1bac7c326b69b1c252115a7eec16e294f1f9247379c23d05add"
+    },
+    "simplex-polymer/verdict.json": {
+      "arm_key": "simplex_polymer",
+      "bytes": 23005,
+      "sha256": "74bb4b48ed73e92f725a145ad17389c58737d31f8f2c4164a026dcf680804ac5"
+    },
+    "gl-gauge-theory/STAGE1_VERDICT.json": {
+      "arm_key": "gl_gauge_theory",
+      "bytes": 7279,
+      "sha256": "9a9ddadec3431b69c3b1514e8a7d0da932b2ca9dbb1b7dc196e03af4039d1fec"
+    },
+    "polymer-lean/STAGE1_VERDICT.json": {
+      "arm_key": "polymer_lean",
+      "bytes": 8442,
+      "sha256": "cea46e4a24ab23136ede1fcda2c6340e490f1a79db22b21cbc5d6dd75630a685"
+    }
+  },
+  "generated_assets": {
+    "table_01_all_arms_scorecard.tex": {
+      "bytes": 2869,
+      "sha256": "0fc892bf5ca42e1aed3371fe26c9e00b483d4b18eee30717e771d4966734b2cb"
+    },
+    "table_02_formal_lean_axioms.tex": {
+      "bytes": 1264,
+      "sha256": "408f1184820aabc506fe98c2ffda9dfd85cbad38ac07ea7d84927e31e7a78000"
+    },
+    "table_03_arm3d_whitened_procrustes.tex": {
+      "bytes": 1990,
+      "sha256": "08d846c3a6a8426a4915fef007fc87745a211a7c665ececa744596c0c0fb5711"
+    },
+    "table_04_arm3e_simplex_polymer.tex": {
+      "bytes": 2726,
+      "sha256": "3bdbe04fbecf63f79233bd046039f7b839b9c6e5bc43ac87209d85398fbcac79"
+    },
+    "fig_01_superposition_vs_sae.svg": {
+      "bytes": 149043,
+      "sha256": "ea6f416e06f8e1a14ee663367e089ef46577619725062f03510ae6951732a14f"
+    },
+    "fig_01_superposition_vs_sae.pdf": {
+      "bytes": 38171,
+      "sha256": "81cfec58cde610bb9e88c979859767ebb1e224759a6b3180bdf8b72a5953f69e"
+    },
+    "fig_02_real_llm_causal_and_prefix_kv.svg": {
+      "bytes": 154632,
+      "sha256": "df8b72081aa311e88d563fc0a3a37685b4383fa3f9c26e9f2c442a1c960e1e19"
+    },
+    "fig_02_real_llm_causal_and_prefix_kv.pdf": {
+      "bytes": 39344,
+      "sha256": "64228a188c48af1120def2ae7c9f477e0d6cd05d853903514fa7ce39cb0ec3c1"
+    },
+    "fig_03_whitened_procrustes_closure.svg": {
+      "bytes": 141239,
+      "sha256": "9b7ef617e0454333ca9c2419674fee8341530d8c98734d892c53f86a88706102"
+    },
+    "fig_03_whitened_procrustes_closure.pdf": {
+      "bytes": 36554,
+      "sha256": "56de7f15997300e204e4675909b1ed75e4f49c127b713ecf026847d0e5a8f78a"
+    },
+    "fig_04_simplex_polymer_and_lean_axioms.svg": {
+      "bytes": 131963,
+      "sha256": "3ed15d01e96779f201424c97eb461bf2c63b17c5c283081361e11326da8e1ee3"
+    },
+    "fig_04_simplex_polymer_and_lean_axioms.pdf": {
+      "bytes": 36057,
+      "sha256": "cff7704974d5fcab96762fd802ad39e36bb61d04f99a60d01aa55bddc752063d"
+    }
+  },
+  "bundle_sha256": "d21f1a03e7c6b097d0ce5e438fa030880c861a221d79d2ed4f74e1c38311027c"
+}
