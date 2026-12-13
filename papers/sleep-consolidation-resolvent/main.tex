@@ -112,7 +112,7 @@ If $u$ is orthogonal to a stored memory $v$, $R$ preserves both the local field 
 Theorem~\ref{thm:rem} certifies local-field fixed-point stability rather than global Monte Carlo basin volumes; its critical diagnostic lesson is that scalar energy-gap monotonicity masks catastrophic memory erasure past $p/q = 2$.
 \end{remark}
 
-\subsection{Family 3: Nested \texorpdfstring{$1 : r : r^2$}{1:r:r\string^2} Phase Gating and Pulsatile Clearance}
+\subsection{Family 3: Nested \texorpdfstring{$1 : r : r^2$}{1:r:r-squared} Phase Gating and Pulsatile Clearance}
 
 Let three discrete clocks tick in integer ratio $1 : r : r^2$, where active replay windows align with slow-\texttt{UP} slots, and let $x_k$ track accumulated outlier or residual load under per-step awake drift $d > 0$ and pulsatile clearance ratio $0 < p/q < 1$ ($x_{k+1} = \frac{p}{q}(x_k + d)$).
 
@@ -216,7 +216,7 @@ Dually, $\bar{G}^\top(I_p + \frac{t}{n}\bar{G}\bar{G}^\top)^{-1}\bar{G}$ arises 
   \item \textbf{Quantitative Genetics:} The Lande--Arnold omitted-trait Schur complement $P_{22} - P_{21}P_{11}^{-1}P_{12}$ measuring indirect selection when unmeasured correlated characters are conditioned out \cite{lande1983measurement}.
 \end{enumerate}
 
-\subsection{Layer 3: Bit-Width Noise-Floor Transition (\texorpdfstring{$a(b) \propto 4^{-b}$}{a(b) ~ 4\string^{-b\string}}) and Flat-Rotation Braid}
+\subsection{Layer 3: Bit-Width Noise-Floor Transition (\texorpdfstring{$a(b) \propto 4^{-b}$}{a(b) ~ 4(-b)}) and Flat-Rotation Braid}
 
 Under uniform $b$-bit quantization with bin width $\Delta_b \propto 2^{-b}$, scalar rounding introduces approximately additive noise variance $\sigma_q^2 = \Delta_b^2 / 12 \propto 4^{-b}$. Matching Tikhonov regularization to the quantization noise-to-signal ratio therefore dictates
 \begin{equation}
