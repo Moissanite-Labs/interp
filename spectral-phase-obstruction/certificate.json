@@ -1,0 +1,1914 @@
+{
+  "meta": {
+    "schema": "spectral-phase-obstruction-v1",
+    "prior_art": "arXiv:2609.00788",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "total_lean_theorems": 197,
+    "total_axioms": 0,
+    "module_theorem_counts": {
+      "SpectralPhaseObstruction/IntArith.lean": 100,
+      "SpectralPhaseObstruction/HaarBox2D.lean": 48,
+      "SpectralPhaseObstruction/SpectralPhase.lean": 30,
+      "SpectralPhaseObstruction/LipschitzControl.lean": 19
+    },
+    "lean_sha256": {
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lakefile.toml": "c669179aa192a529e37e0f65ec4ae4b4218e6534935d656c9d032287c584dc14",
+      "lake-manifest.json": "c5a390031a84ee586158f1a625a26bfc6a4380ce3d04d52dc7af3be1aa63c52a",
+      "SpectralPhaseObstruction.lean": "4024c35f0868b665288dd8c981651ee37228b5dde19a72d577b8fe503879e022",
+      "SpectralPhaseObstruction/IntArith.lean": "9a5559144577970cf98a58120ee0c7c2383ed2f3e8755ff41ca9385e50794678",
+      "SpectralPhaseObstruction/HaarBox2D.lean": "88c7d6186056ea93b03bc19337eac46f9a352de4e360dfbb1fb8081ad42970c2",
+      "SpectralPhaseObstruction/SpectralPhase.lean": "ade59ddbde9a56f6bb4845c7f5314f5686047425ebcaace27696a56b9d1f4bcd",
+      "SpectralPhaseObstruction/LipschitzControl.lean": "220ec856ee09f0865a417cac78dcee8dc47ccfdb8eb04b86f488a2a85eeb69cf",
+      "VerifyAxioms.lean": "78a8bcc5af6d9db52c52d8662ef80268677fb07e36be8326c0cf030288f7fc35"
+    }
+  },
+  "haar_2d_patches": [
+    {
+      "name": "nyquist_checkerboard",
+      "grid": [
+        [
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15
+        ],
+        [
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15
+        ],
+        [
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15
+        ],
+        [
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15,
+          -15,
+          15
+        ]
+      ],
+      "energy": 14400,
+      "ll_energy": 0,
+      "lh_energy": 0,
+      "hl_energy": 0,
+      "hh_energy": 57600,
+      "box_proj4_energy": 0,
+      "box_resid4_energy": 230400,
+      "survival_ratio": {
+        "num": 0,
+        "den": 1
+      },
+      "attenuation_ratio": {
+        "num": 1,
+        "den": 1
+      }
+    },
+    {
+      "name": "lh_vertical_stripes",
+      "grid": [
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        [
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12
+        ],
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        [
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12
+        ],
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        [
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12
+        ],
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        [
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12,
+          -12
+        ]
+      ],
+      "energy": 9216,
+      "ll_energy": 0,
+      "lh_energy": 36864,
+      "hl_energy": 0,
+      "hh_energy": 0,
+      "box_proj4_energy": 0,
+      "box_resid4_energy": 147456,
+      "survival_ratio": {
+        "num": 0,
+        "den": 1
+      },
+      "attenuation_ratio": {
+        "num": 1,
+        "den": 1
+      }
+    },
+    {
+      "name": "hl_horizontal_stripes",
+      "grid": [
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ],
+        [
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11,
+          11,
+          -11
+        ]
+      ],
+      "energy": 7744,
+      "ll_energy": 0,
+      "lh_energy": 0,
+      "hl_energy": 30976,
+      "hh_energy": 0,
+      "box_proj4_energy": 0,
+      "box_resid4_energy": 123904,
+      "survival_ratio": {
+        "num": 0,
+        "den": 1
+      },
+      "attenuation_ratio": {
+        "num": 1,
+        "den": 1
+      }
+    },
+    {
+      "name": "ocr_piecewise_constant_stroke",
+      "grid": [
+        [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          20,
+          20,
+          20,
+          0,
+          0
+        ]
+      ],
+      "energy": 16000,
+      "ll_energy": 64000,
+      "lh_energy": 0,
+      "hl_energy": 0,
+      "hh_energy": 0,
+      "box_proj4_energy": 256000,
+      "box_resid4_energy": 0,
+      "survival_ratio": {
+        "num": 1,
+        "den": 1
+      },
+      "attenuation_ratio": {
+        "num": 0,
+        "den": 1
+      }
+    },
+    {
+      "name": "ocr_plus_nyquist_superposition",
+      "grid": [
+        [
+          35,
+          5,
+          35,
+          5,
+          35,
+          5,
+          35,
+          5
+        ],
+        [
+          5,
+          35,
+          5,
+          35,
+          5,
+          35,
+          5,
+          35
+        ],
+        [
+          15,
+          -15,
+          35,
+          5,
+          35,
+          5,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          5,
+          35,
+          5,
+          35,
+          -15,
+          15
+        ],
+        [
+          15,
+          -15,
+          35,
+          5,
+          35,
+          5,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          5,
+          35,
+          5,
+          35,
+          -15,
+          15
+        ],
+        [
+          15,
+          -15,
+          35,
+          5,
+          35,
+          5,
+          15,
+          -15
+        ],
+        [
+          -15,
+          15,
+          5,
+          35,
+          5,
+          35,
+          -15,
+          15
+        ]
+      ],
+      "energy": 30400,
+      "ll_energy": 64000,
+      "lh_energy": 0,
+      "hl_energy": 0,
+      "hh_energy": 57600,
+      "box_proj4_energy": 256000,
+      "box_resid4_energy": 230400,
+      "survival_ratio": {
+        "num": 10,
+        "den": 19
+      },
+      "attenuation_ratio": {
+        "num": 9,
+        "den": 19
+      }
+    },
+    {
+      "name": "mixed_natural_patch",
+      "grid": [
+        [
+          -2,
+          3,
+          8,
+          -6,
+          -1,
+          4,
+          9,
+          -5
+        ],
+        [
+          1,
+          6,
+          -8,
+          -3,
+          2,
+          7,
+          -7,
+          -2
+        ],
+        [
+          4,
+          9,
+          -5,
+          0,
+          5,
+          -9,
+          -4,
+          1
+        ],
+        [
+          7,
+          -7,
+          -2,
+          3,
+          8,
+          -6,
+          -1,
+          4
+        ],
+        [
+          -9,
+          -4,
+          1,
+          6,
+          -8,
+          -3,
+          2,
+          7
+        ],
+        [
+          -6,
+          -1,
+          4,
+          9,
+          -5,
+          0,
+          5,
+          -9
+        ],
+        [
+          -3,
+          2,
+          7,
+          -7,
+          -2,
+          3,
+          8,
+          -6
+        ],
+        [
+          0,
+          5,
+          -9,
+          -4,
+          1,
+          6,
+          -8,
+          -3
+        ]
+      ],
+      "energy": 1906,
+      "ll_energy": 1914,
+      "lh_energy": 1374,
+      "hl_energy": 2170,
+      "hh_energy": 2166,
+      "box_proj4_energy": 7656,
+      "box_resid4_energy": 22840,
+      "survival_ratio": {
+        "num": 957,
+        "den": 3812
+      },
+      "attenuation_ratio": {
+        "num": 2855,
+        "den": 3812
+      }
+    }
+  ],
+  "spectral_phase": {
+    "base_spectrum": [
+      [
+        5,
+        -3
+      ],
+      [
+        -7,
+        4
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        -2,
+        -9
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        -4,
+        1
+      ]
+    ],
+    "radial_weights": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      1
+    ],
+    "total_power": 426,
+    "weighted_radial_power": 761,
+    "uniform_rotations": [
+      {
+        "p": 1,
+        "q": 3,
+        "D": 10,
+        "C": 8,
+        "S": 6,
+        "rotated_bins": [
+          [
+            58,
+            6
+          ],
+          [
+            -80,
+            -10
+          ],
+          [
+            76,
+            82
+          ],
+          [
+            38,
+            -84
+          ],
+          [
+            0,
+            100
+          ],
+          [
+            -38,
+            -16
+          ]
+        ],
+        "bin_chordal_dist_sq": [
+          1360,
+          2600,
+          5000,
+          3400,
+          4000,
+          680
+        ],
+        "total_chordal_dist_sq": 17040,
+        "divergence_ratio": {
+          "num": 2,
+          "den": 5
+        }
+      },
+      {
+        "p": 1,
+        "q": 2,
+        "D": 5,
+        "C": 3,
+        "S": 4,
+        "rotated_bins": [
+          [
+            27,
+            11
+          ],
+          [
+            -37,
+            -16
+          ],
+          [
+            25,
+            50
+          ],
+          [
+            30,
+            -35
+          ],
+          [
+            -14,
+            48
+          ],
+          [
+            -16,
+            -13
+          ]
+        ],
+        "bin_chordal_dist_sq": [
+          680,
+          1300,
+          2500,
+          1700,
+          2000,
+          340
+        ],
+        "total_chordal_dist_sq": 8520,
+        "divergence_ratio": {
+          "num": 4,
+          "den": 5
+        }
+      },
+      {
+        "p": 1,
+        "q": 1,
+        "D": 2,
+        "C": 0,
+        "S": 2,
+        "rotated_bins": [
+          [
+            6,
+            10
+          ],
+          [
+            -8,
+            -14
+          ],
+          [
+            -4,
+            22
+          ],
+          [
+            18,
+            -4
+          ],
+          [
+            -16,
+            12
+          ],
+          [
+            -2,
+            -8
+          ]
+        ],
+        "bin_chordal_dist_sq": [
+          272,
+          520,
+          1000,
+          680,
+          800,
+          136
+        ],
+        "total_chordal_dist_sq": 3408,
+        "divergence_ratio": {
+          "num": 2,
+          "den": 1
+        }
+      },
+      {
+        "p": 2,
+        "q": 1,
+        "D": 5,
+        "C": -3,
+        "S": 4,
+        "rotated_bins": [
+          [
+            -3,
+            29
+          ],
+          [
+            5,
+            -40
+          ],
+          [
+            -41,
+            38
+          ],
+          [
+            42,
+            19
+          ],
+          [
+            -50,
+            0
+          ],
+          [
+            8,
+            -19
+          ]
+        ],
+        "bin_chordal_dist_sq": [
+          2720,
+          5200,
+          10000,
+          6800,
+          8000,
+          1360
+        ],
+        "total_chordal_dist_sq": 34080,
+        "divergence_ratio": {
+          "num": 16,
+          "den": 5
+        }
+      },
+      {
+        "p": 3,
+        "q": 1,
+        "D": 10,
+        "C": -8,
+        "S": 6,
+        "rotated_bins": [
+          [
+            -22,
+            54
+          ],
+          [
+            32,
+            -74
+          ],
+          [
+            -100,
+            50
+          ],
+          [
+            70,
+            60
+          ],
+          [
+            -96,
+            -28
+          ],
+          [
+            26,
+            -32
+          ]
+        ],
+        "bin_chordal_dist_sq": [
+          12240,
+          23400,
+          45000,
+          30600,
+          36000,
+          6120
+        ],
+        "total_chordal_dist_sq": 153360,
+        "divergence_ratio": {
+          "num": 18,
+          "den": 5
+        }
+      }
+    ],
+    "phase_invert": {
+      "rotated_bins": [
+        [
+          -5,
+          3
+        ],
+        [
+          7,
+          -4
+        ],
+        [
+          -11,
+          -2
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          -6,
+          -8
+        ],
+        [
+          4,
+          -1
+        ]
+      ],
+      "bin_chordal_dist_sq": [
+        136,
+        260,
+        500,
+        340,
+        400,
+        68
+      ],
+      "total_chordal_dist_sq": 1704,
+      "divergence_ratio": {
+        "num": 4,
+        "den": 1
+      }
+    },
+    "heterogeneous_rotations": [
+      {
+        "p": 1,
+        "q": 3,
+        "weight": 1,
+        "x": [
+          5,
+          -3
+        ],
+        "y": [
+          58,
+          6
+        ],
+        "D": 10,
+        "chordal_dist_sq": 1360
+      },
+      {
+        "p": 1,
+        "q": 2,
+        "weight": 2,
+        "x": [
+          -7,
+          4
+        ],
+        "y": [
+          -37,
+          -16
+        ],
+        "D": 5,
+        "chordal_dist_sq": 1300
+      },
+      {
+        "p": 1,
+        "q": 1,
+        "weight": 1,
+        "x": [
+          11,
+          2
+        ],
+        "y": [
+          -4,
+          22
+        ],
+        "D": 2,
+        "chordal_dist_sq": 1000
+      },
+      {
+        "p": 2,
+        "q": 1,
+        "weight": 3,
+        "x": [
+          -2,
+          -9
+        ],
+        "y": [
+          42,
+          19
+        ],
+        "D": 5,
+        "chordal_dist_sq": 6800
+      },
+      {
+        "p": 3,
+        "q": 1,
+        "weight": 2,
+        "x": [
+          6,
+          8
+        ],
+        "y": [
+          -96,
+          -28
+        ],
+        "D": 10,
+        "chordal_dist_sq": 36000
+      },
+      {
+        "p": -1,
+        "q": 4,
+        "weight": 1,
+        "x": [
+          -4,
+          1
+        ],
+        "y": [
+          -52,
+          47
+        ],
+        "D": 17,
+        "chordal_dist_sq": 1156
+      }
+    ],
+    "rotation_composition": {
+      "p1": 1,
+      "q1": 3,
+      "p2": 1,
+      "q2": 2,
+      "p3": 5,
+      "q3": 5,
+      "x": [
+        7,
+        -5
+      ],
+      "y_composed": [
+        250,
+        350
+      ],
+      "y_direct": [
+        250,
+        350
+      ]
+    }
+  },
+  "lowpass_survival": {
+    "ab": [
+      3,
+      4
+    ],
+    "base_energy": 800,
+    "base_high_freq_energy": 0,
+    "base_dft64_powers": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          204800,
+          102400
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          204800,
+          -102400
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          204800,
+          -102400
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          204800,
+          102400
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "base_dft64_total_power": [
+      819200,
+      0
+    ],
+    "rotations": [
+      {
+        "p": 1,
+        "q": 3,
+        "D": 10,
+        "y_ab": [
+          0,
+          50
+        ],
+        "delta_energy": 32000,
+        "delta_high_freq_energy": 0,
+        "delta_box_proj4_energy": 512000,
+        "delta_box_resid4_energy": 0,
+        "dft64_total_power": [
+          81920000,
+          0
+        ]
+      },
+      {
+        "p": 1,
+        "q": 2,
+        "D": 5,
+        "y_ab": [
+          -7,
+          24
+        ],
+        "delta_energy": 16000,
+        "delta_high_freq_energy": 0,
+        "delta_box_proj4_energy": 256000,
+        "delta_box_resid4_energy": 0,
+        "dft64_total_power": [
+          20480000,
+          0
+        ]
+      },
+      {
+        "p": 1,
+        "q": 1,
+        "D": 2,
+        "y_ab": [
+          -8,
+          6
+        ],
+        "delta_energy": 6400,
+        "delta_high_freq_energy": 0,
+        "delta_box_proj4_energy": 102400,
+        "delta_box_resid4_energy": 0,
+        "dft64_total_power": [
+          3276800,
+          0
+        ]
+      },
+      {
+        "p": 2,
+        "q": 1,
+        "D": 5,
+        "y_ab": [
+          -25,
+          0
+        ],
+        "delta_energy": 64000,
+        "delta_high_freq_energy": 0,
+        "delta_box_proj4_energy": 1024000,
+        "delta_box_resid4_energy": 0,
+        "dft64_total_power": [
+          20480000,
+          0
+        ]
+      },
+      {
+        "p": 3,
+        "q": 1,
+        "D": 10,
+        "y_ab": [
+          -48,
+          -14
+        ],
+        "delta_energy": 288000,
+        "delta_high_freq_energy": 0,
+        "delta_box_proj4_energy": 4608000,
+        "delta_box_resid4_energy": 0,
+        "dft64_total_power": [
+          81920000,
+          0
+        ]
+      }
+    ],
+    "phase_invert": {
+      "y_ab": [
+        -3,
+        -4
+      ],
+      "delta_energy": 3200,
+      "delta_high_freq_energy": 0,
+      "delta_box_proj4_energy": 51200,
+      "delta_box_resid4_energy": 0,
+      "dft64_total_power": [
+        819200,
+        0
+      ]
+    }
+  },
+  "lipschitz_control": {
+    "a_int": [
+      [
+        2,
+        -1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        -2,
+        1
+      ],
+      [
+        -1,
+        0,
+        1,
+        2
+      ]
+    ],
+    "a_den": 4,
+    "a_frob_sq": {
+      "num": 3,
+      "den": 2
+    },
+    "L": {
+      "num": 3,
+      "den": 2
+    },
+    "gamma": {
+      "num": 1,
+      "den": 4
+    },
+    "R": 20,
+    "steps": [
+      {
+        "step": 0,
+        "h_in": [
+          {
+            "num": 3,
+            "den": 1
+          },
+          {
+            "num": -4,
+            "den": 1
+          },
+          {
+            "num": 5,
+            "den": 1
+          },
+          {
+            "num": -2,
+            "den": 1
+          }
+        ],
+        "u_raw": [
+          {
+            "num": 15,
+            "den": 4
+          },
+          {
+            "num": -3,
+            "den": 4
+          },
+          {
+            "num": -4,
+            "den": 1
+          },
+          {
+            "num": -1,
+            "den": 2
+          }
+        ],
+        "v_proj": [
+          {
+            "num": 15,
+            "den": 4
+          },
+          {
+            "num": -3,
+            "den": 4
+          },
+          {
+            "num": -4,
+            "den": 1
+          },
+          {
+            "num": -1,
+            "den": 2
+          }
+        ],
+        "h_out": [
+          {
+            "num": 63,
+            "den": 16
+          },
+          {
+            "num": -67,
+            "den": 16
+          },
+          {
+            "num": 4,
+            "den": 1
+          },
+          {
+            "num": -17,
+            "den": 8
+          }
+        ],
+        "h_in_norm_sq": {
+          "num": 54,
+          "den": 1
+        },
+        "v_proj_norm_sq": {
+          "num": 247,
+          "den": 8
+        },
+        "h_out_norm_sq": {
+          "num": 6855,
+          "den": 128
+        }
+      },
+      {
+        "step": 1,
+        "h_in": [
+          {
+            "num": 63,
+            "den": 16
+          },
+          {
+            "num": -67,
+            "den": 16
+          },
+          {
+            "num": 4,
+            "den": 1
+          },
+          {
+            "num": -17,
+            "den": 8
+          }
+        ],
+        "u_raw": [
+          {
+            "num": 257,
+            "den": 64
+          },
+          {
+            "num": -37,
+            "den": 64
+          },
+          {
+            "num": -229,
+            "den": 64
+          },
+          {
+            "num": -67,
+            "den": 64
+          }
+        ],
+        "v_proj": [
+          {
+            "num": 257,
+            "den": 64
+          },
+          {
+            "num": -37,
+            "den": 64
+          },
+          {
+            "num": -229,
+            "den": 64
+          },
+          {
+            "num": -67,
+            "den": 64
+          }
+        ],
+        "h_out": [
+          {
+            "num": 1265,
+            "den": 256
+          },
+          {
+            "num": -1109,
+            "den": 256
+          },
+          {
+            "num": 795,
+            "den": 256
+          },
+          {
+            "num": -611,
+            "den": 256
+          }
+        ],
+        "h_in_norm_sq": {
+          "num": 6855,
+          "den": 128
+        },
+        "v_proj_norm_sq": {
+          "num": 31087,
+          "den": 1024
+        },
+        "h_out_norm_sq": {
+          "num": 958863,
+          "den": 16384
+        }
+      },
+      {
+        "step": 2,
+        "h_in": [
+          {
+            "num": 1265,
+            "den": 256
+          },
+          {
+            "num": -1109,
+            "den": 256
+          },
+          {
+            "num": 795,
+            "den": 256
+          },
+          {
+            "num": -611,
+            "den": 256
+          }
+        ],
+        "u_raw": [
+          {
+            "num": 2217,
+            "den": 512
+          },
+          {
+            "num": -171,
+            "den": 512
+          },
+          {
+            "num": -1655,
+            "den": 512
+          },
+          {
+            "num": -423,
+            "den": 256
+          }
+        ],
+        "v_proj": [
+          {
+            "num": 2217,
+            "den": 512
+          },
+          {
+            "num": -171,
+            "den": 512
+          },
+          {
+            "num": -1655,
+            "den": 512
+          },
+          {
+            "num": -423,
+            "den": 256
+          }
+        ],
+        "h_out": [
+          {
+            "num": 12337,
+            "den": 2048
+          },
+          {
+            "num": -9043,
+            "den": 2048
+          },
+          {
+            "num": 4705,
+            "den": 2048
+          },
+          {
+            "num": -2867,
+            "den": 1024
+          }
+        ],
+        "h_in_norm_sq": {
+          "num": 958863,
+          "den": 16384
+        },
+        "v_proj_norm_sq": {
+          "num": 8399071,
+          "den": 262144
+        },
+        "h_out_norm_sq": {
+          "num": 288993199,
+          "den": 4194304
+        }
+      },
+      {
+        "step": 3,
+        "h_in": [
+          {
+            "num": 12337,
+            "den": 2048
+          },
+          {
+            "num": -9043,
+            "den": 2048
+          },
+          {
+            "num": 4705,
+            "den": 2048
+          },
+          {
+            "num": -2867,
+            "den": 1024
+          }
+        ],
+        "u_raw": [
+          {
+            "num": 19211,
+            "den": 4096
+          },
+          {
+            "num": -15,
+            "den": 8192
+          },
+          {
+            "num": -24187,
+            "den": 8192
+          },
+          {
+            "num": -4775,
+            "den": 2048
+          }
+        ],
+        "v_proj": [
+          {
+            "num": 19211,
+            "den": 4096
+          },
+          {
+            "num": -15,
+            "den": 8192
+          },
+          {
+            "num": -24187,
+            "den": 8192
+          },
+          {
+            "num": -4775,
+            "den": 2048
+          }
+        ],
+        "h_out": [
+          {
+            "num": 117907,
+            "den": 16384
+          },
+          {
+            "num": -144703,
+            "den": 32768
+          },
+          {
+            "num": 51093,
+            "den": 32768
+          },
+          {
+            "num": -27711,
+            "den": 8192
+          }
+        ],
+        "h_in_norm_sq": {
+          "num": 288993199,
+          "den": 4194304
+        },
+        "v_proj_norm_sq": {
+          "num": 1213035639,
+          "den": 33554432
+        },
+        "h_out_norm_sq": {
+          "num": 45722043895,
+          "den": 536870912
+        }
+      }
+    ],
+    "boundary_clamp": {
+      "h_in": [
+        40,
+        0,
+        0,
+        0
+      ],
+      "u_raw": [
+        80,
+        0,
+        0,
+        0
+      ],
+      "alpha": 1,
+      "beta": 4,
+      "R": 20,
+      "v_proj": [
+        20,
+        0,
+        0,
+        0
+      ],
+      "gamma": {
+        "num": 1,
+        "den": 4
+      },
+      "h_out": [
+        45,
+        0,
+        0,
+        0
+      ]
+    },
+    "rank1_blowup": {
+      "g": 1,
+      "d_g": 2,
+      "R": 3,
+      "cases": [
+        {
+          "k": 10,
+          "uncapped_norm_sq": {
+            "num": 36,
+            "den": 1
+          },
+          "capped_norm_sq": {
+            "num": 25,
+            "den": 4
+          }
+        },
+        {
+          "k": 100,
+          "uncapped_norm_sq": {
+            "num": 2601,
+            "den": 1
+          },
+          "capped_norm_sq": {
+            "num": 25,
+            "den": 4
+          }
+        },
+        {
+          "k": 1000,
+          "uncapped_norm_sq": {
+            "num": 251001,
+            "den": 1
+          },
+          "capped_norm_sq": {
+            "num": 25,
+            "den": 4
+          }
+        },
+        {
+          "k": 10000,
+          "uncapped_norm_sq": {
+            "num": 25010001,
+            "den": 1
+          },
+          "capped_norm_sq": {
+            "num": 25,
+            "den": 4
+          }
+        }
+      ]
+    }
+  }
+}
