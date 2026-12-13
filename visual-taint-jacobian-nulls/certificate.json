@@ -115,7 +115,7 @@
     2
   ],
   "grid_n": 8,
-  "lean_theorems": 60,
+  "lean_theorems": 111,
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "logits": {
     "box": [
@@ -230,7 +230,7 @@
     ]
   ],
   "schema": "visual_taint_jacobian_nulls_v1",
-  "sha256": "cf0b1900ac9e8d31b6174c29acc477572680f4ed60e0302274ef119dceac03d9",
+  "sha256": "686dd61f3cb81df2458d4c7f3bc6e8b3522944cf0492c86dcd7fbd8ef4f5b255",
   "signal": [
     [
       16,
@@ -348,6 +348,7 @@
     "fidelity_ok": true,
     "init_ctrl": 0,
     "init_data": 0,
+    "interleaved_ni_ok": true,
     "req": 7,
     "sequences_tested": 1555,
     "witness_broken_guard": [

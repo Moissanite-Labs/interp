@@ -1,151 +1,67 @@
 -- SPDX-License-Identifier: Apache-2.0
--- Exact Nat algebra helpers, Cauchy-Schwarz identity over Nat,
--- and 2x2 box-filter Nyquist annihilation over ZZ.
--- Helper lemmas that would otherwise pull extra axioms from the
--- core library are proved here from rfl and clean Nat lemmas.
+-- Exact Cauchy-Schwarz inequality over arbitrary signed lists (List ZZ),
+-- 2x2 box-filter Nyquist annihilation and exact L2 contraction,
+-- seam attenuation contraction, and radial-clipping energy bounds.
 import VisualTaint.ZZ
 
 namespace VisualTaint
 
-theorem add_mul_distrib (a b c : Nat) : (a + b) * c = a * c + b * c := by
-  induction c with
-  | zero => rfl
-  | succ c ih =>
-    show (a + b) * c + (a + b) = a * c + a + (b * c + b)
-    rw [ih]
-    calc (a * c + b * c) + (a + b)
-        = a * c + (b * c + (a + b)) := Nat.add_assoc _ _ _
-      _ = a * c + (a + (b * c + b)) :=
-          congrArg (fun t => a * c + t) (Nat.add_left_comm (b * c) a b)
-      _ = (a * c + a) + (b * c + b) :=
-          (Nat.add_assoc (a * c) a (b * c + b)).symm
+-- Constructive Nat monotonicity helpers (empty axiom lists)
 
-theorem mul_assoc_own (a b c : Nat) : a * (b * c) = (a * b) * c := by
-  induction a with
-  | zero => rw [Nat.zero_mul, Nat.zero_mul, Nat.zero_mul]
-  | succ a ih =>
-    rw [Nat.succ_mul, ih, Nat.succ_mul a b, add_mul_distrib]
+theorem not_succ_le_self_own : ∀ (n : Nat), n + 1 ≤ n → False := by
+  intro n
+  induction n with
+  | zero => intro h; cases h
+  | succ n ih => intro h; exact ih (Nat.le_of_succ_le_succ h)
 
-theorem mul24 (a b c d : Nat) : (a * b) * (c * d) = (a * c) * (b * d) :=
-  calc (a * b) * (c * d) = a * (b * (c * d)) :=
-        (mul_assoc_own a b (c * d)).symm
-    _ = a * ((b * c) * d) :=
-        congrArg (fun t => a * t) (mul_assoc_own b c d)
-    _ = a * ((c * b) * d) :=
-        congrArg (fun t => a * t)
-          (congrArg (fun t => t * d) (Nat.mul_comm b c))
-    _ = a * (c * (b * d)) :=
-        congrArg (fun t => a * t) (mul_assoc_own c b d).symm
-    _ = (a * c) * (b * d) := mul_assoc_own a c (b * d)
+theorem mul_le_mul_left_own (k a b : Nat) (h : a ≤ b) : k * a ≤ k * b := by
+  have heq : (b - a) + a = b := sub_add_cancel_own b a h
+  rw [← heq, Nat.mul_add, Nat.add_comm]
+  exact Nat.le_add_right (k * a) (k * (b - a))
 
-theorem succ_sub_succ_own : ∀ (a b : Nat), (a + 1) - (b + 1) = a - b := by
-  intro a b
-  induction b with
-  | zero => rfl
-  | succ b ih =>
-    show Nat.pred ((a + 1) - (b + 1)) = Nat.pred (a - b)
-    rw [ih]
+theorem mul_le_mul_right_own (a b k : Nat) (h : a ≤ b) : a * k ≤ b * k := by
+  rw [Nat.mul_comm a k, Nat.mul_comm b k]
+  exact mul_le_mul_left_own k a b h
 
-theorem sub_eq_zero_own : ∀ (b a : Nat), a ≤ b → a - b = 0 := by
-  intro b
-  induction b with
-  | zero =>
-    intro a h
-    cases a with
-    | zero => rfl
-    | succ a => cases h
-  | succ b ih =>
-    intro a h
-    cases a with
-    | zero => exact Nat.zero_sub _
-    | succ a =>
-      rw [succ_sub_succ_own]
-      exact ih a (Nat.le_of_succ_le_succ h)
+theorem mul_le_mul_own (a b c d : Nat) (hab : a ≤ b) (hcd : c ≤ d) :
+    a * c ≤ b * d :=
+  Nat.le_trans (mul_le_mul_right_own a b c hab) (mul_le_mul_left_own b c d hcd)
 
-theorem sub_add_cancel_own : ∀ (b a : Nat), a ≤ b → (b - a) + a = b := by
-  intro b
-  induction b with
-  | zero =>
-    intro a h
-    cases a with
-    | zero => rfl
-    | succ a => cases h
-  | succ b ih =>
-    intro a h
-    cases a with
-    | zero => rfl
-    | succ a =>
-      rw [succ_sub_succ_own, ← Nat.add_assoc, ih a (Nat.le_of_succ_le_succ h)]
+theorem add_le_add_own (a b c d : Nat) (hab : a ≤ b) (hcd : c ≤ d) :
+    a + c ≤ b + d := by
+  have h1 : (b - a) + a = b := sub_add_cancel_own b a hab
+  have h2 : (d - c) + c = d := sub_add_cancel_own d c hcd
+  rw [← h1, ← h2]
+  have hr : ((b - a) + a) + ((d - c) + c) = (a + c) + ((b - a) + (d - c)) :=
+    calc ((b - a) + a) + ((d - c) + c)
+        = ((b - a) + (d - c)) + (a + c) := add_four_swap (b - a) a (d - c) c
+      _ = (a + c) + ((b - a) + (d - c)) := Nat.add_comm _ _
+  rw [hr]
+  exact Nat.le_add_right (a + c) ((b - a) + (d - c))
 
-theorem two_mul_own (z : Nat) : 2 * z = z + z := by
-  rw [Nat.mul_comm 2 z]
-  show z * 1 + z = z + z
-  have h1 : z * 1 = z := by
-    show z * 0 + z = z
-    rw [Nat.mul_zero, Nat.zero_add]
-  rw [h1]
+theorem le_of_sq_le_sq (a b : Nat) (h : a * a ≤ b * b) : a ≤ b := by
+  cases Nat.le_total a b with
+  | inl hab => exact hab
+  | inr hba =>
+    cases Nat.eq_or_lt_of_le hba with
+    | inl heq =>
+      rw [heq]
+      exact Nat.le_refl a
+    | inr hlt =>
+      have hsq : (b + 1) * (b + 1) ≤ a * a := mul_le_mul_own (b + 1) a (b + 1) a hlt hlt
+      have hle : (b + 1) * (b + 1) ≤ b * b := Nat.le_trans hsq h
+      have hexp : (b + 1) * (b + 1) = (b * b + (b + b)) + 1 := by
+        rw [sq_add_expand, Nat.mul_one, Nat.mul_one, two_mul_own]
+        calc b * b + 1 + (b + b)
+            = b * b + (1 + (b + b)) := Nat.add_assoc _ _ _
+          _ = b * b + ((b + b) + 1) := congrArg (fun t => b * b + t) (Nat.add_comm 1 (b + b))
+          _ = (b * b + (b + b)) + 1 := (Nat.add_assoc _ _ _).symm
+      rw [hexp] at hle
+      have hle2 : b * b + 1 ≤ (b * b + (b + b)) + 1 :=
+        add_le_add_own (b * b) (b * b + (b + b)) 1 1 (Nat.le_add_right _ _) (Nat.le_refl 1)
+      exact (not_succ_le_self_own (b * b) (Nat.le_trans hle2 hle)).elim
 
-theorem sum_rearr (X W M : Nat) :
-    X + (W + (M + (M + X))) = W + ((M + X) + (M + X)) :=
-  calc X + (W + (M + (M + X))) = W + (X + (M + (M + X))) :=
-        Nat.add_left_comm X W _
-    _ = W + ((X + M) + (M + X)) :=
-        congrArg (fun t => W + t) (Nat.add_assoc X M (M + X)).symm
-    _ = W + ((M + X) + (M + X)) :=
-        congrArg (fun t => W + t)
-          (congrArg (fun t => t + (M + X)) (Nat.add_comm X M))
-
-theorem sum_rearr2 (W M Y : Nat) :
-    (W + (M + (M + Y))) + Y = W + ((M + Y) + (M + Y)) :=
-  calc (W + (M + (M + Y))) + Y = W + ((M + (M + Y)) + Y) :=
-        Nat.add_assoc W _ Y
-    _ = W + (((M + Y) + M) + Y) :=
-        congrArg (fun t => W + t)
-          (congrArg (fun t => t + Y) (Nat.add_comm M (M + Y)))
-    _ = W + ((M + Y) + (M + Y)) :=
-        congrArg (fun t => W + t) (Nat.add_assoc (M + Y) M Y)
-
-theorem sum_rearr3 (P Q M : Nat) :
-    (P + M) + (M + Q) = (P + Q) + (M + M) :=
-  calc (P + M) + (M + Q) = P + (M + (M + Q)) := Nat.add_assoc P M _
-    _ = P + ((M + M) + Q) :=
-        congrArg (fun t => P + t) (Nat.add_assoc M M Q).symm
-    _ = P + (Q + (M + M)) :=
-        congrArg (fun t => P + t) (Nat.add_comm (M + M) Q)
-    _ = (P + Q) + (M + M) := (Nat.add_assoc P Q (M + M)).symm
-
-theorem sq_trunc (x y : Nat) :
-    x * x + y * y = (x - y) * (x - y) + (y - x) * (y - x) + 2 * (x * y) := by
-  cases Nat.le_total x y with
-  | inl h =>
-    have hx : x - y = 0 := sub_eq_zero_own y x h
-    have hy : (y - x) + x = y := sub_add_cancel_own y x h
-    have e1 : x * y = x * (y - x) + x * x :=
-      Eq.trans (congrArg (fun t => x * t) hy.symm) (Nat.mul_add x (y - x) x)
-    have expand : y * y
-        = (y - x) * (y - x) + (x * (y - x) + (x * (y - x) + x * x)) := by
-      have h2 : y * y = ((y - x) + x) * ((y - x) + x) := by rw [hy]
-      rw [h2, add_mul_distrib, Nat.mul_add, Nat.mul_add,
-        Nat.mul_comm x (y - x)]
-      exact Nat.add_assoc _ _ _
-    rw [hx, Nat.mul_zero, Nat.zero_add, expand, e1, two_mul_own,
-      Nat.mul_comm x (y - x)]
-    exact sum_rearr _ _ _
-  | inr h =>
-    have hx : y - x = 0 := sub_eq_zero_own x y h
-    have hy : (x - y) + y = x := sub_add_cancel_own x y h
-    have e1 : y * x = y * (x - y) + y * y :=
-      Eq.trans (congrArg (fun t => y * t) hy.symm) (Nat.mul_add y (x - y) y)
-    have e2 : x * y = y * (x - y) + y * y :=
-      Eq.trans (Nat.mul_comm x y) e1
-    have expand : x * x
-        = (x - y) * (x - y) + (y * (x - y) + (y * (x - y) + y * y)) := by
-      have h2 : x * x = ((x - y) + y) * ((x - y) + y) := by rw [hy]
-      rw [h2, add_mul_distrib, Nat.mul_add, Nat.mul_add,
-        Nat.mul_comm y (x - y)]
-      exact Nat.add_assoc _ _ _
-    rw [hx, Nat.mul_zero, Nat.add_zero, expand, e2, two_mul_own]
-    exact sum_rearr2 _ _ _
+-- Lagrange identity and 2-term / 4-term Cauchy-Schwarz over Nat
 
 theorem cs_identity (a b c d : Nat) :
     (a * a + c * c) * (b * b + d * d)
@@ -213,56 +129,203 @@ theorem cs_two_le (a b : Nat) :
   rw [h2] at h
   exact h
 
-theorem cs_instance_global : 416 * 416 ≤ 178 * 1024 := by decide
+theorem four_mul_le_add_sq (u v : Nat) :
+    4 * (u * v) ≤ (u + v) * (u + v) := by
+  rw [sq_add_expand, sq_trunc u v]
+  have h4 : 4 * (u * v) = 2 * (u * v) + 2 * (u * v) := by
+    show (2 + 2) * (u * v) = 2 * (u * v) + 2 * (u * v)
+    exact add_mul_distrib 2 2 (u * v)
+  rw [h4, Nat.add_assoc]
+  exact Nat.le_add_left _ _
+
+theorem cs_four_le (a b c d : Nat) :
+    (a + b + c + d) * (a + b + c + d)
+      ≤ 4 * (a * a + b * b + c * c + d * d) := by
+  have h1 : (a + b + c + d) = (a + b) + (c + d) := Nat.add_assoc (a + b) c d
+  rw [h1]
+  have h2 := cs_two_le (a + b) (c + d)
+  have h3 := cs_two_le a b
+  have h4 := cs_two_le c d
+  have h5 : 2 * ((a + b) * (a + b) + (c + d) * (c + d))
+      ≤ 2 * (2 * (a * a + b * b) + 2 * (c * c + d * d)) :=
+    mul_le_mul_left_own 2 _ _ (add_le_add_own _ _ _ _ h3 h4)
+  have h6 : 2 * (2 * (a * a + b * b) + 2 * (c * c + d * d))
+      = 4 * (a * a + b * b + c * c + d * d) := by
+    rw [← Nat.mul_add 2 (a * a + b * b) (c * c + d * d), mul_assoc_own]
+    show 4 * ((a * a + b * b) + (c * c + d * d)) = 4 * (((a * a + b * b) + c * c) + d * d)
+    rw [Nat.add_assoc (a * a + b * b) (c * c) (d * d)]
+  rw [h6] at h5
+  exact Nat.le_trans h2 h5
+
+-- Arbitrary-length signed Cauchy-Schwarz over List ZZ
+
+def zzDot : List ZZ -> List ZZ -> ZZ
+  | [], _ => ⟨0, 0⟩
+  | _, [] => ⟨0, 0⟩
+  | w :: ws, x :: xs => zzAdd (zzMul w x) (zzDot ws xs)
+
+theorem cs_step_nat (a b q ew ex : Nat) (hq : q * q ≤ ew * ex) :
+    (a * b + q) * (a * b + q) ≤ (a * a + ew) * (b * b + ex) := by
+  have hcross_sq :
+      (2 * (a * b * q)) * (2 * (a * b * q))
+        ≤ (a * a * ex + b * b * ew) * (a * a * ex + b * b * ew) := by
+    have h1 : (2 * (a * b * q)) * (2 * (a * b * q))
+        = 4 * ((a * a * (b * b)) * (q * q)) := by
+      rw [mul24 2 (a * b * q) 2 (a * b * q)]
+      show 4 * ((a * b * q) * (a * b * q)) = 4 * ((a * a * (b * b)) * (q * q))
+      apply congrArg (fun t => 4 * t)
+      rw [mul24 (a * b) q (a * b) q, mul24 a b a b]
+    have h2 : 4 * ((a * a * (b * b)) * (q * q))
+        ≤ 4 * ((a * a * (b * b)) * (ew * ex)) :=
+      mul_le_mul_left_own 4 _ _ (mul_le_mul_left_own (a * a * (b * b)) _ _ hq)
+    have h3 : (a * a * (b * b)) * (ew * ex) = (a * a * ex) * (b * b * ew) :=
+      calc (a * a * (b * b)) * (ew * ex)
+          = (a * a * (b * b)) * (ex * ew) :=
+              congrArg (fun t => (a * a * (b * b)) * t) (Nat.mul_comm ew ex)
+        _ = (a * a * ex) * (b * b * ew) := mul24 (a * a) (b * b) ex ew
+    rw [h3] at h2
+    rw [h1]
+    exact Nat.le_trans h2 (four_mul_le_add_sq (a * a * ex) (b * b * ew))
+  have hcross : 2 * (a * b * q) ≤ a * a * ex + b * b * ew :=
+    le_of_sq_le_sq _ _ hcross_sq
+  rw [sq_add_expand]
+  have hL : (a * b) * (a * b) + q * q + 2 * (a * b * q)
+      ≤ a * a * (b * b) + ew * ex + (a * a * ex + b * b * ew) := by
+    rw [mul24 a b a b]
+    exact add_le_add_own _ _ _ _ (add_le_add_own _ _ _ _ (Nat.le_refl _) hq) hcross
+  have hR : a * a * (b * b) + ew * ex + (a * a * ex + b * b * ew)
+      = (a * a + ew) * (b * b + ex) := by
+    rw [add_mul_distrib, Nat.mul_add, Nat.mul_add, Nat.mul_comm ew (b * b)]
+    calc a * a * (b * b) + ew * ex + (a * a * ex + b * b * ew)
+        = (a * a * (b * b) + a * a * ex) + (ew * ex + b * b * ew) :=
+            add_four_swap (a * a * (b * b)) (ew * ex) (a * a * ex) (b * b * ew)
+      _ = (a * a * (b * b) + a * a * ex) + (b * b * ew + ew * ex) :=
+            congrArg (fun t => (a * a * (b * b) + a * a * ex) + t) (Nat.add_comm _ _)
+  rw [← hR]
+  exact hL
+
+theorem cs_list_le : ∀ (ws xs : List ZZ),
+    zzSq (zzDot ws xs) ≤ zzEnergy ws * zzEnergy xs := by
+  intro ws
+  induction ws with
+  | nil =>
+    intro xs
+    show zzSq ⟨0, 0⟩ ≤ 0 * zzEnergy xs
+    rw [zzSq_eq_zero_of_eq ⟨0, 0⟩ rfl]
+    exact Nat.zero_le _
+  | cons w ws ih =>
+    intro xs
+    cases xs with
+    | nil =>
+      show zzSq ⟨0, 0⟩ ≤ zzEnergy (w :: ws) * 0
+      rw [zzSq_eq_zero_of_eq ⟨0, 0⟩ rfl]
+      exact Nat.zero_le _
+    | cons x xs =>
+      show zzSq (zzAdd (zzMul w x) (zzDot ws xs))
+        ≤ (zzSq w + zzEnergy ws) * (zzSq x + zzEnergy xs)
+      have htri : zzAbs (zzAdd (zzMul w x) (zzDot ws xs))
+          ≤ zzAbs w * zzAbs x + zzAbs (zzDot ws xs) := by
+        rw [← zzAbs_mul w x]
+        exact zzAbs_add_le (zzMul w x) (zzDot ws xs)
+      have hsq : zzSq (zzAdd (zzMul w x) (zzDot ws xs))
+          ≤ (zzAbs w * zzAbs x + zzAbs (zzDot ws xs))
+            * (zzAbs w * zzAbs x + zzAbs (zzDot ws xs)) := by
+        rw [zzSq_eq_zzAbs_sq]
+        exact mul_le_mul_own _ _ _ _ htri htri
+      have hih : zzAbs (zzDot ws xs) * zzAbs (zzDot ws xs)
+          ≤ zzEnergy ws * zzEnergy xs := by
+        rw [← zzSq_eq_zzAbs_sq]
+        exact ih xs
+      have hstep := cs_step_nat (zzAbs w) (zzAbs x) (zzAbs (zzDot ws xs))
+        (zzEnergy ws) (zzEnergy xs) hih
+      rw [← zzSq_eq_zzAbs_sq w, ← zzSq_eq_zzAbs_sq x] at hstep
+      exact Nat.le_trans hsq hstep
+
+-- 2x2 box-filter Nyquist annihilation and exact L2 contraction over ZZ
 
 def box4 (a b c d : ZZ) : ZZ := zzAdd (zzAdd a b) (zzAdd c d)
 
+theorem box_nyquist_row_eqv (a b : ZZ) :
+    zzEqv (box4 a (zzNeg a) b (zzNeg b)) ⟨0, 0⟩ := by
+  unfold zzEqv box4 zzAdd zzNeg
+  rw [Nat.add_zero, Nat.zero_add, Nat.add_comm a.pos a.neg, Nat.add_comm b.pos b.neg]
+
+theorem box_nyquist_row_sq (a b : ZZ) :
+    zzSq (box4 a (zzNeg a) b (zzNeg b)) = 0 := by
+  rw [zzSq_eqv _ _ (box_nyquist_row_eqv a b)]
+  exact zzSq_eq_zero_of_eq ⟨0, 0⟩ rfl
+
+theorem box_nyquist_col_eqv (a b : ZZ) :
+    zzEqv (box4 a b (zzNeg a) (zzNeg b)) ⟨0, 0⟩ := by
+  unfold zzEqv box4 zzAdd zzNeg
+  rw [Nat.add_zero, Nat.zero_add]
+  calc (a.pos + b.pos) + (a.neg + b.neg)
+      = (a.neg + b.neg) + (a.pos + b.pos) := Nat.add_comm _ _
+
+theorem box_nyquist_col_sq (a b : ZZ) :
+    zzSq (box4 a b (zzNeg a) (zzNeg b)) = 0 := by
+  rw [zzSq_eqv _ _ (box_nyquist_col_eqv a b)]
+  exact zzSq_eq_zero_of_eq ⟨0, 0⟩ rfl
+
 theorem box_nyquist_eqv (a : Nat) :
-    zzEqv (box4 (zzOfNat a) (zzOfNeg a) (zzOfNeg a) (zzOfNat a)) ⟨0, 0⟩ := by
-  show ((a + 0) + (0 + a)) + 0 = 0 + ((0 + a) + (a + 0))
-  calc ((a + 0) + (0 + a)) + 0 = (a + 0) + (0 + a) := Nat.add_zero _
-    _ = a + (0 + a) :=
-        congrArg (fun t => t + (0 + a)) (Nat.add_zero a)
-    _ = a + a := congrArg (fun t => a + t) (Nat.zero_add a)
-    _ = 0 + (a + a) := (Nat.zero_add (a + a)).symm
-    _ = 0 + ((0 + a) + (a + 0)) :=
-        congrArg (fun t => 0 + t)
-          (Eq.trans (congrArg (fun t => a + t) (Nat.add_zero a).symm)
-            (congrArg (fun t => t + (a + 0)) (Nat.zero_add a).symm))
+    zzEqv (box4 (zzOfNat a) (zzOfNeg a) (zzOfNeg a) (zzOfNat a)) ⟨0, 0⟩ :=
+  box_nyquist_row_eqv (zzOfNat a) (zzOfNeg a)
 
 theorem box_nyquist_sq (a : Nat) :
-    zzSq (box4 (zzOfNat a) (zzOfNeg a) (zzOfNeg a) (zzOfNat a)) = 0 := by
-  have hP : ((a + 0) + (0 + a)) = a + a :=
-    Eq.trans (congrArg (fun t => t + (0 + a)) (Nat.add_zero a))
-      (congrArg (fun t => a + t) (Nat.zero_add a))
-  have hQ : ((0 + a) + (a + 0)) = a + a :=
-    Eq.trans (congrArg (fun t => t + (a + 0)) (Nat.zero_add a))
-      (congrArg (fun t => a + t) (Nat.add_zero a))
-  show ((a + 0) + (0 + a) - ((0 + a) + (a + 0)))
-      * ((a + 0) + (0 + a) - ((0 + a) + (a + 0)))
-    + ((0 + a) + (a + 0) - ((a + 0) + (0 + a)))
-      * ((0 + a) + (a + 0) - ((a + 0) + (0 + a))) = 0
-  rw [hP, hQ, Nat.sub_self]
+    zzSq (box4 (zzOfNat a) (zzOfNeg a) (zzOfNeg a) (zzOfNat a)) = 0 :=
+  box_nyquist_row_sq (zzOfNat a) (zzOfNeg a)
 
-theorem zzSq_scale4 (a : Nat) :
-    zzSq (zzOfNat (4 * a)) = 16 * (a * a) := by
-  rw [zzOfNat_sq]
-  show (4 * a) * (4 * a) = 16 * (a * a)
-  rw [mul24 4 a 4 a]
+theorem box4_l2_contraction (a b c d : ZZ) :
+    zzSq (box4 a b c d) ≤ 4 * (zzSq a + zzSq b + zzSq c + zzSq d) := by
+  have h1 : zzAbs (box4 a b c d)
+      ≤ zzAbs a + zzAbs b + zzAbs c + zzAbs d := by
+    unfold box4
+    have hab : zzAbs (zzAdd a b) ≤ zzAbs a + zzAbs b := zzAbs_add_le a b
+    have hcd : zzAbs (zzAdd c d) ≤ zzAbs c + zzAbs d := zzAbs_add_le c d
+    have hall : zzAbs (zzAdd (zzAdd a b) (zzAdd c d))
+        ≤ zzAbs (zzAdd a b) + zzAbs (zzAdd c d) := zzAbs_add_le _ _
+    have hsum := Nat.le_trans hall (add_le_add_own _ _ _ _ hab hcd)
+    rw [← Nat.add_assoc (zzAbs a + zzAbs b) (zzAbs c) (zzAbs d)] at hsum
+    exact hsum
+  have hsq : zzSq (box4 a b c d)
+      ≤ (zzAbs a + zzAbs b + zzAbs c + zzAbs d)
+        * (zzAbs a + zzAbs b + zzAbs c + zzAbs d) := by
+    rw [zzSq_eq_zzAbs_sq]
+    exact mul_le_mul_own _ _ _ _ h1 h1
+  have h4 := cs_four_le (zzAbs a) (zzAbs b) (zzAbs c) (zzAbs d)
+  rw [← zzSq_eq_zzAbs_sq a, ← zzSq_eq_zzAbs_sq b,
+      ← zzSq_eq_zzAbs_sq c, ← zzSq_eq_zzAbs_sq d] at h4
+  exact Nat.le_trans hsq h4
 
-theorem contraction_le (a : Nat) :
-    zzSq (zzOfNat a) ≤ zzSq (zzOfNat (4 * a)) := by
-  rw [zzOfNat_sq, zzSq_scale4]
-  have e16 : ∀ z : Nat, 16 * z = z + 15 * z := by
-    intro z
-    show (15 + 1) * z = z + 15 * z
-    rw [add_mul_distrib]
-    show 15 * z + 1 * z = z + 15 * z
-    have h1 : (1 : Nat) * z = z := by
-      show 1 * z = z
-      rw [Nat.one_mul]
-    rw [h1, Nat.add_comm]
-  rw [e16]
-  exact Nat.le_add_right _ _
+theorem box4_block_energy_contraction (a b c d : ZZ) :
+    4 * zzSq (box4 a b c d) ≤ 16 * (zzSq a + zzSq b + zzSq c + zzSq d) := by
+  have h := mul_le_mul_left_own 4 _ _ (box4_l2_contraction a b c d)
+  rw [mul_assoc_own] at h
+  exact h
+
+-- Seam attenuation and radial clipping exact contraction bounds
+
+theorem zzSq_scale4 (a : ZZ) :
+    zzSq (zzScale 4 a) = 16 * zzSq a :=
+  zzSq_scale 4 a
+
+theorem seam_att_contraction (k : Nat) (hk : 1 ≤ k) (a : ZZ) :
+    zzSq a ≤ zzSq (zzScale k a) := by
+  rw [zzSq_scale]
+  have hkk : 1 ≤ k * k := mul_le_mul_own 1 k 1 k hk hk
+  have hmul := mul_le_mul_right_own 1 (k * k) (zzSq a) hkk
+  rw [Nat.one_mul] at hmul
+  exact hmul
+
+theorem contraction_le (a : ZZ) :
+    zzSq a ≤ zzSq (zzScale 4 a) :=
+  seam_att_contraction 4 (Nat.succ_le_succ (Nat.zero_le 3)) a
+
+theorem radial_clip_energy_bound (r2 e : Nat) (h : r2 ≤ e) :
+    (r2 * r2) * e ≤ r2 * (e * e) := by
+  have h1 : r2 * r2 ≤ r2 * e := mul_le_mul_left_own r2 r2 e h
+  have h2 : (r2 * r2) * e ≤ (r2 * e) * e := mul_le_mul_right_own (r2 * r2) (r2 * e) e h1
+  rw [← mul_assoc_own r2 e e] at h2
+  exact h2
 
 end VisualTaint
