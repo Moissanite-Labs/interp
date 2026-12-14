@@ -2,28 +2,29 @@
 
 **Ahraz Arifuddin** (`@ahrazzle`) · Foundation-0 & Moissanite-Labs
 
-When sleep neuroscience enters machine learning, it usually arrives as metaphor rather than matrix algebra. Stripping the biological labels off leaves four bare consolidation operators: protected-subspace homeostatic scaling in the kernel of calibration curvature ($\ker H$), anti-Hebbian outer-product deflation along off-manifold attractors, nested $1 : r : r^2$ phase-amplitude gating across coupled clocks, and pulsatile clearance of accumulated drift—together with a smooth Woodbury--Tikhonov resolvent $W_{\mathrm{WT}}(a,\gamma) = W(I - (1-\gamma)a(H+aI)^{-1})$ that places sleep homeostasis, curvature-whitened quantization, dreaming Hopfield dynamics, and quantitative-genetic selection inside the same $2 \times 2$ Schur-complement system.
+When sleep neuroscience enters machine learning, it usually arrives as metaphor rather than matrix algebra. Stripping the biological labels off leaves four bare consolidation operators: protected-subspace homeostatic scaling in the kernel of calibration curvature ($\ker H$), anti-Hebbian outer-product deflation along off-manifold attractors, nested $1 : r : r^2$ phase-amplitude gating across coupled clocks, and pulsatile clearance of accumulated drift—together with a smooth Woodbury–Tikhonov resolvent $W_{\mathrm{WT}}(a,\gamma) = W(I - (1-\gamma)a(H+aI)^{-1})$ that places sleep homeostasis, curvature-whitened quantisation, dreaming Hopfield dynamics, and quantitative-genetic selection inside the same $2 \times 2$ Schur-complement system.
 
-Pairing machine-checked proofs with live GPU experiments mattered here because neither would have caught what the other revealed. Hard-cutoff slow-wave projection initially looked clean on paper, yet on a live $4.17\text{B}$ looped transformer (`Nanbeige4.3-3B`) it rescued $3$-bit RTN quantization ($-53.23\%$ KL divergence) while breaking BF16 and $4$-bit RTN through coordinate-space Gibbs ringing (`global_max_abs` climbing $1.4141 \to 2.2969$ even as Frobenius norm shrank). Replacing the brick-wall spectral step with smooth Woodbury--Tikhonov filtering removed the ringing ($10/10$ configurations $\le 1.4219$) and confirmed the predicted $4^{-b}$ optimal-damping shift empirically, before five architectures exposed five harder cross-scale boundaries: a universal REM overdose cliff ($11.01\times$ to $73.9\times$ collapse), sparse-MoE router amplification from tiny BF16 mantissa fold-back, the necessity of moving Hadamard rotations online on activations rather than folding them into BF16 weights, surrogate--oracle dissociation against a formal Lean compiler, and perplexity-only softening traps at $3$-bit.
+Pairing machine-checked proofs with live GPU experiments mattered here because neither would have caught what the other revealed. Hard-cutoff slow-wave projection initially looked clean on paper, yet on a live $4.17\text{B}$ looped transformer (`Nanbeige4.3-3B`) it rescued $3$-bit RTN quantisation ($-53.23\%$ KL divergence) while breaking BF16 and $4$-bit RTN through coordinate-space Gibbs ringing (`global_max_abs` climbing $1.4141 \to 2.2969$ even as Frobenius norm shrank). Replacing the brick-wall spectral step with smooth Woodbury–Tikhonov filtering removed the ringing ($10/10$ configurations $\le 1.4219$) and confirmed the predicted $4^{-b}$ optimal-damping shift empirically, before five architectures exposed five harder cross-scale boundaries: a universal REM overdose cliff ($11.01\times$ to $73.9\times$ collapse), sparse-MoE router amplification from tiny BF16 mantissa fold-back, the necessity of moving Hadamard rotations online on activations rather than folding them into BF16 weights, surrogate–oracle dissociation against a formal Lean compiler, and perplexity-only softening traps at $3$-bit.
 
 ## Contents
 
-- [`main.tex`](main.tex) & [`references.bib`](references.bib) — Camera-ready LaTeX manuscript and BibTeX bibliography (`71` cited references).
+- [`main.tex`](main.tex) & [`references.bib`](references.bib) — Camera-ready LaTeX manuscript and BibTeX bibliography (`71` verified cited references).
 - [`PAPER_DRAFT.md`](PAPER_DRAFT.md) — Markdown source draft of the full manuscript.
-- [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md) — Claim-by-claim map from manuscript sections to public PR receipts, SHA-256 digests, and epistemic verdicts (`PROVED`, `VERIFIED`, `PARTIAL`, `FALSIFIED`, `DEFERRED`, `FUTURE_WORK`).
-- [`verify_paper.py`](verify_paper.py) — Pure-stdlib deterministic verifier checking reference/label completeness, balanced LaTeX environments, compilation log integrity, and zero-leak hygiene across 3-mode isolated Python parity.
+- [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md) — Claim-by-claim map from manuscript sections to public PR receipts, SHA-256 digests, and epistemic verdicts (`PROVED`, `VERIFIED`, `PARTIAL`, `FALSIFIED`, `DEFERRED`, `BUDGET_STOPPED`).
+- [`verify_paper.py`](verify_paper.py) — Pure-stdlib deterministic verifier checking abstract length cap, BibTeX metadata completeness, reference/label completeness, balanced LaTeX environments, compilation log integrity (`Overfull \hbox` `< 15pt`), workflow SHA pinning, and zero-leak hygiene across 3-mode isolated Python parity.
 - [`SHA256SUMS`](SHA256SUMS) — Cryptographic manifest for all files in this directory.
 
 ## Companion Formal Certificates & Live Artifacts
 
-- **Formal Lean 4.36.0 Corpus (`480` axiom-free theorems, `0` `Classical.choice` / `sorryAx`, `300/300` mutation kills):**
+- **Core Sleep-Consolidation Lean 4.36.0 Corpus (`480` axiom-free theorems, `0` `Classical.choice` / `sorryAx`, `300/300` mutation kills):**
   - [`Foundation-0/bi0#4`](https://github.com/Foundation-0/bi0/pull/4) — Foundational Families 1–4 (`106` theorems, `112/112` mutants, ISO C11 kernels up to `821.6M ops/s`).
   - [`Foundation-0/bi0#5`](https://github.com/Foundation-0/bi0/pull/5) — Layer-2 variational optimality and seven comparative non-mammalian sleep mechanisms (`140` theorems, `100/100` mutants).
-  - [`Foundation-0/continuum#59`](https://github.com/Foundation-0/continuum/pull/59) — Three-way resolvent unification, zero-Cholesky $d\in\{3,4\}$ Faddeev--LeVerrier solvers, ridge Foster quadrature, and $SU(2)\cong S^3$ Schmitt--Cayley locking (`234` explicit / `594` total theorems, `88/88` mutants).
-  - [`Foundation-0/math0#102`](https://github.com/Foundation-0/math0/pull/102) — Four-domain Schur unification, $4^{-b}$ scaling, and circulant Butson--Hadamard $BH(p,p)$ rotation braiding (`264` Lean theorems, `168/168` mutants).
+  - [`Foundation-0/continuum#59`](https://github.com/Foundation-0/continuum/pull/59) — Three-way resolvent unification, zero-Cholesky $d\in\{3,4\}$ Faddeev–LeVerrier solvers, ridge Foster quadrature, and $SU(2)\cong S^3$ Schmitt–Cayley locking (`234` explicit / `594` total theorems, `88/88` mutants).
+- **Companion Flat-Rotation Lean 4.36.0 Study (`264` axiom-free theorems, `168/168` mutants; `744` theorems and `468/468` mutants combined across all four PRs):**
+  - [`Foundation-0/math0#102`](https://github.com/Foundation-0/math0/pull/102) — Four-domain Schur unification, $4^{-b}$ scaling, and circulant Butson–Hadamard $BH(p,p)$ rotation braiding (`264` Lean theorems, `168/168` mutants).
 - **Five-Architecture Live GPU Validation (`Moissanite-Labs/siliquant#164`–`#173`):**
   - `Nanbeige4.3-3B` ($4.17\text{B}$ looped dense): [`siliquant#164`](https://github.com/Moissanite-Labs/siliquant/pull/164), [`siliquant#165`](https://github.com/Moissanite-Labs/siliquant/pull/165), [`siliquant#168`](https://github.com/Moissanite-Labs/siliquant/pull/168).
-  - `Inkling-2-Mini` ($26.4\text{B}$ looped MoE, $128\text{E/top-}8$): [`siliquant#169`](https://github.com/Moissanite-Labs/siliquant/pull/169).
+  - `Inkling-2-Mini` ($26.4\text{B}$ looped MoE, $128\text{E/top-}8$, $24$ physical layers / $48$ logical routed steps): [`siliquant#169`](https://github.com/Moissanite-Labs/siliquant/pull/169).
   - `Qwen4-35B-A3B` ($35\text{B}$ sparse MoE, $256\text{E/top-}8$): [`siliquant#170`](https://github.com/Moissanite-Labs/siliquant/pull/170), [`siliquant#173`](https://github.com/Moissanite-Labs/siliquant/pull/173).
   - `Goedel-Prover-V2-8B` ($2{,}400$ Lean 4.36.0 proofs graded via `leanchecker --fresh`): [`siliquant#171`](https://github.com/Moissanite-Labs/siliquant/pull/171).
   - `Gemma-4-26B-A4B-it` ($25.81\text{B}$ sparse MoE, $128\text{E/top-}8$): [`siliquant#172`](https://github.com/Moissanite-Labs/siliquant/pull/172).
@@ -31,17 +32,17 @@ Pairing machine-checked proofs with live GPU experiments mattered here because n
 
 ## Verification & PDF Compilation
 
-Run the deterministic hygiene, reference, and SHA-256 checks locally (pure Python stdlib, 3-mode isolated parity):
+Run the deterministic hygiene, abstract-length, bibliography-completeness, reference, and SHA-256 checks locally (pure Python stdlib, 3-mode isolated parity):
 
 ```bash
 cd papers/sleep-consolidation-resolvent
 sha256sum -c SHA256SUMS
-CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify_paper.py
-CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B verify_paper.py
-CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error verify_paper.py
+CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify_paper.py --check-sha
+CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -O -B verify_paper.py --check-sha
+CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error verify_paper.py --check-sha
 ```
 
-Compile the camera-ready PDF locally with TeX Live (`pdflatex` + `bibtex`) or `tectonic`:
+Compile the camera-ready PDF locally with TeX Live (`pdflatex` + `bibtex`) or `tectonic`, enforcing zero `Overfull \hbox` warnings $\ge 15\text{pt}$:
 
 ```bash
 cd papers/sleep-consolidation-resolvent
@@ -49,7 +50,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
-python3 -I -B verify_paper.py --check-log main.log --check-blg main.blg
+python3 -I -B verify_paper.py --check-sha --check-log main.log --check-blg main.blg --max-overfull-pt 15.0
 ```
 
 Or with Tectonic:
@@ -58,4 +59,4 @@ Or with Tectonic:
 tectonic -X compile main.tex --keep-logs
 ```
 
-Every PR touching this directory triggers `.github/workflows/build-sleep-paper-pdf.yml`, which enforces the checks above and uploads `sleep-consolidation-resolvent.pdf` as a GitHub Actions workflow artifact.
+Every PR touching this directory triggers `.github/workflows/build-sleep-paper-pdf.yml`, which enforces the checks above (including `< 15pt` `Overfull \hbox` ceiling) and uploads `sleep-consolidation-resolvent.pdf` as a GitHub Actions workflow artifact.
