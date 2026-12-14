@@ -415,7 +415,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="evH">Where transverse methods win, and where they lose</h2>
-      <p>Five results, drawn from the receipts in the repository. The same instruments that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution on real models, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
+      <p>Six results. The newest is a cross-domain audit whose derivation is archived here and whose GPU receipts live in the companion quantization repository. Across the other arms, methods that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution on real models, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
     </div>
     <div class="ev">
       <div class="card">
@@ -454,6 +454,16 @@ footer p{margin:0}
         <div class="legend"><span><i class="dot b"></i>Signal energy</span><span><i class="dot p"></i>Router logit</span></div>
         <div class="nulls" id="nul"></div>
         <p class="cap">A flat-gray control carries 1/64 of the energy, so any logit drop against it confounds energy with geometry. The spectrum-matched and patch-shuffled nulls keep every unit of energy, yet the logit falls to 0 and 128. The invariants are proved in Lean and every figure is re-derived in Python and in C11.</p>
+      </div>
+      <div class="card wide">
+        <h3>Low-bit flips cluster near decision boundaries</h3>
+        <div class="sub">The Wilkinson-tube audit compares three ways to spend the same 10% precision budget on 8,192 held-out Lean 4 proof tokens. Hover a row.</div>
+        <div class="legend"><span><i class="dot b"></i>Logit margin</span><span><i class="dot p"></i>Entropy</span><span><i class="dot o"></i>Random</span></div>
+        <div class="rows" id="wil"></div>
+        <div class="axis"><span></span><div class="ticks"><span>0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span>score</span></div>
+        <p class="cap">On <code>SiliGoedel-V3.2</code> at 2.125 bits per weight, the gap between the top two logits is a better warning signal than entropy. It scores AUROC 0.9214 against 0.8597 for entropy. Escalating the 10% smallest margins recovers 58.11% of flips, against 37.08% for entropy and 10.08% for random. Proof survival over 64 tokens rises 19.9×.</p>
+        <p class="cap">The failures stay on the record. Global isotropic damping is falsified on mean Hessian-weighted error. In the 35B MoE audit, 75.7–80.7% of routing churn remains even with exact FP16 routers because upstream hidden-state drift dominates. The false-safe rate (flips that still show a large output margin) is 0.48% on the dense 8B audit and rises to 1.30–1.34% under saturated 3-bit MoE routing.</p>
+        <p class="cap">The derivation is archived in <a href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/research_notes/wilkinson_tube_electrical_to_nn.md">the Wilkinson-tube research note</a>. Executable GPU receipts live in <a href="https://github.com/Moissanite-Labs/siliquant/pull/182">the companion quantization study</a>.</p>
       </div>
     </div>
   </div>
@@ -893,6 +903,19 @@ $('#nul').innerHTML = nul.map(([n, s, e, l]) => `
     <div class="bar" data-tip="${esc(n)}\nEnergy ${e} of 1,024\nRouter logit ${l} of 416"><div class="t"><div class="f" style="width:${Math.max(.6, l / 416 * 100)}%;background:var(--pink)"></div></div><div class="v">${l === 416 ? '100%' : (l / 416 * 100).toFixed(1) + '%'}</div></div>
   </div>`).join('');
 
+/* ---------- Wilkinson-tube margins ---------- */
+const wil = [
+  ['Flip recall at 10% budget', 'share of caught argmax flips', .5811, .3708, .1008],
+  ['AUROC', 'ranking flips against non-flips', .9214, .8597, .5]
+];
+const pct2 = v => (v * 100).toFixed(2) + '%';
+$('#wil').innerHTML = wil.map(([n, s, m, e, r]) => `
+  <div class="row" tabindex="0" data-tip="${esc(n)}\nMargin ${pct2(m)}\nEntropy ${pct2(e)}\nRandom ${pct2(r)}">
+    <div class="lab">${esc(n)}<small>${esc(s)}</small></div>
+    <div class="trk"><span class="seg2" style="left:${pos(e, 0, 1)}%;width:${pos(m, 0, 1) - pos(e, 0, 1)}%"></span><i class="dot o" style="left:${pos(r, 0, 1)}%"></i><i class="dot p" style="left:${pos(e, 0, 1)}%"></i><i class="dot b" style="left:${pos(m, 0, 1)}%"></i></div>
+    <div class="note">margin <b>${pct2(m)}</b></div>
+  </div>`).join('');
+
 /* ---------- Ledger ---------- */
 const L = [
   ['theory-lean', 'Arm 1 · Lean DAG core and smooth/gated theory', 'pass', 'Verified pass',
@@ -937,6 +960,9 @@ const L = [
   ['spectral-phase-obstruction', 'Lean + C11 · box-pool Nyquist attenuation, phase obstruction, Lipschitz cap', 'pass', 'Verified pass',
     ['197 of 197 theorems with no axioms at all', '2×2 box pooling removes 100% of Nyquist carriers and keeps block-constant strokes', 'A low-frequency phase rotation keeps every Fourier magnitude and passes box pooling untouched', 'A radial cap bounds residual growth by 1 + γR; without it a rank-1 update exceeds any bound'],
     ['Scope: exact operators over ℤ and ℚ; 91 of 91 mutants killed', 'Proposes no attack; credits the empirical construction to arXiv:2609.00788']],
+  ['research_notes/wilkinson-tube', 'Research note + external audit · discriminant margins, TubeGuard, MoE router cliffs', 'ext', 'Mixed, evidence external',
+    ['H2 supported in Study 1A: margin AUROC 0.9214, with 58.11% flip recall at a 10% budget, +48.03 pp over random', 'Output-head TubeGuard holds across 8 MoE arms, AUROC 0.902–0.945', 'Mean-centred FWHT removes 92.0% of the BF16 to NVFP4 PPL loss in the 35B MoE audit'],
+    ['H1 global isotropic damping falsified on mean Hessian-weighted error', 'H3 router escalation structurally capped: 75.7–80.7% of routing churn is upstream drift', 'H5 false-safe blindspot rises from 0.48% to 1.30–1.34% under saturated 3-bit MoE routing', 'Executable GPU receipts live in Moissanite-Labs/siliquant#182']],
   ['papers/sleep-consolidation-resolvent', 'Manuscript · sleep-derived consolidation operators', 'ext', 'Manuscript, evidence external',
     ['As its evidence ledger reports: a smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations', 'A REM-style overdose cliff on 5 of 5 architectures, 11× to 74× KL'],
     ['Reported falsified: hard cutoff broke BF16 and 4-bit models; stacking the filter before curvature-aware quantization', 'Its 480 Lean theorems and GPU runs live in other repositories; the verifier here checks only the manuscript, citations and checksums']]
