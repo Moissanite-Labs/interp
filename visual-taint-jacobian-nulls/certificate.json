@@ -1,0 +1,363 @@
+{
+  "amplification": {
+    "raw_over_box": [
+      52,
+      5
+    ],
+    "raw_over_radial_clip": [
+      4,
+      1
+    ],
+    "raw_over_seam_att": [
+      13,
+      7
+    ]
+  },
+  "clip_lambda": [
+    1,
+    4
+  ],
+  "clip_radius_sq": 256,
+  "cs_bounds": {
+    "box": {
+      "cs_sq_bound": [
+        22784,
+        1
+      ],
+      "holds": true,
+      "logit_sq": [
+        1600,
+        1
+      ]
+    },
+    "radial_clip": {
+      "cs_sq_bound": [
+        11392,
+        1
+      ],
+      "holds": true,
+      "logit_sq": [
+        10816,
+        1
+      ]
+    },
+    "raw": {
+      "cs_sq_bound": [
+        182272,
+        1
+      ],
+      "holds": true,
+      "logit_sq": [
+        173056,
+        1
+      ]
+    },
+    "seam_att": {
+      "cs_sq_bound": [
+        96832,
+        1
+      ],
+      "holds": true,
+      "logit_sq": [
+        50176,
+        1
+      ]
+    }
+  },
+  "energies": {
+    "box": [
+      128,
+      1
+    ],
+    "gray": [
+      16,
+      1
+    ],
+    "patch_shuffle": [
+      1024,
+      1
+    ],
+    "radial_clip": [
+      64,
+      1
+    ],
+    "router": [
+      178,
+      1
+    ],
+    "seam_att": [
+      544,
+      1
+    ],
+    "seam_cells": [
+      512,
+      1
+    ],
+    "signal": [
+      1024,
+      1
+    ],
+    "sink_cells": [
+      512,
+      1
+    ],
+    "spectrum_null": [
+      1024,
+      1
+    ],
+    "spectrum_total": [
+      65536,
+      1
+    ]
+  },
+  "gray_mean": [
+    1,
+    2
+  ],
+  "grid_n": 8,
+  "lean_theorems": 111,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "logits": {
+    "box": [
+      40,
+      1
+    ],
+    "gray": [
+      5,
+      1
+    ],
+    "patch_shuffle": [
+      128,
+      1
+    ],
+    "radial_clip": [
+      104,
+      1
+    ],
+    "raw": [
+      416,
+      1
+    ],
+    "seam_att": [
+      224,
+      1
+    ],
+    "spectrum_null": [
+      0,
+      1
+    ]
+  },
+  "router": [
+    [
+      5,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -2,
+      -2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      -2,
+      2,
+      -4,
+      0,
+      -2,
+      2,
+      -2
+    ],
+    [
+      2,
+      -2,
+      2,
+      0,
+      4,
+      -2,
+      2,
+      -2
+    ],
+    [
+      0,
+      0,
+      0,
+      -2,
+      -2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -2,
+      -2,
+      0,
+      0,
+      5
+    ]
+  ],
+  "schema": "visual_taint_jacobian_nulls_v1",
+  "sha256": "686dd61f3cb81df2458d4c7f3bc6e8b3522944cf0492c86dcd7fbd8ef4f5b255",
+  "signal": [
+    [
+      16,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -4,
+      -4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      -4,
+      4,
+      -8,
+      0,
+      -4,
+      4,
+      -4
+    ],
+    [
+      4,
+      -4,
+      4,
+      0,
+      8,
+      -4,
+      4,
+      -4
+    ],
+    [
+      0,
+      0,
+      0,
+      -4,
+      -4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -4,
+      -4,
+      0,
+      0,
+      16
+    ]
+  ],
+  "sink_scores": {
+    "box": [
+      8,
+      1
+    ],
+    "gray": [
+      1,
+      1
+    ],
+    "patch_shuffle": [
+      0,
+      1
+    ],
+    "radial_clip": [
+      8,
+      1
+    ],
+    "seam_att": [
+      32,
+      1
+    ],
+    "signal": [
+      32,
+      1
+    ],
+    "spectrum_null": [
+      0,
+      1
+    ]
+  },
+  "taint": {
+    "data_only_delta_cap_max": 0,
+    "fidelity_ok": true,
+    "init_ctrl": 0,
+    "init_data": 0,
+    "interleaved_ni_ok": true,
+    "req": 7,
+    "sequences_tested": 1555,
+    "witness_broken_guard": [
+      0,
+      1
+    ],
+    "witness_broken_write": [
+      0,
+      1
+    ]
+  }
+}
