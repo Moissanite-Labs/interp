@@ -12,7 +12,7 @@ Biological sleep suggests candidate operators and structural constraints without
 - [`PAPER_DRAFT.md`](PAPER_DRAFT.md): Markdown source draft of the full manuscript.
 - [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md): Claim-by-claim map from manuscript sections to public PR receipts, SHA-256 digests, and verdicts (`PROVED`, `VERIFIED`, `PARTIAL`, `FALSIFIED`, `DEFERRED`, `BUDGET_STOPPED`).
 - [`verify_paper.py`](verify_paper.py): Pure-stdlib deterministic verifier checking abstract length cap, BibTeX metadata completeness, reference and label completeness, balanced LaTeX environments, compilation log integrity (`Overfull \hbox` `< 15pt`), workflow SHA pinning, and zero-leak hygiene across 3-mode isolated Python parity.
-- [`SHA256SUMS`](SHA256SUMS): Cryptographic manifest for all files in this directory.
+- [`SHA256SUMS`](SHA256SUMS): Cryptographic manifest for all six tracked source files in this directory.
 
 ## Companion Formal Certificates & Live Artifacts
 
