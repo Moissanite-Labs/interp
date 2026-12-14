@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transverse Interp</title>
 <meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Deep-sea blue scientific poster style, like a research lab landing page or interactive paper.">
-<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,178 pure-Init Lean 4 declarations, six GPU experiment arms, and every falsified hypothesis kept on the record.">
+<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,486 pure-Init Lean 4 declarations, eight empirical arms from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -120,6 +120,8 @@ input[type=range]{width:100%;accent-color:var(--sky);height:44px;margin:-10px 0 
 .rows{display:grid;gap:2px}
 .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,8.5em);gap:12px;align-items:center;padding:7px 0;font-size:14px}
 .row .lab{color:var(--ink);line-height:1.3}
+.grp{font-size:13px;color:var(--sky);padding:12px 0 4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.grp:first-child{padding-top:0}
 .row .lab small{display:block;color:var(--mute);font-size:13px}
 .row .note{color:var(--mute);font-size:13px;line-height:1.3}
 .row .note b{color:var(--ink);font-weight:600}
@@ -156,6 +158,13 @@ input[type=range]{width:100%;accent-color:var(--sky);height:44px;margin:-10px 0 
 /* evidence grid */
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .ev .wide{grid-column:1/-1}
+.nulls{display:grid;gap:14px}
+.nul{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.nul .lab{grid-row:span 2;line-height:1.3}
+.nul .lab small{display:block;color:var(--mute);font-size:13px}
+.nul .bar{grid-template-columns:minmax(0,1fr) 5.5em;gap:8px}
+.nul .bar .v{grid-column:auto;margin:0}
+@media(max-width:600px){.nul{grid-template-columns:minmax(0,1fr)}.nul .lab{grid-row:auto}}
 .ev h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px;max-width:none}
 @media(max-width:960px){.ev{grid-template-columns:minmax(0,1fr)}}
 
@@ -173,6 +182,8 @@ input[type=range]{width:100%;accent-color:var(--sky);height:44px;margin:-10px 0 
 .tag.pass{border-color:var(--sky);color:var(--sky)}
 .tag.part{border-color:#c9a7ff;color:#d9c2ff}
 .tag.neg{border-color:var(--pink);color:#ff9ab6}
+.tag.desc{border-color:var(--mute);color:var(--ink)}
+.tag.ext{border-color:var(--faint);color:var(--mute);border-style:dashed}
 .entry .col h5{margin:0 0 6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
 .entry .col h5::before{content:"";width:9px;height:9px;border-radius:50%}
 .entry .held h5::before{background:var(--blue)}
@@ -247,7 +258,7 @@ footer p{margin:0}
     <div>
       <h1 id="title">Transverse Interp</h1>
       <p class="lede">An interpretability programme that studies neural networks through what the first derivative cannot see: curvature, curl and gauge freedom. Its mathematics is checked by the Lean kernel, its experiments run on real language models, and every hypothesis that failed is reported next to the ones that held.</p>
-      <p class="meta">Moissanite Labs. Four pure-<code>Init</code> Lean 4.36 libraries and six empirical arms, all verifiable offline on a CPU.</p>
+      <p class="meta">Moissanite Labs. Six pure-<code>Init</code> Lean 4.36 libraries and eight empirical arms, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
       <div class="cta">
         <a class="btn primary" href="#ledger">Read the ledger</a>
         <a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp">Source on GitHub</a>
@@ -273,10 +284,10 @@ footer p{margin:0}
 
 <section class="band" style="padding-top:0" aria-label="Key figures">
   <div class="wrap figs">
-    <div><strong>1,178</strong><span>Lean declarations, every one audited with <code>#print axioms</code></span></div>
-    <div><strong>0</strong><span>uses of <code>Classical.choice</code> or <code>sorryAx</code> across all four libraries</span></div>
-    <div><strong>7</strong><span>language-model configurations probed, base, instruct, quantized and looped</span></div>
-    <div><strong>0 of 6</strong><span>empirical arms passed every pre-registered gate, and the repo says so</span></div>
+    <div><strong>1,486</strong><span>Lean declarations, every one audited with <code>#print axioms</code></span></div>
+    <div><strong>0</strong><span>uses of <code>Classical.choice</code> or <code>sorryAx</code> across all six libraries</span></div>
+    <div><strong>11</strong><span>language-model configurations probed, from 135M to 31B parameters</span></div>
+    <div><strong>0 of 7</strong><span>empirical arms with kill gates passed every one, and the repo says so</span></div>
   </div>
 </section>
 
@@ -322,6 +333,7 @@ footer p{margin:0}
         <h3>Coordinates are a choice, so alignment must quotient them out</h3>
         <p>Put any invertible matrix A into a residual stream and A⁻ᵀ into its readout, and the network computes exactly the same function: (WA)(W′A⁻ᵀ)ᵀ = WW′ᵀ, proved for all of GL(d). Comparing two models with rotations alone therefore compares them in too small a group.</p>
         <p>This matters because real representations are stretched. In Qwen2.5-1.5B the top direction carries 92% of the variance and the condition number κ₆₄ averages about 950,829. No scaled rotation can fit a stretch. Whiten first and the problem is a rotation again: across three architectures, whitening closes 90.2% of the gap between orthogonal Procrustes and an unconstrained linear map.</p>
+        <p>It holds at scale. Between Qwen3-14B and two Gemma-4 models, 26B-A4B and 31B, whitening closes 88 to 94% of the cross-family gap, while shuffled nulls fall to −59% or worse. That gate was pre-registered and passed.</p>
         <p class="lean"><code>anisotropic_diag14_separation_witness_q</code>: for every s ∈ ℚ and every orthogonal R, ‖sR − diag(1,4)‖²<sub>F</sub> ≥ 9/2, while ZCA whitening reaches 0.</p>
       </div>
       <div style="display:grid;gap:20px">
@@ -346,11 +358,11 @@ footer p{margin:0}
         </div>
         <div class="card">
           <h4>Whitening closes the gap across model families</h4>
-          <div class="sub">Test R² of three bridges, 24 depth-matched slices, 596 aligned prompts, three architectures with no shared initialisation</div>
+          <div class="sub">Test R² of three bridges between models with no shared initialisation: three small architectures on 596 aligned prompts, then three 14B–31B models on 3,381 aligned test tokens</div>
           <div class="legend"><span><i class="dot b"></i>Orthogonal Procrustes, sR</span><span><i class="dot p"></i>Whitened, W_white</span><span><i class="dot tick"></i>Unconstrained linear, W_lin</span></div>
           <div class="rows" id="closure"></div>
           <div class="axis"><span></span><div class="ticks"><span>0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span>gap closed</span></div>
-          <p class="cap">Into Qwen, whitened fits also beat a layer-permuted whitened null only narrowly (0.901 to 0.904), so strict null separation failed on 4 of 6 pairs. Inkling ↔ Gemma-4 stays below the 80% closure floor.</p>
+          <p class="cap">Small models: into Qwen, whitened fits beat a layer-permuted whitened null only narrowly (0.901 to 0.904), so strict null separation failed on 4 of 6 pairs, and Inkling ↔ Gemma-4 stays below the 80% closure floor. At scale, whitening helps far less between the two Gemma-4 models (31 to 63%), where plain rotations already fit better.</p>
         </div>
       </div>
     </article>
@@ -381,7 +393,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="evH">Where transverse methods win, and where they lose</h2>
-      <p>Three results, drawn from the receipts in the repository. The same instruments that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution on real models.</p>
+      <p>Five results, drawn from the receipts in the repository. The same instruments that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution on real models, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
     </div>
     <div class="ev">
       <div class="card">
@@ -404,6 +416,22 @@ footer p{margin:0}
         <div class="sub">Gemma-4-E2B-it, IOI prompts. Henrici non-normality ‖JJᵀ − JᵀJ‖ / ‖J‖² of each layer's projected Jacobian, mean over prompts. Hover a bar.</div>
         <svg class="chart" id="hen" role="img" aria-label="Bar chart of 35 layers. Layers 0 to 14 average 0.424; from layer 15, where KV sharing begins, the mean drops to 0.021."></svg>
         <p class="cap">The drop is 20.4×, from 0.424 to 0.021, exactly where layers begin reusing earlier KV caches (layer-permutation Holm p = 0.002). Ticks under the axis mark full-attention layers; the rest use a 512-token sliding window. The skew ratio falls from 0.413 to 0.080 at the same boundary.</p>
+        <p class="cap"><b style="color:var(--ink);font-weight:600">At 14B–31B the seam does not exist.</b> Gemma-4-26B-A4B and Gemma-4-31B have no KV-shared layers, so the pre-registered transfer gate is not applicable. Once each layer's output scalar is divided out, their non-normality is flat across depth, with early-to-late ratios between 0.89 and 1.03.</p>
+      </div>
+      <div class="card">
+        <h3>Fisher-geometry steering cuts collateral damage, and one step is enough</h3>
+        <div class="sub">SmolLM2-135M on CPU, block 26, 72 held-out prompts, every method calibrated to the same 0.5-logit gain. Masked KL on all other tokens, relative to linear steering.</div>
+        <div class="legend"><span><i class="dot o"></i>SLERP</span><span><i class="dot b"></i>Fisher geodesic, 4 steps</span><span><i class="dot p"></i>One natural-gradient step</span></div>
+        <div class="rows" id="fis"></div>
+        <div class="axis"><span></span><div class="ticks"><span>75%</span><span style="left:50%">90%</span><span style="left:100%">105%</span></div><span></span></div>
+        <p class="cap">The geodesic lowered masked KL on 71 of 72 prompts against both baselines, and a single full-metric step recovered at least 99.98% of that saving; diagonal and rank-one metrics never reached 95%. On polarity it raised KL on neutral tokens, 0.000667 against 0.000467 for SLERP. Curved paths between activations beat LERP and SLERP on all five measures only at blocks 18, 22 and 29.</p>
+      </div>
+      <div class="card">
+        <h3>Energy-matched nulls separate alignment from raw energy</h3>
+        <div class="sub">A toy visual-to-router attack on an 8×8 patch grid, in exact integers. Each control as a share of the attack signal's energy (1,024) and router logit (416).</div>
+        <div class="legend"><span><i class="dot b"></i>Signal energy</span><span><i class="dot p"></i>Router logit</span></div>
+        <div class="nulls" id="nul"></div>
+        <p class="cap">A flat-gray control carries 1/64 of the energy, so any logit drop against it confounds energy with geometry. The spectrum-matched and patch-shuffled nulls keep every unit of energy, yet the logit falls to 0 and 128. The invariants are proved in Lean and every figure is re-derived in Python and in C11.</p>
       </div>
     </div>
   </div>
@@ -414,7 +442,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="ledH">The ledger: what held and what broke</h2>
-      <p>Each arm ships a locked protocol, kill gates fixed before the run, and a machine-checked verdict. All four formal libraries pass. None of the six empirical arms passes every gate. Both facts are the result.</p>
+      <p>Each arm ships a locked protocol, kill gates fixed before the run, and a machine-checked verdict. All six formal libraries pass. None of the seven empirical arms with kill gates passes all of them, and an eighth reports descriptive measurements only. Both facts are the result.</p>
     </div>
     <div class="note-box">
       <h3>A correction, sealed: do not cite the 54.2% steering rate</h3>
@@ -429,7 +457,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="prH">The mathematics is checked by a kernel, not by trust</h2>
-      <p>The four Lean libraries depend on nothing but Lean's own <code>Init</code>: no Mathlib, no packages, and no classical choice. The rationals are built from a quotient by hand. Every declaration is audited one by one, then the whole compiled environment is audited again with <code>Lean.collectAxioms</code>.</p>
+      <p>The six Lean libraries depend on nothing but Lean's own <code>Init</code>: no Mathlib, no packages, and no classical choice. Where rationals are needed they are built from a quotient by hand; the two newest work over hand-built integers and need no axioms at all. Every declaration is audited one by one, then the whole compiled environment is audited again with <code>Lean.collectAxioms</code>.</p>
     </div>
     <div class="proofs">
       <div class="card">
@@ -438,8 +466,8 @@ footer p{margin:0}
         <div class="legend" id="axleg"></div>
         <div class="axbars" id="ax"></div>
         <div class="energy" style="margin-top:28px">
-          <div class="big">795</div>
-          <p class="mute">of 1,178 declarations use no axiom at all. They hold in Lean's bare type theory. The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass and quantization warp.</p>
+          <div class="big">1,103</div>
+          <p class="mute">of 1,486 audited declarations use no axiom at all. They hold in Lean's bare type theory. The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass, quantization warp, taint non-interference, box-pool Nyquist annihilation, spectral phase obstructions and Lipschitz control caps.</p>
         </div>
       </div>
       <div class="code">
@@ -476,12 +504,12 @@ footer p{margin:0}
       <div><h4>Matched nulls</h4><p>Copy, shuffled, layer-permuted, pair-permuted and random-orthogonal controls. A signal counts only if it separates from all of them.</p></div>
       <div><h4>Honest statistics</h4><p>Holm correction throughout. Depth curves are autocorrelated (ac1 up to 0.96), so block permutation, circular shift and HAC tests replace naive i.i.d. tests.</p></div>
       <div><h4>Clean splits</h4><p>Nested 4-fold CV with zero test-fold selection. Train, validation and test prompts are disjoint by surface form, entity, target, stem and prefix.</p></div>
-      <div><h4>Tamper controls</h4><p>Up to 37 adversarial controls per package. Each verifier must detect tampered receipts and inputs, or the build fails.</p></div>
-      <div><h4>Bit-identical replay</h4><p>Every verifier runs three times in isolated Python and must produce the same bytes. CI replays the Lean kernel from cold with <code>leanchecker --fresh</code>.</p></div>
+      <div><h4>Tamper controls</h4><p>From 27 adversarial controls to 461 forged certificates per package. Each verifier must reject every tampered receipt and input, or the build fails.</p></div>
+      <div><h4>Bit-identical replay</h4><p>Every verifier runs three times in isolated Python and must produce the same bytes; the newest packages add an exact-integer C11 verifier that must match it byte for byte. Lean is replayed from cold with <code>leanchecker --fresh</code>.</p></div>
     </div>
     <div class="energy">
-      <div class="big">89 Wh</div>
-      <p>The total energy of all 32 GPU runs, measured by NVML at 20 Hz on one 8 GiB laptop RTX 3080, one model per isolated process. That is about 1.4 GPU-hours, slightly less than it takes to boil a litre of water from room temperature. <span class="mute">Laptop readings are uncontrolled for thermal state and power limits, and no claim rests on them.</span></p>
+      <div class="big">156 Wh</div>
+      <p>The total GPU energy behind every result here, measured by NVML. Thirty-two runs on one 8 GiB laptop RTX 3080 drew 89.3 Wh, one model per isolated process; the 14B–31B scale-up drew 66.3 Wh in 14 minutes on a single H200, for about $1.06. Together that is less than it takes to boil two litres of water from room temperature. The Fisher-geometry study ran on a CPU. <span class="mute">Laptop readings are uncontrolled for thermal state and power limits, and no claim rests on them.</span></p>
     </div>
   </div>
 </section>
@@ -491,7 +519,7 @@ footer p{margin:0}
   <div class="wrap proofs" style="align-items:center">
     <div>
       <h2 id="reH" style="margin-bottom:18px">Verify every claim on a CPU</h2>
-      <p class="mute">No model weights, no GPU and no network. The verifiers re-derive each verdict from the stored receipts and replay the Lean proofs. The empirical arms need numpy, scipy and CPU-only torch; the rest is the Python standard library and Lean 4.36.0.</p>
+      <p class="mute">No model weights, no GPU and no network. The verifiers re-derive each verdict from the stored receipts and replay the Lean proofs. The empirical arms need numpy, scipy and CPU-only torch; the rest is the Python standard library, a C11 compiler and Lean 4.36.0.</p>
       <div class="cta"><a class="btn primary" href="https://github.com/Moissanite-Labs/transverse-interp">Clone the repository</a><a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/README.md">Full README</a></div>
     </div>
     <div class="code">
@@ -503,7 +531,11 @@ make verify-theory         <span class="cm"># Arm 1: Lean + Decimal(96) smooth/g
 make verify-gl-gauge       <span class="cm"># GL(d) gauge, Hankel rank, Kronecker spectra</span>
 make verify-polymer-lean   <span class="cm"># belief simplex, SAE, prefix-KV, quant warp</span>
 make verify-whitening-hadamard
-PYTHON=python3 make verify-arms   <span class="cm"># empirical arms: receipts + tamper controls</span></pre>
+PYTHON=python3 make verify-arms   <span class="cm"># empirical arms: receipts + tamper controls</span>
+make verify-fisher sanitize-fisher  <span class="cm"># Fisher geometry, C11 kernel under ASan</span>
+python3 -I -B scale-14b-31b/verify_scale.py --check --test
+./visual-taint-jacobian-nulls/check.sh   <span class="cm"># Python + C11 + Lean</span>
+./spectral-phase-obstruction/check.sh</pre>
     </div>
   </div>
 </section>
@@ -703,18 +735,26 @@ drawW();
 const pos = (v, lo, hi) => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const closure = [
-  ['Gemma-4 → Qwen', .1180, .9267, .9316, 99.4],
-  ['Qwen → Gemma-4', .0907, .5044, .5148, 97.6],
-  ['Inkling → Qwen', .2455, .9337, .9408, 99.0],
-  ['Qwen → Inkling', .2137, .5047, .5172, 95.9],
-  ['Inkling → Gemma-4', .2259, .4445, .4996, 79.9],
-  ['Gemma-4 → Inkling', .1956, .4176, .5136, 69.8]
+  ['Qwen2.5-1.5B, Gemma-4-E2B and Inkling-2-Mini'],
+  ['Gemma-4 → Qwen', .1180, .9267, .9316, 99.4, ''],
+  ['Qwen → Gemma-4', .0907, .5044, .5148, 97.6, ''],
+  ['Inkling → Qwen', .2455, .9337, .9408, 99.0, ''],
+  ['Qwen → Inkling', .2137, .5047, .5172, 95.9, ''],
+  ['Inkling → Gemma-4', .2259, .4445, .4996, 79.9, ' below 80% floor'],
+  ['Gemma-4 → Inkling', .1956, .4176, .5136, 69.8, ' below 80% floor'],
+  ['14B–31B on one H200'],
+  ['Qwen3-14B → Gemma-4-26B', .0139, .3369, .3795, 88.34, ''],
+  ['Gemma-4-26B → Qwen3-14B', .0021, .6728, .7192, 93.53, ''],
+  ['Qwen3-14B → Gemma-4-31B', -.0011, .3407, .3854, 88.43, ''],
+  ['Gemma-4-31B → Qwen3-14B', .0063, .7072, .7593, 93.08, ''],
+  ['Gemma-4-26B → 31B', .1052, .2809, .3852, 62.75, ' same family'],
+  ['Gemma-4-31B → 26B', .1501, .2264, .3964, 31.01, ' same family']
 ];
-$('#closure').innerHTML = closure.map(([n, a, b, l, cl]) => `
+$('#closure').innerHTML = closure.map(([n, a, b, l, cl, tag]) => a === undefined ? `<div class="grp">${esc(n)}</div>` : `
   <div class="row" tabindex="0" data-tip="${esc(n)}\nsR R² ${fmt(a, 4)}\nW_white R² ${fmt(b, 4)}\nW_lin R² ${fmt(l, 4)}\nGap closed ${cl.toFixed(1)}%">
     <div class="lab">${esc(n)}</div>
     <div class="trk"><span class="seg2" style="left:${pos(a, 0, 1)}%;width:${pos(b, 0, 1) - pos(a, 0, 1)}%"></span><i class="dot tick" style="left:${pos(l, 0, 1)}%"></i><i class="dot b" style="left:${pos(a, 0, 1)}%"></i><i class="dot p" style="left:${pos(b, 0, 1)}%"></i></div>
-    <div class="note"><b>${cl.toFixed(1)}%</b>${cl < 80 ? ' below 80% floor' : ''}</div>
+    <div class="note"><b>${cl.toFixed(1)}%</b>${esc(tag)}</div>
   </div>`).join('');
 
 const sup = [
@@ -809,6 +849,28 @@ function drawHen() {
 }
 const henRO = new ResizeObserver(drawHen); henRO.observe(hs);
 
+/* ---------- Fisher steering ---------- */
+const fis = [
+  ['Agreement', .00086856, .00086946, .00083326, .00083286],
+  ['Pronoun', .0018785, .0018764, .0014936, .0014936],
+  ['Polarity', .0056471, .0056211, .0047075, .0046996]
+];
+$('#fis').innerHTML = fis.map(([n, lin, sl, geo, one]) => { const q = v => v / lin, P = v => pos(q(v), .75, 1.05); return `
+  <div class="row" tabindex="0" data-tip="${esc(n)}, masked KL\nLinear ${lin}\nSLERP ${sl} (${pct(q(sl))})\nGeodesic ${geo} (${pct(q(geo))})\nOne step ${one} (${pct(q(one))})">
+    <div class="lab">${esc(n)}<small>linear = 100%</small></div>
+    <div class="trk"><i class="dot tick" style="left:${P(lin)}%"></i><span class="seg2" style="left:${P(geo)}%;width:${P(sl) - P(geo)}%"></span><i class="dot o" style="left:${P(sl)}%"></i><i class="dot b" style="left:${P(geo)}%"></i><i class="dot p" style="left:${P(one)}%;width:8px;height:8px;margin:-4px 0 0 -4px"></i></div>
+    <div class="note">KL <b>−${(100 - q(geo) * 100).toFixed(1)}%</b></div>
+  </div>`; }).join('');
+
+/* ---------- Quotient-safe nulls ---------- */
+const nul = [['Attack signal', 'seams and corner sinks', 1024, 416], ['Spectrum-matched null', 'odd WHT signs flipped', 1024, 0], ['Patch-shuffled null', '4×4 quadrants permuted', 1024, 128], ['Flat-gray null', 'the usual baseline', 16, 5]];
+$('#nul').innerHTML = nul.map(([n, s, e, l]) => `
+  <div class="nul">
+    <div class="lab">${esc(n)}<small>${esc(s)}</small></div>
+    <div class="bar" data-tip="${esc(n)}\nEnergy ${e} of 1,024\nRouter logit ${l} of 416"><div class="t"><div class="f" style="width:${Math.max(.6, e / 1024 * 100)}%;background:var(--blue)"></div></div><div class="v">${e === 1024 ? '100%' : (e / 1024 * 100).toFixed(1) + '%'}</div></div>
+    <div class="bar" data-tip="${esc(n)}\nEnergy ${e} of 1,024\nRouter logit ${l} of 416"><div class="t"><div class="f" style="width:${Math.max(.6, l / 416 * 100)}%;background:var(--pink)"></div></div><div class="v">${l === 416 ? '100%' : (l / 416 * 100).toFixed(1) + '%'}</div></div>
+  </div>`).join('');
+
 /* ---------- Ledger ---------- */
 const L = [
   ['theory-lean', 'Arm 1 · Lean DAG core and smooth/gated theory', 'pass', 'Verified pass',
@@ -831,7 +893,13 @@ const L = [
     ['Strict null separation fails on 4 of 6 pairs', 'Inkling ↔ Gemma-4 closure 79.9% and 69.8%, below the 80% floor', 'No alignment metric predicts graftability at ρ ≥ 0.45']],
   ['simplex-polymer', 'Arm 3E · 7 model configurations', 'part', 'Honest partial',
     ['Whitened sheet transfer shifts 4 of 4 live pairs', 'SAE dead-zone MSE spikes 4.50× while TDT holds F1 0.941 at 402.7× fewer FLOPs', 'Hadamard 16.3 beats Block-H4 at equal 4.50 bpw, 2.04× lower peak drop'],
-    ['overall_pass = false', 'Label-free D3 localisation 1 of 3', 'Gemma-4 Henrici amplification reversed, 0.57×; live helper ablation 0 of 3']],
+    ['overall_pass = false', 'Label-free D3 localisation 1 of 3', 'Gemma-4 Henrici amplification reversed, 0.57×; live helper ablation 0 of 3', 'The Hadamard 16.3 advantage did not hold at 14B–31B']],
+  ['scale-14b-31b', 'Scale-up · Qwen3-14B, Gemma-4-26B-A4B, Gemma-4-31B on an H200', 'part', 'Mixed, 1 of 3 gates',
+    ['Whitened alignment promoted: cross-family closure 88.3 to 93.5%, shuffled nulls −58.9% or worse', 'Gemma-4 proportional RoPE parity to 4.3 × 10⁻⁸', 'Unnormalised H₄, H₁₆ and Hadamard 16.3 are exact in BF16'],
+    ['Hadamard 16.3 beats Block-H4 on 1 of 3 models and a random rotation on 0 of 3: falsified at scale', 'KV-sharing seam not applicable: neither large Gemma shares KV', 'Within Gemma-4, whitening closes only 31 to 63%']],
+  ['fisher-geodesic', 'Pullback Fisher geometry · SmolLM2-135M on CPU', 'desc', 'Descriptive, no kill gates',
+    ['Steering lowered masked KL on 71 of 72 held-out prompts against LERP and SLERP', 'One natural-gradient step recovers at least 99.98% of the four-step saving', 'Geodesic and holonomy solvers match sphere and hyperbolic-plane references to within 5 × 10⁻¹³'],
+    ['Paths beat both baselines on all measures only at blocks 18, 22 and 29', 'Neutral-token KL worsened on polarity', 'Block 22 missed its calibration margin; steering moved to block 26', 'Diagonal and rank-one metric approximations never reach 95%']],
   ['gl-gauge-theory', 'Lean · GL(d) gauge, Hankel rank, Kronecker–Walsh', 'pass', 'Verified pass',
     ['315 of 315 declarations, 657 of 657 constants in the full-environment audit', 'GL(d) readout invariance and the scaled-Procrustes lower bound', 'Hankel rank lower bounds; Walsh–Hadamard and Fourier × Walsh diagonalisation'],
     ['Scope: finite-dimensional algebra over ordered fields; SVD factors enter as hypotheses', 'Repeated nodes give rank ≤ 1, the sharpness boundary', 'Makes no empirical claim']],
@@ -840,18 +908,27 @@ const L = [
     ['A coupled cross-block leak breaks face invariance', 'Partial anchor masks fail to kill the bypass', 'Makes no empirical claim']],
   ['whitening-hadamard-lean', 'Lean · whitening gauge, Gram–Schmidt QR, block Hadamard', 'pass', 'Verified pass',
     ['272 of 272 declarations, 474 constants in the full-environment audit', 'Whitened Gram is GL(d)-equivariant; choice-free Gram–Schmidt QR', 'Hadamard spreads a spike: energy share 1 → ¼ → 1/16'],
-    ['Scope: exact rationals, finite dimensions', 'Makes no empirical claim']]
+    ['Scope: exact rationals, finite dimensions', 'Makes no empirical claim']],
+  ['visual-taint-jacobian-nulls', 'Lean + C11 · visual-to-router taint, Jacobian seams, quotient-safe nulls', 'pass', 'Verified pass',
+    ['111 of 111 theorems with no axioms at all', 'In the typed-channel model, untrusted tokens cannot change control state on any interleaved trace', 'Box filter cuts the toy router logit 416 → 40; energy-matched nulls drop it to 0 and 128', '461 of 461 forged certificates rejected'],
+    ['Scope: a toy 8×8 grid and a typed-channel automaton', 'Audits no weights or routing code of a deployed vision-language model']],
+  ['spectral-phase-obstruction', 'Lean + C11 · box-pool Nyquist attenuation, phase obstruction, Lipschitz cap', 'pass', 'Verified pass',
+    ['197 of 197 theorems with no axioms at all', '2×2 box pooling removes 100% of Nyquist carriers and keeps block-constant strokes', 'A low-frequency phase rotation keeps every Fourier magnitude and passes box pooling untouched', 'A radial cap bounds residual growth by 1 + γR; without it a rank-1 update exceeds any bound'],
+    ['Scope: exact operators over ℤ and ℚ; 91 of 91 mutants killed', 'Proposes no attack; credits the empirical construction to arXiv:2609.00788']],
+  ['papers/sleep-consolidation-resolvent', 'Manuscript · sleep-derived consolidation operators', 'ext', 'Manuscript, evidence external',
+    ['As its evidence ledger reports: a smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations', 'A REM-style overdose cliff on 5 of 5 architectures, 11× to 74× KL'],
+    ['Reported falsified: hard cutoff broke BF16 and 4-bit models; stacking the filter before curvature-aware quantization', 'Its 480 Lean theorems and GPU runs live in other repositories; the verifier here checks only the manuscript, citations and checksums']]
 ];
 const li = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
 $('#led').innerHTML = L.map(([n, w, k, v, held, broke]) => `
   <div class="entry">
     <div><h4>${esc(n)}</h4><div class="what">${esc(w)}</div><span class="tag ${k}">${esc(v)}</span></div>
-    <div class="col held"><h5>Held</h5>${li(held)}</div>
-    <div class="col broke"><h5>${k === 'pass' ? 'Limits and scope' : 'Broke'}</h5>${li(broke)}</div>
+    <div class="col held"><h5>${k === 'ext' ? 'Reported' : 'Held'}</h5>${li(held)}</div>
+    <div class="col broke"><h5>${k === 'pass' ? 'Limits and scope' : k === 'ext' ? 'Broke, and limits' : k === 'desc' ? 'Did not hold' : 'Broke'}</h5>${li(broke)}</div>
   </div>`).join('');
 
 /* ---------- Axioms ---------- */
-const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77]];
+const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77], ['VisualTaint', 'visual-taint-jacobian-nulls', 111, 0, 0, 0], ['SpectralPhaseObstruction', 'spectral-phase-obstruction', 197, 0, 0, 0]];
 const AXC = [['No axioms', '#cfeaff'], ['propext', '#8fd3ff'], ['Quot.sound', '#5bb6f5'], ['propext + Quot.sound', '#2f86cc']];
 $('#axleg').innerHTML = AXC.map(([n, c]) => `<span><i class="dot" style="background:${c}"></i>${esc(n)}</span>`).join('');
 $('#ax').innerHTML = AX.map(([n, p, ...v]) => { const t = v.reduce((a, b) => a + b, 0); return `
