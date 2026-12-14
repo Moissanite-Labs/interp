@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# One-command reproducible verification gate for studies/portal_braid_fern_ikey_rotedit.
+# One-command reproducible verification gate for this study.
 # Runs:
 #   1. Three-mode Python R4 parity (-I -B, -I -O -B, -I -B -W error) on verify_portal_braid.py
 #   2. Full 22-mutant source-mutation kill suite

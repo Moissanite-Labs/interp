@@ -34,7 +34,9 @@ Across $n = 24$ seeds ($d = 64$, unroll depths $T \in \{1, 4, 16, 64, 256, 1024\
 | Unshifted $c = 0$ | 0.329856 | 0.145180 | 0.210163 | 0.210236 | — | — |
 | **Measure-balanced $c = -\ln 2$** | **0.0** | **0.0** | **0.034987** | **0.027508** | 0.0005434 | **0.0003338** |
 
-### Exact Paired Sign-Flip Tests (Holm–Bonferroni Adjusted, 6 Hypotheses)
+### Seeded 20,000-Permutation Paired Sign-Flip Tests (Holm–Bonferroni Adjusted, 6 Hypotheses)
+
+*(For $n \le 16$ seeds, `exact_paired_sign_flip_pvalue` enumerates all $2^n$ sign assignments exactly; for Experiment A's $n = 24$ seeds, it uses a deterministic seeded $20{,}000$-permutation Monte Carlo sign-flip test with floor $(0 + 1) / (20000 + 1) = 4.99975 \times 10^{-5}$.)*
 
 - Unanchored vs Cayley $\log_{10}(\mathrm{RMS})$ at $T = 1024$: raw $p = 5.00 \times 10^{-5}$, Holm $p = 3.00 \times 10^{-4}$.
 - Cayley Plain NVFP4 vs Joint1b $\times$ 4/6 orthogonality defect $\|W_q^\top W_q - I\|_2$: raw $p = 5.00 \times 10^{-5}$, Holm $p = 3.00 \times 10^{-4}$.
@@ -62,7 +64,7 @@ Consider translating representations between two $d = 512$ models linked by an u
 | **Braided `iKey` + WT ($O(k)$)** | 98.698 | 99.284 | 99.414 | **99.414** | 1.000 | **0.9597** | **0.1457** | **0.000** |
 | Matched Random $O(k)$ Null | 0.358 | 0.488 | 0.195 | 0.260 | 1.000 | $-0.0104$ | 1.4243 | 0.293 |
 
-Starting from an initial 16-dimensional unpaired core accuracy of $95.786\%$, zero-pair `iKey` matches supervised Procrustes to three decimal places across ranks $32$ through $512$, while braiding `iKey` with Woodbury–Tikhonov eliminates the remaining high-rank cosine drift ($0.9387 \to 0.9597$, relative $L_2$ $0.1824 \to 0.1457$) at strict unit operator norm $\|R_k\|_2 = 1.0$. All four primary comparisons at $k = 512$ (`woodbury_tikhonov`, `paired_procrustes`, and `unpaired_ikey` vs `pinv_lambda0`, plus `unpaired_ikey` vs `random_orth_null`) pass exact paired sign-flip testing with raw $p = 4.88 \times 10^{-4}$ and Holm–Bonferroni $p = 1.95 \times 10^{-3}$.
+Starting from an initial 16-dimensional unpaired core accuracy of $95.786\%$, zero-pair `iKey` matches supervised Procrustes to three decimal places across ranks $32$ through $512$, while braiding `iKey` with Woodbury–Tikhonov eliminates the remaining high-rank cosine drift ($0.9387 \to 0.9597$, relative $L_2$ $0.1824 \to 0.1457$) at strict unit operator norm $\|R_k\|_2 = 1.0$. The three-decimal agreement between `unpaired_ikey` and `paired_procrustes` does not reflect label leakage: Model B's training matrix is explicitly row-shuffled before any unpaired step (`unpaired_perm`), and because the 16-dimensional ICA/QAP core already recovers $95.79\%$ of true correspondences, subsequent mutual-nearest-neighbour orthogonal refinement snaps onto essentially the same ground-truth rotation as the supervised oracle. All four primary comparisons at $k = 512$ (`woodbury_tikhonov`, `paired_procrustes`, and `unpaired_ikey` vs `pinv_lambda0`, plus `unpaired_ikey` vs `random_orth_null`) pass exact $2^{12}$ paired sign-flip enumeration with raw $p = 4.88 \times 10^{-4}$ and Holm–Bonferroni $p = 1.95 \times 10^{-3}$.
 
 ---
 
@@ -170,7 +172,7 @@ The Lean package under [`lean/`](lean/) builds strictly on Lean `4.36.0` `Init` 
   ```bash
   CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -I -B exp_portal_braid.py
   ```
-- **Independent zero-shared-code verifier & 22-mutant suite** (pure Python stdlib only):
+- **Independent zero-shared-code verifier & 22-mutant suite** (pure Python stdlib only; independently verifies all eight exact `Fraction` mathematical oracles, recomputes Experiment C2's full 2,400-sequence separation from raw surface features, checks all `SUMMARY.json` kill gates and Lean static/manifest invariants, and kills 22/22 source/artifact mutations; full numerical reproduction of Experiments A, B1, B2, and C1 is performed by running `exp_portal_braid.py` directly, which reproduces `SUMMARY.json` byte-for-byte across `-I -B`, `-I -O -B`, and `-I -B -W error`):
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -I -B verify_portal_braid.py --run-mutations
   ```
