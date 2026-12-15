@@ -12,7 +12,7 @@ Everything in this directory runs locally on CPU with deterministic seeds, indep
 
 ## Arm 1 — Unweighted Euclidean OGD vs Curvature-Aware Consolidation
 
-At $d = 128$, $K = 16$ retained directions, and 24 seeds per condition number $\kappa \in \{1, 10, 10^2, 10^3, 10^4\}$, every update is scaled to identical unit first-order new-task progress ($-g_{\mathrm{new}}^\top \Delta = 1$) so retention loss $\Delta \mathcal{L}_{\mathrm{ret}} = \tfrac{1}{2}\Delta^\top H_{\mathrm{ret}}\Delta$ measures pure interference per unit learning. We evaluate two spectral geometries: a **spiked-outlier Hessian** ($r = 32$ stiff eigenmodes at $\kappa$, bulk at $1$, matching the empirical outlier structure of trained transformers) and a **log-spaced spectrum** ($\lambda_i \in [1, \kappa]$ geometrically spaced) where the continuous Cauchy–Schwarz ceiling $( \kappa - 1 )^2 / (\kappa \ln^2 \kappa)$ caps the best possible improvement for a single unstructured gradient.
+At $d = 128$, $K = 16$ retained directions, and 24 seeds per condition number $\kappa \in \{1, 10, 10^2, 10^3, 10^4\}$, every update is scaled to identical unit first-order new-task progress ($-g_{\mathrm{new}}^\top \Delta = 1$) so retention loss $\Delta \mathcal{L}_{\mathrm{ret}} = \tfrac{1}{2}\Delta^\top H_{\mathrm{ret}}\Delta$ measures pure interference per unit learning. We evaluate two spectral geometries: a **spiked-outlier Hessian** ($r = 32$ stiff eigenmodes at $\kappa$, bulk at $1$, matching the empirical outlier structure of trained transformers) and a **log-spaced spectrum** ($\lambda_i \in [1, \kappa]$ geometrically spaced) where the continuous Cauchy–Schwarz quantity $( \kappa - 1 )^2 / (\kappa \ln^2 \kappa)$ gives a spectral-variance scale reference for a single unstructured gradient. The measured loss ratios exceed that reference (see below), so it serves as a scale comparison rather than an upper bound on these ratios. The `Euc-OGD (dual)` arm applies a final Euclidean projection polish after its dual iterations, which makes it a hybrid of the published Muon-OGD update (`arXiv:2605.08949` Algorithm 1) rather than that algorithm verbatim; a review probe put the polish's effect at most $0.24\%$ on the reported mean losses.
 
 ### Spiked-Outlier Primary Regime ($d = 128$, $K = 16$, 24 seeds)
 
@@ -26,13 +26,13 @@ At $d = 128$, $K = 16$ retained directions, and 24 seeds per condition number $\
 
 - **Isotropic boundary ($\kappa = 1$):** Exact Euclidean OGD and $H$-orthogonal `REM` coincide to float64 rounding (`max L2 error = 1.11e-15`), confirming that unweighted projection has zero deficit in isotropic curvature.
 - **Closed-form Woodbury–Tikhonov exactness:** Solving the spiked rank-$r$ resolvent in zero inner iterations matches direct dense inversion to $\le 2.35 \times 10^{-12}$ at $\kappa = 10^4$ ($\sim \kappa \varepsilon_{\mathrm{mach}}$, scaling linearly from $1.05 \times 10^{-15}$ at $\kappa = 1$).
-- **Log-spaced sensitivity boundary:** Under a smooth geometric spectrum, gains are real but strictly bounded by the Cauchy–Schwarz spectral variance ratio: `Dual / REM` reaches $1.97\times$ ($\kappa = 10$), $6.39\times$ ($\kappa = 10^2$, ceiling $4.62\times$), $29.57\times$ ($\kappa = 10^3$, ceiling $20.91\times$), and $162.23\times$ ($\kappa = 10^4$, ceiling $117.86\times$), with `Exact / REM` tracking just above the isotropic continuum limit ($5.12\times$, $23.84\times$, $131.34\times$). Reporting only spiked outliers would overstate what happens on diffuse spectra; reporting both makes the exact spectral mechanism transparent.
+- **Log-spaced sensitivity boundary:** Under a smooth geometric spectrum, gains are real and bounded in scale by the diffuse spectrum: `Dual / REM` reaches $1.97\times$ ($\kappa = 10$), $6.39\times$ ($\kappa = 10^2$, Cauchy–Schwarz reference $4.62\times$), $29.57\times$ ($\kappa = 10^3$, reference $20.91\times$), and $162.23\times$ ($\kappa = 10^4$, reference $117.86\times$). The ratios exceed the Cauchy–Schwarz reference at each $\kappa \ge 10$, so that quantity is a scale reference for these measurements rather than a ceiling on them, with `Exact / REM` tracking just above the isotropic continuum limit ($5.12\times$, $23.84\times$, $131.34\times$). Reporting only spiked outliers would overstate what happens on diffuse spectra; reporting both makes the exact spectral mechanism transparent.
 
 ---
 
 ## Arm 2 — Quantisation-Recovery Durability (`INT8`, `INT4`, `NVFP4`)
 
-Following the perturbation structure of `arXiv:2605.02196` (Proposition 1), we construct an associative linear-logit memory ($d = 64$, $K_{\mathrm{ret}} = 16$, $K_{\mathrm{fgt}} = 8$, RMSNorm-scaled inputs $\|x\|_2 = \sqrt{d} = 8$, shared abstain/prior logit $\tau_{\mathrm{prior}} = 2.15$, 24 seeds at $\cos\theta = 0$). Quantisation evaluates per-row symmetric `INT8`, symmetric `INT4`, and block-16 `NVFP4` (`E2M1` + `E4M3` block scale).
+Following the perturbation structure of `arXiv:2605.02196` (Proposition 1), we construct an associative linear-logit memory ($d = 64$, $K_{\mathrm{ret}} = 16$, $K_{\mathrm{fgt}} = 8$, RMSNorm-scaled inputs $\|x\|_2 = \sqrt{d} = 8$, shared abstain/prior logit $\tau_{\mathrm{prior}} = 2.15$, 24 seeds at $\cos\theta = 0$). Quantisation evaluates tensor-global symmetric `INT8` (one scale from $\max|W|$), symmetric `INT4`, and an idealised block-16 `NVFP4`-like scheme (`E2M1` values with unquantised float64 block scales; the stored-format `E4M3` block scales and global scale of hardware `NVFP4` are left to the authoring team's regeneration). The `INT8` and `NVFP4` rows below therefore measure those implemented operators.
 
 ### Primary Disjoint Subspace ($\cos\theta = 0$, 24 seeds)
 
@@ -62,7 +62,7 @@ Following the perturbation structure of `arXiv:2605.02196` (Proposition 1), we c
 
 ## Arm 3 — `BF16` 5-Step Newton–Schulz Stability on Small Blocks
 
-Across 200 ill-conditioned PyTorch CPU matrices ($m \in \{8, 16, 32, 64, 128\}$, 40 per block size, $\kappa \in [1, 10^4]$), we evaluate five precision modes — `bfloat16_raw`, `float16_raw`, `float32_ref`, `fp32_accum_ns5` (`bfloat16` inputs cast to `float32` inside the 5-step polynomial, cast back on exit), and `scaled_guard_ns5` (pure `bfloat16` with conservative $0.92\times$ pre-scaling) — under both **constant Muon NS5** (`3.4445, -4.7750, 2.0315`, Frobenius pre-normalisation) and **5-step Polar Express** (`arXiv:2612.08388` minimax quintic schedule, power-iteration spectral pre-normalisation).
+Across 200 ill-conditioned PyTorch CPU matrices ($m \in \{8, 16, 32, 64, 128\}$, 40 per block size, $\kappa \in [1, 10^4]$), we evaluate five precision modes — `bfloat16_raw`, `float16_raw`, `float32_ref`, `fp32_accum_ns5` (a full `float32` iteration: `bfloat16` input cast to `float32`, state retained in `float32` through all five steps, cast back on exit; an accumulation-only mixed-precision arm remains future work), and `scaled_guard_ns5` (pure `bfloat16`, Frobenius-norm pre-normalisation with an extra $1/1.02$ divisor and first-four-step coefficient rescaling by powers of $1/1.02$) — under both **constant Muon NS5** (`3.4445, -4.7750, 2.0315`, Frobenius pre-normalisation) and **5-step Polar Express** (`arXiv:2612.08388` minimax quintic schedule with Frobenius pre-normalisation; the coefficients here are the raw minimax values, without the reference implementation's $1.01$ safety scaling, so Arm 3B measures that unscaled variant).
 
 ### Arm 3A (Constant Muon NS5) and Arm 3B (5-Step Polar Express)
 
@@ -80,7 +80,7 @@ Across 200 ill-conditioned PyTorch CPU matrices ($m \in \{8, 16, 32, 64, 128\}$,
 
 - **Two distinct failure mechanisms:** Under Frobenius normalisation, constant Muon NS5 stays inside its stability basin (`0/200` overflows, matching `arXiv:2612.08388` Table 3), yet `bfloat16_raw` still carries $10.79\times$ higher median drift from `float32_ref` than `fp32_accum_ns5` ($0.07915$ vs $0.00733$, 200/200 wins, exact Holm sign test $p = 4.98 \times 10^{-60}$). Pushing the initial spectral norm to the analytical repelling fixed point $x_+ \in (1.26, 1.27)$ at $\sigma_0 = 1.26$ causes `bfloat16_raw` to blow up to $8.095 \times 10^8$ while `float32_ref` remains bounded at $0.687$.
 - **Small-block concentration in Polar Express:** Of the 19 `bfloat16_raw` runaways in Arm 3B, 17 occur at $m \le 32$ ($m = 8$: 4, $m = 16$: 5, $m = 32$: 8, $m = 64$: 0, $m = 128$: 2). `fp32_accum_ns5` eliminates every runaway (`0/200`), cuts p95 orthogonality defect by $1086\times$ (mean reduction $1.81 \times 10^{11}\times$), and cuts median `float32` drift by $15.03\times$ (199/200 wins, exact Holm sign test $p = 7.50 \times 10^{-58}$). `scaled_guard_ns5` also achieves `0/200` runaways in pure `bfloat16` at the cost of higher residual drift ($0.2438$ vs $0.0296$).
-- **CPU latency:** Because PyTorch CPU emulates `bfloat16` GEMMs more slowly than native SIMD `float32`, `fp32_accum_ns5` is strictly faster than `bfloat16_raw` for $m \ge 16$ (`m=8`: $0.101$ vs $0.099\,\text{ms}$, $1.02\times$; `m=16`: $0.104$ vs $0.131\,\text{ms}$, $0.79\times$; `m=32`: $0.124$ vs $0.310\,\text{ms}$, $0.40\times$; `m=64`: $0.191$ vs $0.522\,\text{ms}$, $0.37\times$; `m=128`: $0.713$ vs $2.194\,\text{ms}$, $0.33\times$).
+- **CPU latency (measured host only):** On the host that produced `SUMMARY.json`, PyTorch CPU emulates `bfloat16` GEMMs more slowly than native SIMD `float32`, and `fp32_accum_ns5` was faster than `bfloat16_raw` for $m \ge 16$ there. The ordering is host-dependent (an independent macOS arm64 rerun had `fp32_accum_ns5` slower at $m = 16$), so these ratios describe the measured host rather than CPU targets in general (`m=8`: $0.101$ vs $0.099\,\text{ms}$, $1.02\times$; `m=16`: $0.104$ vs $0.131\,\text{ms}$, $0.79\times$; `m=32`: $0.124$ vs $0.310\,\text{ms}$, $0.40\times$; `m=64`: $0.191$ vs $0.522\,\text{ms}$, $0.37\times$; `m=128`: $0.713$ vs $2.194\,\text{ms}$, $0.33\times$).
 
 ---
 
@@ -99,7 +99,8 @@ Across 200 ill-conditioned PyTorch CPU matrices ($m \in \{8, 16, 32, 64, 128\}$,
 Run everything locally on CPU from inside `studies/sleep_neurips26_ablations/`:
 
 ```bash
-# 1. Regenerate SUMMARY.json (deterministic CPU run, ~8.6s)
+# 1. Regenerate SUMMARY.json (seeded CPU run, ~8.6s; the summary embeds runtime and
+#    wall-clock telemetry, so regenerated bytes differ from the committed artifact)
 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 \
   python3 -I -B -W error exp_sleep_neurips26_ablations.py
 
