@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transverse Interp</title>
 <meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Deep-sea blue scientific poster style, like a research lab landing page or interactive paper.">
-<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,486 pure-Init Lean 4 declarations, eight empirical arms from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
+<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, a 39-page paper, and every falsified hypothesis kept on the record.">
 <link rel="canonical" href="https://moissanite-labs.github.io/transverse-interp/">
 <meta name="theme-color" content="#0a2540">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,20 +14,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moissanite Labs">
 <meta property="og:title" content="Transverse Interp">
-<meta property="og:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,486 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
+<meta property="og:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,558 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
 <meta property="og:url" content="https://moissanite-labs.github.io/transverse-interp/">
 <meta property="og:image" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
 <meta property="og:image:secure_url" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,486 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
+<meta property="og:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,558 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transverse Interp">
-<meta name="twitter:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,486 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
+<meta name="twitter:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,558 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
 <meta name="twitter:image" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
-<meta name="twitter:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,486 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
+<meta name="twitter:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,558 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -108,6 +108,22 @@ figcaption,.cap{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.5
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
 .card h4{margin:0 0 4px;font-size:17px;font-weight:600}
 .card .sub{font-size:14px;color:var(--mute);margin-bottom:16px}
+
+/* paper */
+.paperband{padding-top:clamp(24px,3vw,40px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,56px);background:radial-gradient(700px 320px at 100% 0%,rgba(236,74,122,.16),transparent 65%),radial-gradient(600px 300px at 0% 100%,rgba(56,163,240,.14),transparent 65%),var(--deep)}
+.pgrid .kick{display:block;font:500 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:16px}
+.pgrid h2{max-width:20ch;font-size:clamp(30px,3.8vw,46px)}
+.pgrid .psub{font-size:clamp(18px,1.8vw,22px);color:var(--mute);font-weight:300;margin:14px 0 18px;max-width:40ch;line-height:1.35}
+.pgrid .byl{font-size:15px;color:var(--mute)}
+.pgrid .byl b{color:var(--ink);font-weight:600}
+.pgrid .cta{margin-top:22px}
+.cover{display:block;justify-self:center;width:min(100%,340px);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(143,211,255,.25);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
+.cover img{display:block;width:100%;height:auto}
+.cover:hover,.cover:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 36px 70px rgba(0,0,0,.5),0 0 0 1px var(--sky)}
+@media(prefers-reduced-motion:reduce){.cover{transition:none}}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.cover{width:min(70%,300px);transform:none}}
+.fillbar{position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:0 4px 4px 0}
 
 /* ladder */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -219,7 +235,7 @@ input[type=range]{width:100%;accent-color:var(--sky);height:44px;margin:-10px 0 
 .axbars{display:grid;gap:14px;margin-top:8px}
 .axrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:14px}
 .axrow .name{font-family:var(--mono);font-size:13px;color:var(--ink)}
-.axrow .name small{display:block;font-family:"Hanken Grotesk",sans-serif;color:var(--mute);font-size:13px}
+.axrow .name small{display:block;overflow-wrap:anywhere;font-family:"Hanken Grotesk",sans-serif;color:var(--mute);font-size:13px}
 .stackbar{display:flex;height:26px;gap:2px}
 .stackbar i{display:block;height:100%;font-style:normal;font-size:12px;line-height:26px;text-align:center;color:#06203a;font-weight:600;overflow:hidden;white-space:nowrap}
 .stackbar i:first-child{border-radius:4px 0 0 4px}.stackbar i:last-child{border-radius:0 4px 4px 0}
@@ -268,6 +284,7 @@ footer p{margin:0}
       <a href="#proofs">Proofs</a>
       <a href="#method">Method</a>
       <a href="#reproduce">Reproduce</a>
+      <a href="paper/">Paper</a>
       <a href="https://github.com/Moissanite-Labs/transverse-interp">GitHub</a>
     </nav>
   </div>
@@ -280,7 +297,7 @@ footer p{margin:0}
     <div>
       <h1 id="title">Transverse Interp</h1>
       <p class="lede">An interpretability programme that studies neural networks through what the first derivative cannot see: curvature, curl and gauge freedom. Its mathematics is checked by the Lean kernel, its experiments run on real language models, and every hypothesis that failed is reported next to the ones that held.</p>
-      <p class="meta">Moissanite Labs. Six pure-<code>Init</code> Lean 4.36 libraries and eight empirical arms, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
+      <p class="meta">Moissanite Labs. Eight pure-<code>Init</code> Lean 4.36 libraries and ten empirical studies, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
       <div class="cta">
         <a class="btn primary" href="#ledger">Read the ledger</a>
         <a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp">Source on GitHub</a>
@@ -306,10 +323,29 @@ footer p{margin:0}
 
 <section class="band" style="padding-top:0" aria-label="Key figures">
   <div class="wrap figs">
-    <div><strong>1,486</strong><span>Lean declarations, every one audited with <code>#print axioms</code></span></div>
-    <div><strong>0</strong><span>uses of <code>Classical.choice</code> or <code>sorryAx</code> across all six libraries</span></div>
+    <div><strong>1,558</strong><span>Lean declarations, every one audited with <code>#print axioms</code></span></div>
+    <div><strong>0</strong><span>uses of <code>Classical.choice</code> or <code>sorryAx</code> across all eight libraries</span></div>
     <div><strong>11</strong><span>language-model configurations probed, from 135M to 31B parameters</span></div>
-    <div><strong>0 of 7</strong><span>empirical arms with kill gates passed every one, and the repo says so</span></div>
+    <div><strong>7 of 7</strong><span>arms run on real models failed at least one kill gate, and the repo says so</span></div>
+  </div>
+</section>
+
+<!-- PAPER -->
+<section class="band paperband" id="paper" aria-labelledby="paH">
+  <div class="wrap pgrid">
+    <div>
+      <span class="kick">New paper · December 2026 · 39 pages</span>
+      <h2 id="paH">Sleep-Derived Consolidation Operators for Neural Networks</h2>
+      <p class="psub">From synaptic homeostasis and REM unlearning to Woodbury–Tikhonov spectral filtering</p>
+      <p class="byl"><b>Ahraz Arifuddin</b> · Foundation-0 &amp; Moissanite Labs</p>
+      <p>Take the biology out of sleep and four matrix operators remain: protected-subspace contraction, anti-Hebbian deflation, nested phase gating and pulsatile clearance. The paper pairs 480 Lean theorems with live GPU runs on five architectures from 3B to 35B parameters. A smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations, and every operator that broke is reported beside the ones that held.</p>
+      <div class="cta">
+        <a class="btn primary" href="paper/">Read it on this site</a>
+        <a class="btn" href="paper/sleep-consolidation-resolvent.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+        <a class="btn" href="https://www.alphaxiv.org/overview/2612.sleep-consolidation-woodbury-tikhonov-filteringv1" rel="noopener">Discuss on alphaXiv<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <a class="cover" href="paper/" aria-label="Read the paper on this site"><img src="paper/cover.jpg" width="720" height="1019" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
   </div>
 </section>
 
@@ -415,7 +451,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="evH">Where transverse methods win, and where they lose</h2>
-      <p>Six results. The newest is a cross-domain audit whose derivation is archived here and whose GPU receipts live in the companion quantization repository. Across the other arms, methods that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution on real models, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
+      <p>Eight results. The two newest are controlled CPU studies that pass every pre-registered gate. One cross-domain audit has its derivation archived here and its GPU receipts in the companion quantization repository. Across the arms that run real models, methods that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
     </div>
     <div class="ev">
       <div class="card">
@@ -465,6 +501,22 @@ footer p{margin:0}
         <p class="cap">The failures stay on the record. Global isotropic damping is falsified on mean Hessian-weighted error. In the 35B MoE audit, 75.7–80.7% of routing churn remains even with exact FP16 routers because upstream hidden-state drift dominates. The false-safe rate (flips that still show a large output margin) is 0.48% on the dense 8B audit and rises to 1.30–1.34% under saturated 3-bit MoE routing.</p>
         <p class="cap">The derivation is archived in <a href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/research_notes/wilkinson_tube_electrical_to_nn.md">the Wilkinson-tube research note</a>. Executable GPU receipts live in <a href="https://github.com/Moissanite-Labs/siliquant/pull/182">the companion quantization study</a>.</p>
       </div>
+      <div class="card">
+        <h3>Respect the curvature, or leak along it</h3>
+        <div class="sub">Retained-task loss per unit of new-task progress on a spiked Hessian with 32 stiff directions, d = 128, 24 seeds. Log scale; lower is better. Hover a row.</div>
+        <div class="legend"><span><i class="dot o"></i>Euclidean OGD (dual, as in Muon-OGD)</span><span><i class="dot b"></i>Curvature-aware REM</span></div>
+        <div class="rows" id="cons"></div>
+        <div class="axis"><span></span><div class="ticks"><span></span><span style="left:13.1%">1</span><span style="left:38.1%">10</span><span style="left:63.1%">100</span><span style="left:88.1%">1,000</span><span></span></div><span>loss</span></div>
+        <p class="cap">At κ = 1 the exact Euclidean projection and REM coincide, as the Lean proof requires. With stiff outliers at κ = 10⁴, enforcing Cᵀ∆ = 0 still loses 2,584× more retained loss. On a smooth log-spaced spectrum the gain is real but bounded, 1.97× to 162×. The same study cuts the INT4 rebound of unlearned weights 46.33× with explicit nullspace erasure, and float32 accumulation removes all 19 of 200 BF16 Polar Express runaways.</p>
+      </div>
+      <div class="card">
+        <h3>Editing through RMSNorm: invert the tangent</h3>
+        <div class="sub">Counterfactual logit flips that transfer after a weight edit placed before a post-MLP RMSNorm, as in OLMo-2. Synthetic blocks, d = 128, 16 seeds.</div>
+        <div class="legend"><span><i class="dot p"></i>Naive ridge write</span><span><i class="dot b"></i>Tangent pre-inversion</span><span><i class="dot" style="background:var(--faint)"></i>Ceiling and controls</span></div>
+        <div class="rows" id="rms"></div>
+        <div class="axis"><span></span><div class="ticks"><span>0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div><span></span></div>
+        <p class="cap">RMSNorm annihilates every radial edit to first order and divides the rest by the RMS of its input. The naive write still agrees in sign 97.5% of the time, yet only 2.2% of flips land and held-out R² is 0.030. Pre-inverting the tangent Jacobian lifts R² to 0.938 and flips to 89.5%, a gain of 87.26 points (Holm p = 1.2 × 10⁻⁴). A purely radial target stays out of reach, exactly as the Lean theorem says.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -474,7 +526,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="ledH">The ledger: what held and what broke</h2>
-      <p>Each arm ships a locked protocol, kill gates fixed before the run, and a machine-checked verdict. All six formal libraries pass. None of the seven empirical arms with kill gates passes all of them, and an eighth reports descriptive measurements only. Both facts are the result.</p>
+      <p>Each arm ships a locked protocol, kill gates fixed before the run, and a machine-checked verdict. All eight formal libraries pass. The seven arms that run real models each fail at least one kill gate; only the two newest studies, controlled experiments on CPU, pass all of theirs. One more arm reports descriptive measurements only. All of that is the result.</p>
     </div>
     <div class="note-box">
       <h3>A correction, sealed: do not cite the 54.2% steering rate</h3>
@@ -489,7 +541,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="prH">The mathematics is checked by a kernel, not by trust</h2>
-      <p>The six Lean libraries depend on nothing but Lean's own <code>Init</code>: no Mathlib, no packages, and no classical choice. Where rationals are needed they are built from a quotient by hand; the two newest work over hand-built integers and need no axioms at all. Every declaration is audited one by one, then the whole compiled environment is audited again with <code>Lean.collectAxioms</code>.</p>
+      <p>The eight Lean libraries depend on nothing but Lean's own <code>Init</code>: no Mathlib, no packages, and no classical choice. Where rationals are needed they are built from a quotient by hand; the four newest need no axioms at all. Every declaration is audited one by one, then the whole compiled environment is audited again with <code>Lean.collectAxioms</code>.</p>
     </div>
     <div class="proofs">
       <div class="card">
@@ -498,8 +550,8 @@ footer p{margin:0}
         <div class="legend" id="axleg"></div>
         <div class="axbars" id="ax"></div>
         <div class="energy" style="margin-top:28px">
-          <div class="big">1,103</div>
-          <p class="mute">of 1,486 audited declarations use no axiom at all. They hold in Lean's bare type theory. The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass, quantization warp, taint non-interference, box-pool Nyquist annihilation, spectral phase obstructions and Lipschitz control caps.</p>
+          <div class="big">1,175</div>
+          <p class="mute">of 1,558 audited declarations use no axiom at all. They hold in Lean's bare type theory. The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass, quantization warp, taint non-interference, box-pool Nyquist annihilation, spectral phase obstructions, Lipschitz control caps, Cayley SO(d) stability, Woodbury–Tikhonov filter bounds, RMSNorm tangent projectors, Cayley–Menger curvature, H-orthogonal consolidation and Newton–Schulz fixed points.</p>
         </div>
       </div>
       <div class="code">
@@ -558,7 +610,7 @@ footer p{margin:0}
       <span class="file">bash</span>
       <button class="btn copy" data-copy="cmds">Copy</button>
 <pre id="cmds">make test-hygiene          <span class="cm"># leak, JSON, AST and pure-Init gate</span>
-make lean                  <span class="cm"># cold build + axiom audits of all four libraries</span>
+make lean                  <span class="cm"># cold build + axiom audits of the four core libraries</span>
 make verify-theory         <span class="cm"># Arm 1: Lean + Decimal(96) smooth/gated theory</span>
 make verify-gl-gauge       <span class="cm"># GL(d) gauge, Hankel rank, Kronecker spectra</span>
 make verify-polymer-lean   <span class="cm"># belief simplex, SAE, prefix-KV, quant warp</span>
@@ -567,7 +619,9 @@ PYTHON=python3 make verify-arms   <span class="cm"># empirical arms: receipts + 
 make verify-fisher sanitize-fisher  <span class="cm"># Fisher geometry, C11 kernel under ASan</span>
 python3 -I -B scale-14b-31b/verify_scale.py --check --test
 ./visual-taint-jacobian-nulls/check.sh   <span class="cm"># Python + C11 + Lean</span>
-./spectral-phase-obstruction/check.sh</pre>
+./spectral-phase-obstruction/check.sh
+./studies/portal_braid_fern_ikey_rotedit/check.sh
+bash studies/sleep_neurips26_ablations/check.sh</pre>
     </div>
   </div>
 </section>
@@ -916,6 +970,32 @@ $('#wil').innerHTML = wil.map(([n, s, m, e, r]) => `
     <div class="note">margin <b>${pct2(m)}</b></div>
   </div>`).join('');
 
+/* ---------- Curvature-aware consolidation ---------- */
+const cons = [['κ = 1', 'isotropic', .6947, .5715, 1.22], ['κ = 10', '', 2.2524, .6885, 3.26], ['κ = 10²', '', 17.6161, .6563, 26.73], ['κ = 10³', '', 186.0542, .6696, 277.66], ['κ = 10⁴', '', 1731.1565, .6658, 2584.44]]; // last column: the study's reported mean per-seed ratio
+const lpos = v => pos(Math.log10(v), Math.log10(.3), Math.log10(3000));
+$('#cons').innerHTML = cons.map(([n, s, e, r, q]) => `
+  <div class="row" tabindex="0" data-tip="${esc(n)}\nEuclidean OGD ${e}\nREM ${r}\nMean per-seed ratio ${q}×">
+    <div class="lab">${esc(n)}${s ? `<small>${esc(s)}</small>` : ''}</div>
+    <div class="trk"><span class="seg2" style="left:${lpos(r)}%;width:${lpos(e) - lpos(r)}%"></span><i class="dot b" style="left:${lpos(r)}%"></i><i class="dot o" style="left:${lpos(e)}%"></i></div>
+    <div class="note"><b>${q.toLocaleString('en-US', {maximumFractionDigits: q < 100 ? 2 : 0})}×</b> more loss</div>
+  </div>`).join('');
+
+/* ---------- RMSNorm tangent editing ---------- */
+const rms = [
+  ['Pre-norm ceiling', 'no RMSNorm after the MLP', 99.448, 'var(--faint)'],
+  ['Naive ridge write', 'R² 0.030', 2.208, 'var(--pink)'],
+  ['Tangent pre-inversion', 'R² 0.938', 89.470, 'var(--blue)'],
+  ['Spherical-chord pre-inversion', 'R² 0.938', 89.424, 'var(--blue)'],
+  ['Random orthogonal write', 'null', 35.527, 'var(--faint)'],
+  ['Purely radial target', 'proved unreachable', 0.070, 'var(--faint)']
+];
+$('#rms').innerHTML = rms.map(([n, s, v, c]) => `
+  <div class="row" tabindex="0" data-tip="${esc(n)}\n${esc(s)}\nLogit flips transferred ${v.toFixed(2)}%">
+    <div class="lab">${esc(n)}<small>${esc(s)}</small></div>
+    <div class="trk"><span class="fillbar" style="width:${Math.max(.6, v)}%;background:${c}"></span></div>
+    <div class="note"><b>${v.toFixed(1)}%</b></div>
+  </div>`).join('');
+
 /* ---------- Ledger ---------- */
 const L = [
   ['theory-lean', 'Arm 1 · Lean DAG core and smooth/gated theory', 'pass', 'Verified pass',
@@ -945,6 +1025,12 @@ const L = [
   ['fisher-geodesic', 'Pullback Fisher geometry · SmolLM2-135M on CPU', 'desc', 'Descriptive, no kill gates',
     ['Steering lowered masked KL on 71 of 72 held-out prompts against LERP and SLERP', 'One natural-gradient step recovers at least 99.98% of the four-step saving', 'Geodesic and holonomy solvers match sphere and hyperbolic-plane references to within 5 × 10⁻¹³'],
     ['Paths beat both baselines on all measures only at blocks 18, 22 and 29', 'Neutral-token KL worsened on polarity', 'Block 22 missed its calibration margin; steering moved to block 26', 'Diagonal and rank-one metric approximations never reach 95%']],
+  ['studies/sleep_neurips26_ablations', 'CPU study + Lean · anisotropic consolidation, quantisation-recovery durability, Newton–Schulz stability', 'pass', 'Verified pass, 4 of 4 criteria',
+    ['Curvature-aware REM cuts retained loss 26.73× to 2,584× against Euclidean OGD at κ 10² to 10⁴', 'Nullspace erasure cuts the INT4 rebound of unlearned weights 46.33×; with an isospectral lock and FWHT, forget accuracy stays 0 under INT4 and NVFP4', 'float32 accumulation removes all 19 of 200 BF16 Polar Express runaways', '37 Lean declarations with no axioms at all; 22 of 22 mutants killed'],
+    ['On a smooth log-spaced spectrum the gain is bounded: 1.97× to 162×', 'Once forget and retain subspaces overlap past cos θ = 0.85, no linear operator keeps both', 'Synthetic CPU matrices; no trained model']],
+  ['studies/portal_braid_fern_ikey_rotedit', 'CPU study + Lean · anchored recurrence, unpaired transfer, post-norm editing, curvature auditing', 'pass', 'Verified pass, 5 of 5 experiments',
+    ['Cayley SO(d) anchoring holds 1,024-step 4-bit unrolls where an unanchored loop reaches RMS 10³⁴', 'Woodbury–Tikhonov removes the 27.7-point pseudoinverse cliff at full rank; unpaired iKey matches supervised Procrustes with no paired data', 'Tangent pre-inversion lifts post-RMSNorm edit transfer from 2.2% to 89.5%', 'Dekker Gram curvature fails 0 of 2,000 near-collinear triples where float32 Heron fails all of them', '35 Lean theorems with no axioms at all'],
+    ['4-bit rounding breaks exact Cayley orthogonality, defect 0.23 to 0.26; at default gain free-weight and Cayley anchors tie, p = 0.168', 'A purely radial edit target is unreachable through RMSNorm, as proved', 'Surface rhythm alone separates Reasoning-Flow logic templates, Δr = +0.54, so curvature claims on it need partial correlations', 'Synthetic CPU matrices; no trained model']],
   ['gl-gauge-theory', 'Lean · GL(d) gauge, Hankel rank, Kronecker–Walsh', 'pass', 'Verified pass',
     ['315 of 315 declarations, 657 of 657 constants in the full-environment audit', 'GL(d) readout invariance and the scaled-Procrustes lower bound', 'Hankel rank lower bounds; Walsh–Hadamard and Fourier × Walsh diagonalisation'],
     ['Scope: finite-dimensional algebra over ordered fields; SVD factors enter as hypotheses', 'Repeated nodes give rank ≤ 1, the sharpness boundary', 'Makes no empirical claim']],
@@ -963,7 +1049,7 @@ const L = [
   ['research_notes/wilkinson-tube', 'Research note + external audit · discriminant margins, TubeGuard, MoE router cliffs', 'ext', 'Mixed, evidence external',
     ['H2 supported in Study 1A: margin AUROC 0.9214, with 58.11% flip recall at a 10% budget, +48.03 pp over random', 'Output-head TubeGuard holds across 8 MoE arms, AUROC 0.902–0.945', 'Mean-centred FWHT removes 92.0% of the BF16 to NVFP4 PPL loss in the 35B MoE audit'],
     ['H1 global isotropic damping falsified on mean Hessian-weighted error', 'H3 router escalation structurally capped: 75.7–80.7% of routing churn is upstream drift', 'H5 false-safe blindspot rises from 0.48% to 1.30–1.34% under saturated 3-bit MoE routing', 'Executable GPU receipts live in Moissanite-Labs/siliquant#182']],
-  ['papers/sleep-consolidation-resolvent', 'Manuscript · sleep-derived consolidation operators', 'ext', 'Manuscript, evidence external',
+  ['papers/sleep-consolidation-resolvent', 'Paper · sleep-derived consolidation operators, readable on this site', 'ext', 'Paper, evidence external',
     ['As its evidence ledger reports: a smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations', 'A REM-style overdose cliff on 5 of 5 architectures, 11× to 74× KL'],
     ['Reported falsified: hard cutoff broke BF16 and 4-bit models; stacking the filter before curvature-aware quantization', 'Its 480 Lean theorems and GPU runs live in other repositories; the verifier here checks only the manuscript, citations and checksums']]
 ];
@@ -976,7 +1062,7 @@ $('#led').innerHTML = L.map(([n, w, k, v, held, broke]) => `
   </div>`).join('');
 
 /* ---------- Axioms ---------- */
-const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77], ['VisualTaint', 'visual-taint-jacobian-nulls', 111, 0, 0, 0], ['SpectralPhaseObstruction', 'spectral-phase-obstruction', 197, 0, 0, 0]];
+const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77], ['VisualTaint', 'visual-taint-jacobian-nulls', 111, 0, 0, 0], ['SpectralPhaseObstruction', 'spectral-phase-obstruction', 197, 0, 0, 0], ['PortalBraid', 'studies/portal_braid_fern_ikey_rotedit', 35, 0, 0, 0], ['SleepAblations', 'studies/sleep_neurips26_ablations', 37, 0, 0, 0]];
 const AXC = [['No axioms', '#cfeaff'], ['propext', '#8fd3ff'], ['Quot.sound', '#5bb6f5'], ['propext + Quot.sound', '#2f86cc']];
 $('#axleg').innerHTML = AXC.map(([n, c]) => `<span><i class="dot" style="background:${c}"></i>${esc(n)}</span>`).join('');
 $('#ax').innerHTML = AX.map(([n, p, ...v]) => { const t = v.reduce((a, b) => a + b, 0); return `
