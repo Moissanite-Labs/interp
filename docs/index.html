@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transverse Interp</title>
-<meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Deep-sea blue scientific poster style, like a research lab landing page or interactive paper.">
+<meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a full-bleed live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Ink-dark editorial scientific style with serif display type, like a research lab landing page or interactive paper.">
 <meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, a 39-page paper, and every falsified hypothesis kept on the record.">
 <link rel="canonical" href="https://moissanite-labs.github.io/transverse-interp/">
-<meta name="theme-color" content="#0a2540">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="artifact-thumbnail" href="og.jpg">
@@ -30,243 +30,312 @@
 <meta name="twitter:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,558 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--panel:#0e2d4d;--ink:#eef6ff;--mute:#a3bbd4;--faint:#6d8aa8;--sky:#8fd3ff;--blue:#38a3f0;--pink:#ec4a7a;--line:rgba(143,211,255,.16);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* ---------- tokens ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#070b14;--bg2:#0a101c;--panel:#0e1626;--panel2:#131d31;--inset:#05080f;
+  --ink:#e8edf5;--ink2:#c3cddb;--mute:#8f9db2;--faint:#5b687e;
+  --line:rgba(148,174,212,.11);--line2:rgba(148,174,212,.2);
+  --sky:#94cdff;--blue:#4a9fff;--pink:#ff5a86;--violet:#b39dff;
+  --serif:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gut:max(20px,4.5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --head:64px;
+}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--sky);text-underline-offset:3px}
-a:hover{color:var(--ink)}
-code,kbd{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere;color:var(--sky)}
-pre,.scroll{overflow-x:auto}
-h1,h2,h3{font-weight:300;line-height:1.08;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
-h3{font-size:clamp(22px,2.4vw,28px);font-weight:400;max-width:28ch}
-p{margin:0 0 1em;max-width:66ch}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.deep{background:var(--deep)}
+html{scroll-padding-top:calc(var(--head) + 16px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:rgba(255,90,134,.35);color:#fff}
+a{color:var(--sky);text-decoration-color:rgba(148,205,255,.4);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink);text-decoration-color:currentColor}
+code,kbd{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere;color:var(--sky)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h2{font:400 clamp(38px,4.8vw,62px)/1.02 var(--serif);letter-spacing:-.012em}
+h3{font:400 clamp(28px,2.7vw,38px)/1.08 var(--serif);letter-spacing:-.005em}
+p{margin:0 0 1em;text-wrap:pretty}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 2*var(--gut));margin-inline:auto}
+.band{padding-block:clamp(72px,9vw,128px)}
+.band.alt{background:var(--bg2);border-block:1px solid var(--line)}
 .mute{color:var(--mute)}
 .small{font-size:14px;color:var(--mute)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:500 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.eyebrow b{font-weight:500;color:var(--pink);white-space:nowrap}
+.eyebrow b::after{content:"";display:inline-block;width:22px;height:1px;background:var(--line2);vertical-align:middle;margin-left:12px}
+@media(max-width:600px){.eyebrow{letter-spacing:.11em;gap:10px}.eyebrow b::after{width:14px;margin-left:10px}}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(7,27,48,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
-header .brand{font-weight:600;white-space:nowrap;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-header .brand svg{flex:none}
-nav.scroll{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(7,11,20,.74);backdrop-filter:saturate(150%) blur(14px);-webkit-backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:var(--head)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.005em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand svg{flex:none}
+nav.scroll{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav.scroll::-webkit-scrollbar{display:none}
-nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
-nav a:hover{color:var(--ink);background:var(--panel)}
-@media(max-width:700px){header .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-block:8px 0}nav.scroll{margin-left:-12px;width:calc(100% + 12px)}}
-@media(max-width:900px){header{position:static}}
+nav a{flex:none;display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:8px;font-size:14.5px;color:var(--mute);text-decoration:none;transition:color .15s,background .15s}
+nav a:hover{color:var(--ink);background:rgba(148,174,212,.07)}
+nav a[aria-current]{color:var(--ink);background:rgba(148,174,212,.1)}
+nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
+@media(max-width:760px){header{position:static}header .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px;min-height:0}nav.scroll{width:calc(100% + 12px);margin-left:-12px}}
 
-/* hero */
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:300;line-height:1.02;letter-spacing:-.02em;margin-bottom:22px}
-.hero .lede{font-size:clamp(18px,1.7vw,21px);color:var(--ink);line-height:1.5;margin-bottom:22px}
-.hero .meta{font-size:15px;color:var(--mute)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer;font-size:16px}
-.btn:hover{border-color:var(--sky);color:var(--ink)}
-.btn.primary{background:var(--sky);color:#06203a;border-color:var(--sky);font-weight:600}
-.btn.primary:hover{background:#b9e4ff;color:#06203a}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line);height:clamp(320px,62vh,600px)}
+/* ---------- buttons, chips ---------- */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(148,174,212,.05);color:var(--ink);font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{color:var(--ink);background:rgba(148,174,212,.1);border-color:rgba(148,174,212,.4)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#0a0f1a;font-weight:600}
+.btn.primary:hover{background:#fff;border-color:#fff;color:#0a0f1a}
+.btn svg{flex:none}
+.btn[aria-pressed=true]{border-color:var(--sky);background:rgba(148,205,255,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border:1px solid var(--line2);background:transparent;border-radius:999px;color:var(--mute);font-size:14px;cursor:pointer;transition:all .15s}
+.chips button:hover{color:var(--ink);border-color:rgba(148,174,212,.4)}
+.chips button[aria-pressed=true]{color:#0a0f1a;background:var(--ink);border-color:var(--ink);font-weight:600}
+.chips button span{font:500 12px var(--mono);opacity:.7}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;display:grid;min-height:clamp(640px,calc(100svh - var(--head)),940px);overflow:hidden;background:var(--bg)}
+.stage{position:absolute;inset:0;z-index:-2;touch-action:pan-y}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .hud{position:absolute;left:14px;right:14px;top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.seg{display:inline-flex;background:rgba(7,27,48,.85);border:1px solid var(--line);border-radius:999px;padding:3px;pointer-events:auto}
-.seg button{border:0;background:transparent;padding:8px 16px;min-height:40px;border-radius:999px;cursor:pointer;color:var(--mute);font-size:15px}
-.seg button[aria-pressed=true]{background:var(--sky);color:#06203a;font-weight:600}
-.readout{background:rgba(7,27,48,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--ink);min-width:200px}
-.readout b{font-weight:500;color:var(--sky)}
-.scale{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);background:rgba(7,27,48,.85);padding:6px 10px;border-radius:10px;border:1px solid var(--line);pointer-events:none}
-.scale i{display:block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--bg) 50%,var(--pink))}
-figcaption,.cap{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.5;max-width:72ch}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(320px,78vw,520px)}}
+.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(7,11,20,.97) 0%,rgba(7,11,20,.9) 26%,rgba(7,11,20,.5) 46%,rgba(7,11,20,.08) 64%,rgba(7,11,20,0) 76%),
+  linear-gradient(0deg,var(--bg) 0,rgba(7,11,20,0) 20%),
+  linear-gradient(180deg,rgba(7,11,20,.55) 0,rgba(7,11,20,0) 16%)}
+.hero-body{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr) minmax(300px,360px);grid-template-rows:minmax(0,1fr) auto;gap:32px;width:min(1200px,100% - 2*var(--gut));margin-inline:auto;padding-block:clamp(56px,9vh,112px) clamp(28px,5vh,48px);pointer-events:none}
+.hero-copy{grid-column:1;grid-row:1/3;align-self:center;pointer-events:auto}
+.hero h1{font:400 clamp(64px,8.6vw,124px)/.9 var(--serif);letter-spacing:-.025em;margin:0 0 30px}
+.hero h1 em{font-style:italic;padding-right:.06em;background:linear-gradient(100deg,var(--sky) 10%,#d6a6ff 52%,var(--pink) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:clamp(18px,1.45vw,20px);line-height:1.55;color:var(--ink2);max-width:34em;margin-bottom:18px}
+.hero .meta{font-size:15px;color:var(--mute);max-width:40em;margin:0}
+.hero-panel{margin:0;grid-column:3;grid-row:2;align-self:end;display:grid;gap:14px;padding:16px;border-radius:18px;border:1px solid var(--line2);background:rgba(8,13,24,.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);pointer-events:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.28)}
+.seg button{min-height:38px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0a0f1a;font-weight:600}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font:12.5px/1.6 var(--mono);color:var(--mute)}
+.readout dt{white-space:nowrap}
+.readout dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.scale{display:flex;align-items:center;gap:10px;font:12px/1 var(--mono);color:var(--mute)}
+.scale i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),#151c2c 50%,var(--pink))}
+.hero-cap{margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--mute)}
+.hero-cap code{font-size:.9em}
+@media(max-width:960px){
+  .hero{display:flex;flex-direction:column;min-height:0;overflow:visible}
+  .hero-shade{display:none}
+  .hero-body{display:contents}
+  .hero-copy{order:1;padding:clamp(40px,8vw,64px) var(--gut) 32px}
+  .stage{order:2;position:relative;inset:auto;z-index:0;height:clamp(300px,78vw,520px);margin-inline:var(--gut);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .hero-panel{order:3;margin:12px var(--gut) 0;background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 
-/* key figures */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.figs div{padding:22px 20px 22px 0}
-.figs div+div{padding-left:20px;border-left:1px solid var(--line)}
-.figs strong{display:block;font-size:clamp(34px,4.4vw,56px);font-weight:300;line-height:1;color:var(--sky);letter-spacing:-.02em;margin-bottom:8px}
-.figs span{font-size:15px;color:var(--mute);display:block;max-width:24ch}
-@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* ---------- key figures ---------- */
+.figs-band{padding-block:clamp(40px,5vw,64px) 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.figs>div{padding:28px 24px 28px 0}
+.figs>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.figs strong{display:block;margin-bottom:10px;font:400 clamp(46px,5vw,72px)/.95 var(--serif);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
+.figs span{display:block;font-size:14.5px;line-height:1.5;color:var(--mute);max-width:26ch}
+@media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs>div:nth-child(3){padding-left:0;border-left:0}.figs>div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* sections */
-.sec-head{margin-bottom:clamp(28px,4vw,48px);display:grid;gap:18px}
-.sec-head p{font-size:18px;color:var(--mute)}
-.idea{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line);align-items:start}
-.idea .num{font-size:15px;color:var(--pink);font-weight:600;margin-bottom:12px;display:block}
-.idea h3{margin-bottom:18px}
-.idea .lean{font-family:var(--mono);font-size:13px;color:var(--mute);border-left:2px solid var(--pink);padding-left:12px;margin-top:8px}
-@media(max-width:900px){.idea{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
-.card h4{margin:0 0 4px;font-size:17px;font-weight:600}
-.card .sub{font-size:14px;color:var(--mute);margin-bottom:16px}
+/* ---------- section heads, splits ---------- */
+.sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px clamp(32px,6vw,96px);align-items:start;margin-bottom:clamp(48px,6vw,80px)}
+.sec-head .eyebrow{grid-column:1/-1;margin:0}
+.sec-head p{margin:0;padding-top:.55em;font-size:17px;line-height:1.65;color:var(--mute)}
+@media(max-width:900px){.sec-head{grid-template-columns:minmax(0,1fr)}.sec-head p{padding-top:0}}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:961px) and (min-height:760px){.split>.stick{position:sticky;top:calc(var(--head) + 32px)}}
 
-/* paper */
-.paperband{padding-top:clamp(24px,3vw,40px)}
-.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,56px);background:radial-gradient(700px 320px at 100% 0%,rgba(236,74,122,.16),transparent 65%),radial-gradient(600px 300px at 0% 100%,rgba(56,163,240,.14),transparent 65%),var(--deep)}
-.pgrid .kick{display:block;font:500 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:16px}
-.pgrid h2{max-width:20ch;font-size:clamp(30px,3.8vw,46px)}
-.pgrid .psub{font-size:clamp(18px,1.8vw,22px);color:var(--mute);font-weight:300;margin:14px 0 18px;max-width:40ch;line-height:1.35}
-.pgrid .byl{font-size:15px;color:var(--mute)}
-.pgrid .byl b{color:var(--ink);font-weight:600}
-.pgrid .cta{margin-top:22px}
-.cover{display:block;justify-self:center;width:min(100%,340px);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(143,211,255,.25);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
+/* ---------- cards ---------- */
+.card{margin:0;padding:clamp(18px,2.4vw,30px);border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 120px),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 24px 48px -32px rgba(0,0,0,.8)}
+.card h4{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.005em}
+.card .sub{margin-bottom:18px;font-size:14px;line-height:1.55;color:var(--mute)}
+.stack{display:grid;gap:20px}
+
+/* ---------- paper ---------- */
+.paper-band{padding-top:clamp(56px,7vw,96px)}
+.paper{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(28px,4.6vw,64px);border-radius:22px;border:1px solid var(--line2);background:radial-gradient(760px 360px at 100% 0%,rgba(255,90,134,.13),transparent 62%),radial-gradient(680px 340px at 0% 100%,rgba(74,159,255,.12),transparent 62%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.paper h2{font-size:clamp(34px,3.8vw,52px);max-width:18ch}
+.paper .psub{margin:16px 0 20px;font:italic 400 clamp(20px,1.9vw,25px)/1.3 var(--serif);color:var(--ink2);max-width:36ch}
+.paper .byl{font-size:15px;color:var(--mute)}
+.paper .byl b{color:var(--ink);font-weight:600}
+.paper .body{color:var(--ink2);max-width:62ch}
+.cover{display:block;justify-self:center;width:min(100%,330px);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(148,205,255,.22);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
 .cover img{display:block;width:100%;height:auto}
-.cover:hover,.cover:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 36px 70px rgba(0,0,0,.5),0 0 0 1px var(--sky)}
-@media(prefers-reduced-motion:reduce){.cover{transition:none}}
-@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.cover{width:min(70%,300px);transform:none}}
-.fillbar{position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:0 4px 4px 0}
+.cover:hover,.cover:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 46px 90px -20px rgba(0,0,0,.7),0 0 0 1px var(--sky)}
+@media(max-width:860px){.paper{grid-template-columns:minmax(0,1fr)}.cover{width:min(72%,300px);transform:none}}
+
+/* ---------- ideas ---------- */
+.idea{padding-block:clamp(56px,6vw,96px);border-top:1px solid var(--line)}
+.idea:last-child{padding-bottom:0}
+.idea p{color:var(--ink2)}
+.idea h3{margin-bottom:22px}
+.lean{margin:8px 0 0;padding:12px 14px;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:rgba(255,90,134,.05);font:12.5px/1.65 var(--mono);color:var(--mute)!important}
+.lean code{font-size:1em}
 
 /* ladder */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;color:var(--mute);font-size:15px}
-.chips button[aria-pressed=true]{border-color:var(--sky);color:var(--ink);background:rgba(143,211,255,.12)}
-.rung{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.rung .k{font-size:15px;color:var(--mute)}
-.rung .same{display:flex;gap:8px;flex-wrap:wrap}
-.pill{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.bar .t{height:14px;background:rgba(143,211,255,.07);border-radius:4px;position:relative}
-.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;transition:width .5s ease}
-.bar .v{font-family:var(--mono);font-size:13px;color:var(--ink);margin-top:3px;grid-column:2}
-.gulf{font-size:clamp(30px,3.4vw,40px);font-weight:300;color:var(--pink);line-height:1.1;margin-top:18px}
-.gulf small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ladder .chips{margin-bottom:16px}
+.rung{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.rung .k{font-size:14.5px;color:var(--mute);line-height:1.35}
+.rung .same{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{padding:3px 12px;border:1px solid var(--line2);border-radius:999px;font:12.5px/1.5 var(--mono);color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.bar .t{position:relative;height:12px;border-radius:3px;background:rgba(148,174,212,.08)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:3px;transition:width .5s ease}
+.bar .v{grid-column:2;font:12.5px var(--mono);color:var(--ink2)}
+.gulf{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font:400 clamp(32px,3.4vw,44px)/1.05 var(--serif);color:var(--pink)}
+.gulf small{display:block;margin-top:8px;font:14px/1.5 var(--sans);color:var(--mute)}
 
 /* witness */
-.wit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
-.wit svg{width:100%;height:auto;max-height:360px;display:block}
-.ctl{display:grid;gap:14px}
-.ctl label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
-.ctl label output{font-family:var(--mono);color:var(--ink)}
-input[type=range]{width:100%;accent-color:var(--sky);height:44px;margin:-10px 0 -6px}
-.err{font-size:clamp(34px,4vw,48px);font-weight:300;line-height:1;color:var(--ink);font-family:"Hanken Grotesk",sans-serif}
-.err small{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
-.floor{font-size:14px;color:var(--mute)}
+.wit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.wit svg{display:block;width:100%;height:auto;max-height:340px}
+.ctl{display:grid;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.ctl label output{font-family:var(--mono);font-size:13px;color:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--sky)}
+.err{font:400 clamp(44px,4.4vw,60px)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.err small{display:block;margin-top:8px;font:13px/1.4 var(--sans);color:var(--mute)}
+.ctl .cta{margin:4px 0 0;gap:8px}
+.ctl .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.floor{font-size:14px;line-height:1.5;color:var(--mute)}
 .floor b{color:var(--pink);font-weight:600}
-@media(max-width:560px){.wit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.wit{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:6.5em minmax(0,1fr);gap:10px}.pill{padding:2px 8px}.rung .same{gap:6px}}
 
-/* dot rows */
-.rows{display:grid;gap:2px}
-.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,8.5em);gap:12px;align-items:center;padding:7px 0;font-size:14px}
-.row .lab{color:var(--ink);line-height:1.3}
-.grp{font-size:13px;color:var(--sky);padding:12px 0 4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+/* ---------- dot-row charts ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:13.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .dot{position:static;margin:0;box-shadow:none}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) minmax(0,10.5em);gap:14px;align-items:center;padding:8px 0;font-size:14px;border-radius:6px}
+.row:hover{background:rgba(148,174,212,.04)}
+.row .lab{line-height:1.3;color:var(--ink)}
+.row .lab small{display:block;font-size:12.5px;color:var(--mute)}
+.row .note{font-size:13px;line-height:1.35;color:var(--mute)}
+.row .note b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.grp{padding:16px 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line);font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
 .grp:first-child{padding-top:0}
-.row .lab small{display:block;color:var(--mute);font-size:13px}
-.row .note{color:var(--mute);font-size:13px;line-height:1.3}
-.row .note b{color:var(--ink);font-weight:600}
 .trk{position:relative;height:22px}
 .trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
-.trk .seg2{position:absolute;top:50%;height:2px;margin-top:-1px;background:rgba(238,246,255,.35)}
-.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+.trk .seg2{position:absolute;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:rgba(232,237,245,.32)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2.5px var(--panel)}
 .dot.b{background:var(--blue)}.dot.p{background:var(--pink)}
 .dot.o{background:var(--panel);border:2px solid var(--blue)}
 .dot.tick{width:2px;height:16px;margin:-8px 0 0 -1px;border-radius:1px;background:var(--ink);box-shadow:none}
-.axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,8.5em);gap:12px;font-size:13px;color:var(--faint);padding-top:6px;border-top:1px solid var(--line);margin-top:6px}
+.fillbar{position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:0 3px 3px 0}
+.axis{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) minmax(0,10.5em);gap:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--faint)}
 .axis .ticks{position:relative;height:18px}
-.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .axis .ticks span:first-child{transform:none}
 .axis .ticks span:last-child{transform:translateX(-100%)}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-bottom:12px}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend .dot{position:static;margin:0;box-shadow:none}
-@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.row{gap:4px;padding:10px 0;border-top:1px solid var(--line)}.axis>span:first-child,.axis>span:last-child{display:none}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.row{gap:4px;padding:12px 0;border-top:1px solid var(--line);border-radius:0}.axis>span:first-child,.axis>span:last-child{display:none}}
 
 /* svg charts */
-.chart{width:100%;display:block;overflow:visible;touch-action:pan-y}
-.chart text{fill:var(--mute);font:13px "Hanken Grotesk",sans-serif}
-.chart .lbl{fill:var(--ink)}
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{fill:var(--mute);font:12px var(--mono)}
+.chart .lbl{fill:var(--ink);font:13px var(--sans)}
 .chart .grid{stroke:var(--line)}
-#tip{position:fixed;z-index:50;pointer-events:none;background:#04162a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.45;white-space:pre-line;max-width:280px;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tip{position:fixed;z-index:50;max-width:290px;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,15,27,.96);box-shadow:0 14px 36px rgba(0,0,0,.5);font-size:13.5px;line-height:1.5;color:var(--ink);white-space:pre-line;pointer-events:none;opacity:0;transition:opacity .12s}
 #tip.on{opacity:1}
-
-/* prefix */
-.pfx{display:grid;gap:12px;margin-top:22px}
-.pfx .bar{grid-template-columns:11em minmax(0,1fr)}
+.pfx{display:grid;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.pfx .bar{grid-template-columns:10.5em minmax(0,1fr)}
 @media(max-width:600px){.pfx .bar{grid-template-columns:minmax(0,1fr)}.pfx .bar .v{grid-column:1}}
 
-/* evidence grid */
-.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.ev .wide{grid-column:1/-1}
-.nulls{display:grid;gap:14px}
-.nul{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+/* ---------- evidence plates ---------- */
+.plate{padding-block:clamp(48px,5.5vw,80px);border-top:1px solid var(--line)}
+.plate:last-child{padding-bottom:0}
+.plate h3{font-size:clamp(28px,2.6vw,36px);margin-bottom:16px}
+.plate .sub{font-size:15px;line-height:1.6;color:var(--mute);margin-bottom:20px}
+.cap{font-size:15px;line-height:1.65;color:var(--ink2)}
+.cap:last-child{margin-bottom:0}
+.cap strong{color:var(--ink);font-weight:600}
+.plate-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);margin-bottom:28px}
+.plate-head .cols{columns:2 20em;column-gap:32px}
+.plate-head .cols p{break-inside:avoid}
+@media(max-width:960px){.plate-head{grid-template-columns:minmax(0,1fr)}}
+.nulls{display:grid;gap:16px}
+.nul{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:6px 14px;align-items:center;font-size:14px}
 .nul .lab{grid-row:span 2;line-height:1.3}
-.nul .lab small{display:block;color:var(--mute);font-size:13px}
-.nul .bar{grid-template-columns:minmax(0,1fr) 5.5em;gap:8px}
-.nul .bar .v{grid-column:auto;margin:0}
+.nul .lab small{display:block;font-size:12.5px;color:var(--mute)}
+.nul .bar{grid-template-columns:minmax(0,1fr) 4.5em;gap:10px}
+.nul .bar .v{grid-column:auto;margin:0;text-align:right}
 @media(max-width:600px){.nul{grid-template-columns:minmax(0,1fr)}.nul .lab{grid-row:auto}}
-.ev h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px;max-width:none}
-@media(max-width:960px){.ev{grid-template-columns:minmax(0,1fr)}}
 
-/* ledger */
-.note-box{border:1px solid var(--pink);background:rgba(236,74,122,.08);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-bottom:32px}
-.note-box h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px;max-width:none}
-.note-box p{margin:0}
-.verdicts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
-.ledger{display:grid;gap:0}
-.entry{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px);padding:20px 0;border-top:1px solid var(--line)}
+/* ---------- ledger ---------- */
+.note-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(28px,5vw,72px);margin-bottom:56px;padding:clamp(22px,3vw,36px);border-radius:18px;border:1px solid rgba(255,90,134,.4);background:linear-gradient(120deg,rgba(255,90,134,.1),rgba(255,90,134,.02) 60%),var(--panel)}
+.note-box .eyebrow{color:#ff9bb6}
+.note-box h3{font-size:clamp(26px,2.4vw,34px)}
+.note-box p{margin:0;color:var(--ink2)}
+@media(max-width:900px){.note-box{grid-template-columns:minmax(0,1fr)}}
+.ledger-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.ledger-bar .small{margin:0}
+.entry{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,1fr);gap:16px clamp(20px,3vw,48px);padding:26px 0;border-top:1px solid var(--line)}
 .entry:last-child{border-bottom:1px solid var(--line)}
-.entry h4{margin:0 0 6px;font-family:var(--mono);font-size:15px;font-weight:500;color:var(--ink)}
-.entry .what{font-size:14px;color:var(--mute);margin-bottom:10px;line-height:1.4}
-.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid}
-.tag.pass{border-color:var(--sky);color:var(--sky)}
-.tag.part{border-color:#c9a7ff;color:#d9c2ff}
-.tag.neg{border-color:var(--pink);color:#ff9ab6}
-.tag.desc{border-color:var(--mute);color:var(--ink)}
-.tag.ext{border-color:var(--faint);color:var(--mute);border-style:dashed}
-.entry .col h5{margin:0 0 6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
-.entry .col h5::before{content:"";width:9px;height:9px;border-radius:50%}
+.entry[hidden]{display:none}
+.entry h4{margin:0 0 6px;font:500 14.5px/1.4 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.entry .what{margin-bottom:12px;font-size:14px;line-height:1.45;color:var(--mute)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid;font-size:12.5px;font-weight:500}
+.tag.pass{border-color:rgba(74,159,255,.55);color:var(--sky);background:rgba(74,159,255,.08)}
+.tag.part{border-color:rgba(179,157,255,.55);color:#cfc0ff;background:rgba(179,157,255,.08)}
+.tag.neg{border-color:rgba(255,90,134,.55);color:#ff9bb6;background:rgba(255,90,134,.08)}
+.tag.desc{border-color:var(--line2);color:var(--ink2)}
+.tag.ext{border-color:var(--faint);border-style:dashed;color:var(--mute)}
+.entry h5{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.entry h5::before{content:"";width:8px;height:8px;border-radius:50%}
 .entry .held h5::before{background:var(--blue)}
 .entry .broke h5::before{background:var(--pink)}
-.entry ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
-.entry li+li{margin-top:4px}
-@media(max-width:860px){.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry>div:first-child{grid-column:1/-1}}
-@media(max-width:560px){.entry{grid-template-columns:minmax(0,1fr)}}
+.entry ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.entry li::marker{color:var(--faint)}
+.entry li+li{margin-top:6px}
+@media(max-width:900px){.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}}
 
-/* proofs */
-.axbars{display:grid;gap:14px;margin-top:8px}
-.axrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:14px}
-.axrow .name{font-family:var(--mono);font-size:13px;color:var(--ink)}
-.axrow .name small{display:block;overflow-wrap:anywhere;font-family:"Hanken Grotesk",sans-serif;color:var(--mute);font-size:13px}
-.stackbar{display:flex;height:26px;gap:2px}
-.stackbar i{display:block;height:100%;font-style:normal;font-size:12px;line-height:26px;text-align:center;color:#06203a;font-weight:600;overflow:hidden;white-space:nowrap}
-.stackbar i:first-child{border-radius:4px 0 0 4px}.stackbar i:last-child{border-radius:0 4px 4px 0}
-.axrow .tot{font-family:var(--mono);font-size:13px;color:var(--mute);text-align:right}
-@media(max-width:600px){.axrow{grid-template-columns:minmax(0,1fr) 4em}.axrow .name{grid-column:1/-1}}
-.proofs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
-@media(max-width:960px){.proofs{grid-template-columns:minmax(0,1fr)}}
-.code{position:relative;background:#04162a;border:1px solid var(--line);border-radius:14px}
-.code pre{margin:0;padding:52px 18px 18px;font:13px/1.65 var(--mono);color:#d8e8f8}
-.code .copy{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 14px;font-size:14px}
-.code .file{position:absolute;top:16px;left:18px;font:13px var(--mono);color:var(--faint)}
-.kw{color:var(--pink)}.ty{color:var(--sky)}.cm{color:var(--faint)}
-.big{font-size:clamp(44px,6vw,72px);font-weight:300;color:var(--sky);line-height:1;letter-spacing:-.02em}
+/* ---------- proofs ---------- */
+.axcard{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-bottom:20px}
+.axstat{padding-left:clamp(28px,4vw,56px);border-left:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.axstat p{margin:0}
+.axstat .lead{margin:6px 0 16px;font-size:18px;line-height:1.5;color:var(--ink)}
+@media(max-width:900px){.axcard{grid-template-columns:minmax(0,1fr)}.axstat{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}}
+.axbars{display:grid;gap:12px;margin-top:6px}
+.axrow{display:grid;grid-template-columns:minmax(0,14.5em) minmax(0,1fr) 3.5em;gap:14px;align-items:center;font-size:14px}
+.axrow .name{font:13px/1.3 var(--mono);color:var(--ink)}
+.axrow .name small{display:block;overflow-wrap:anywhere;font:12px/1.35 var(--sans);color:var(--mute)}
+.stackbar{display:flex;gap:2px;height:24px}
+.stackbar i{display:block;height:100%;overflow:hidden;white-space:nowrap;font:600 11.5px/24px var(--mono);font-style:normal;text-align:center;color:#081428}
+.stackbar i:first-child{border-radius:4px 0 0 4px}.stackbar i:last-child{border-radius:0 4px 4px 0}.stackbar i:only-child{border-radius:4px}
+.axrow .tot{font:13px var(--mono);color:var(--mute);text-align:right}
+@media(max-width:600px){.axrow{grid-template-columns:minmax(0,1fr) 3.5em}.axrow .name{grid-column:1/-1}}
+.big{font:400 clamp(64px,7vw,104px)/.9 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.code{overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--inset)}
+.code .bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line);background:rgba(148,174,212,.03);font:12.5px var(--mono);color:var(--faint)}
+.code .copy{min-height:34px;padding:6px 14px;font-size:13px}
+.code pre{margin:0;padding:20px 22px;overflow-x:auto;font:13px/1.75 var(--mono);color:#d3dcea;tab-size:2}
+.kw{color:#ff86a6}.ty{color:var(--sky)}.cm{color:var(--faint)}
 
-/* method */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.steps div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
-.steps div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--line)}
-.steps h4{margin:0 0 6px;font-size:18px;font-weight:600}
-.steps p{font-size:15px;color:var(--mute);margin:0}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.steps div:nth-child(2n){padding-left:22px;border-left:1px solid var(--line)}}
-@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.steps div:nth-child(2n){padding-left:0;border-left:0}}
-.energy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:clamp(32px,4vw,48px)}
-.energy p{margin:0}
-@media(max-width:600px){.energy{grid-template-columns:minmax(0,1fr)}}
+/* ---------- method ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--line)}
+.steps>div{padding:clamp(22px,2.6vw,32px);background:var(--bg2)}
+.steps .n{display:block;margin-bottom:18px;font:500 12px var(--mono);letter-spacing:.12em;color:var(--pink)}
+.steps h4{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.005em}
+.steps p{margin:0;font-size:15px;line-height:1.6;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.energy{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.energy p{margin:0;font-size:17px;color:var(--ink2)}
+@media(max-width:700px){.energy{grid-template-columns:minmax(0,1fr)}}
 
-footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+/* ---------- reproduce, footer ---------- */
+.repro{align-items:center}
+.repro h2{margin-bottom:22px}
+.repro p{color:var(--mute)}
+footer{padding-block:36px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer p{margin:0}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .f{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .f,.cover{transition:none}}
 </style>
 </head>
 <body>
@@ -274,7 +343,7 @@ footer p{margin:0}
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Transverse Interp, top of page">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 15c4-9 12-9 16 0" fill="none" stroke="#8fd3ff" stroke-width="2" stroke-linecap="round"/><path d="M11 3v16" stroke="#ec4a7a" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 15c4-9 12-9 16 0" fill="none" stroke="#94cdff" stroke-width="2" stroke-linecap="round"/><path d="M11 3v16" stroke="#ff5a86" stroke-width="2" stroke-linecap="round"/></svg>
       Transverse Interp
     </a>
     <nav class="scroll" aria-label="Sections">
@@ -285,43 +354,46 @@ footer p{margin:0}
       <a href="#method">Method</a>
       <a href="#reproduce">Reproduce</a>
       <a href="paper/">Paper</a>
-      <a href="https://github.com/Moissanite-Labs/transverse-interp">GitHub</a>
+      <a class="ext" href="https://github.com/Moissanite-Labs/transverse-interp">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-<section class="band hero" aria-labelledby="title">
-  <div class="wrap">
-    <div>
-      <h1 id="title">Transverse Interp</h1>
+<section class="hero" id="hero" aria-labelledby="title">
+  <div class="stage" id="stage">
+    <canvas id="curl" aria-hidden="true"></canvas>
+    <canvas id="flow" role="img" aria-label="Animated flow field of a two-dimensional gated neural block. Background colour shows the curl of its Jacobian; in tied mode the colour vanishes."></canvas>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-body">
+    <div class="hero-copy">
+      <p class="eyebrow"><b>Moissanite Labs</b>Geometric interpretability</p>
+      <h1 id="title">Transverse <em>Interp</em></h1>
       <p class="lede">An interpretability programme that studies neural networks through what the first derivative cannot see: curvature, curl and gauge freedom. Its mathematics is checked by the Lean kernel, its experiments run on real language models, and every hypothesis that failed is reported next to the ones that held.</p>
-      <p class="meta">Moissanite Labs. Eight pure-<code>Init</code> Lean 4.36 libraries and ten empirical studies, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
+      <p class="meta">Eight pure-<code>Init</code> Lean 4.36 libraries and ten empirical studies, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
       <div class="cta">
         <a class="btn primary" href="#ledger">Read the ledger</a>
         <a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp">Source on GitHub</a>
       </div>
     </div>
-    <figure style="margin:0">
-      <div class="stage" id="stage">
-        <canvas id="curl" aria-hidden="true"></canvas>
-        <canvas id="flow" role="img" aria-label="Animated flow field of a two-dimensional gated neural block. Background colour shows the curl of its Jacobian; in tied mode the colour vanishes."></canvas>
-        <div class="hud">
-          <div class="seg" role="group" aria-label="Block type">
-            <button id="mGated" aria-pressed="true">Gated block</button>
-            <button id="mTied" aria-pressed="false">Tied block</button>
-          </div>
-          <div class="readout" id="readout" aria-live="polite">max ‖D<sub>skew</sub>‖ <b id="rMax">…</b><br>at cursor <b id="rAt">move over the field</b></div>
-        </div>
-        <div class="scale"><span>curl −</span><i></i><span>+</span></div>
+    <figure class="hero-panel">
+      <div class="seg" role="group" aria-label="Block type">
+        <button id="mGated" aria-pressed="true">Gated block</button>
+        <button id="mTied" aria-pressed="false">Tied block</button>
       </div>
-      <figcaption id="heroCap">Live: particles follow the residual update of a two-dimensional SwiGLU-style block, <code>x + Σ silu(u·x)(v·x)w</code>. Colour is its Jacobian curl, D<sub>skew</sub> = ½(J − Jᵀ). A gradient of any potential has none, so switch to a tied block, <code>x + Wᵀ silu(Wx)</code>, and the colour vanishes exactly. That is the Lean theorem <code>tied_mlp_residual_zero_curl</code>.</figcaption>
+      <dl class="readout" id="readout" aria-live="polite">
+        <dt>max ‖D<sub>skew</sub>‖</dt><dd id="rMax">…</dd>
+        <dt>at cursor</dt><dd id="rAt">move over the field</dd>
+      </dl>
+      <div class="scale" aria-hidden="true"><span>curl −</span><i></i><span>+</span></div>
+      <figcaption class="hero-cap" id="heroCap">Live: particles follow the residual update of a two-dimensional SwiGLU-style block, <code>x + Σ silu(u·x)(v·x)w</code>. Colour is its Jacobian curl, D<sub>skew</sub> = ½(J − Jᵀ). A gradient of any potential has none, so switch to a tied block, <code>x + Wᵀ silu(Wx)</code>, and the colour vanishes exactly. That is the Lean theorem <code>tied_mlp_residual_zero_curl</code>.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" aria-label="Key figures">
+<section class="figs-band" aria-label="Key figures">
   <div class="wrap figs">
     <div><strong>1,558</strong><span>Lean declarations, every one audited with <code>#print axioms</code></span></div>
     <div><strong>0</strong><span>uses of <code>Classical.choice</code> or <code>sorryAx</code> across all eight libraries</span></div>
@@ -331,14 +403,14 @@ footer p{margin:0}
 </section>
 
 <!-- PAPER -->
-<section class="band paperband" id="paper" aria-labelledby="paH">
-  <div class="wrap pgrid">
+<section class="band paper-band" id="paper" aria-labelledby="paH">
+  <div class="wrap paper">
     <div>
-      <span class="kick">New paper · December 2026 · 39 pages</span>
+      <p class="eyebrow"><b>New paper</b>December 2026 · 39 pages</p>
       <h2 id="paH">Sleep-Derived Consolidation Operators for Neural Networks</h2>
       <p class="psub">From synaptic homeostasis and REM unlearning to Woodbury–Tikhonov spectral filtering</p>
       <p class="byl"><b>Ahraz Arifuddin</b> · Foundation-0 &amp; Moissanite Labs</p>
-      <p>Take the biology out of sleep and four matrix operators remain: protected-subspace contraction, anti-Hebbian deflation, nested phase gating and pulsatile clearance. The paper pairs 480 Lean theorems with live GPU runs on five architectures from 3B to 35B parameters. A smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations, and every operator that broke is reported beside the ones that held.</p>
+      <p class="body">Take the biology out of sleep and four matrix operators remain: protected-subspace contraction, anti-Hebbian deflation, nested phase gating and pulsatile clearance. The paper pairs 480 Lean theorems with live GPU runs on five architectures from 3B to 35B parameters. A smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations, and every operator that broke is reported beside the ones that held.</p>
       <div class="cta">
         <a class="btn primary" href="paper/">Read it on this site</a>
         <a class="btn" href="paper/sleep-consolidation-resolvent.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
@@ -350,22 +422,23 @@ footer p{margin:0}
 </section>
 
 <!-- IDEAS -->
-<section class="band deep" id="ideas" aria-labelledby="ideasH">
+<section class="band alt" id="ideas" aria-labelledby="ideasH">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><b>01</b>Ideas</p>
       <h2 id="ideasH">Three ideas run through every arm</h2>
       <p>Linear probes, nearest-neighbour similarity and rotations are the default instruments of interpretability. Each one is blind to something structural, and this work tries to say exactly what.</p>
     </div>
 
-    <article class="idea">
-      <div>
-        <span class="num">I · Order</span>
+    <article class="idea split">
+      <div class="stick">
+        <p class="eyebrow"><b>I</b>Order</p>
         <h3>Depth stays invisible until the third derivative</h3>
         <p>Match a two-layer and a three-layer network to first order and a linear probe can no longer tell them apart: ROC-AUC 0.50 to 0.58, chance. Push the match further, to equal gradient and equal Hessian at a point, and every probe up to second order is blind as well.</p>
         <p>Their third derivatives are nowhere near each other. Transverse Defect Tomography reads networks there, in transverse bending, cross-Hessians and the antisymmetric part of the Jacobian. On gain-matched twins that reading separates depth with AUC 1.000 for ReLU, 0.915 for SwiGLU and 0.670 for GELU.</p>
         <p class="lean">Checked in <code>Decimal(96)</code> arithmetic, finite-difference error ≤ 10⁻²⁶. Gated SwiGLU and GeGLU twins keep an untied curl of 1.77 and 2.02 even as β → 0.</p>
       </div>
-      <div class="card">
+      <div class="card ladder stick">
         <h4>Matched twins, derivative by derivative</h4>
         <div class="sub">‖Dⁿf(0)‖ for a two-layer adversary (L2_adv) and a three-layer net (L3_4_4)</div>
         <div class="chips" role="group" aria-label="Activation">
@@ -375,7 +448,7 @@ footer p{margin:0}
         </div>
         <div class="rung"><span class="k">1st derivative</span><div class="same"><span class="pill">L2_adv</span><span class="mute">=</span><span class="pill">L3_4_4</span></div></div>
         <div class="rung"><span class="k">2nd derivative</span><div class="same"><span class="pill">L2_adv</span><span class="mute">=</span><span class="pill">L3_4_4</span></div></div>
-        <div class="rung" style="align-items:start"><span class="k" style="padding-top:2px">3rd derivative<br><small class="small">log scale</small></span>
+        <div class="rung" style="align-items:start"><span class="k">3rd derivative<br><small class="small">log scale</small></span>
           <div class="bars">
             <div class="bar"><span>L2_adv</span><div class="t"><div class="f" id="b2" style="background:var(--blue)"></div></div><div class="v" id="v2"></div></div>
             <div class="bar"><span>L3_4_4</span><div class="t"><div class="f" id="b3" style="background:var(--pink)"></div></div><div class="v" id="v3"></div></div>
@@ -385,16 +458,16 @@ footer p{margin:0}
       </div>
     </article>
 
-    <article class="idea">
-      <div>
-        <span class="num">II · Gauge</span>
+    <article class="idea split">
+      <div class="stick">
+        <p class="eyebrow"><b>II</b>Gauge</p>
         <h3>Coordinates are a choice, so alignment must quotient them out</h3>
         <p>Put any invertible matrix A into a residual stream and A⁻ᵀ into its readout, and the network computes exactly the same function: (WA)(W′A⁻ᵀ)ᵀ = WW′ᵀ, proved for all of GL(d). Comparing two models with rotations alone therefore compares them in too small a group.</p>
         <p>This matters because real representations are stretched. In Qwen2.5-1.5B the top direction carries 92% of the variance and the condition number κ₆₄ averages about 950,829. No scaled rotation can fit a stretch. Whiten first and the problem is a rotation again: across three architectures, whitening closes 90.2% of the gap between orthogonal Procrustes and an unconstrained linear map.</p>
         <p>It holds at scale. Between Qwen3-14B and two Gemma-4 models, 26B-A4B and 31B, whitening closes 88 to 94% of the cross-family gap, while shuffled nulls fall to −59% or worse. That gate was pre-registered and passed.</p>
         <p class="lean"><code>anisotropic_diag14_separation_witness_q</code>: for every s ∈ ℚ and every orthogonal R, ‖sR − diag(1,4)‖²<sub>F</sub> ≥ 9/2, while ZCA whitening reaches 0.</p>
       </div>
-      <div style="display:grid;gap:20px">
+      <div class="stack">
         <div class="card">
           <h4>Try to fit a stretch with a rotation</h4>
           <div class="sub">Target diag(1,4), drawn in pink, maps the unit circle to an ellipse. Your fit sR, in blue, can only rotate and scale it. Dashed segments are the error columns; their squared lengths sum to ‖sR − D‖²<sub>F</sub>.</div>
@@ -406,7 +479,7 @@ footer p{margin:0}
               <input id="wth" type="range" min="-180" max="180" step="1" value="40">
               <label for="ws">Scale s <output id="os"></output></label>
               <input id="ws" type="range" min="0" max="4.5" step="0.05" value="1.6">
-              <div class="cta" style="margin:0">
+              <div class="cta">
                 <button class="btn" id="wbest">Best possible fit</button>
                 <button class="btn" id="wwhite" aria-pressed="false">Whiten first</button>
               </div>
@@ -420,20 +493,20 @@ footer p{margin:0}
           <div class="legend"><span><i class="dot b"></i>Orthogonal Procrustes, sR</span><span><i class="dot p"></i>Whitened, W_white</span><span><i class="dot tick"></i>Unconstrained linear, W_lin</span></div>
           <div class="rows" id="closure"></div>
           <div class="axis"><span></span><div class="ticks"><span>0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span>gap closed</span></div>
-          <p class="cap">Small models: into Qwen, whitened fits beat a layer-permuted whitened null only narrowly (0.901 to 0.904), so strict null separation failed on 4 of 6 pairs, and Inkling ↔ Gemma-4 stays below the 80% closure floor. At scale, whitening helps far less between the two Gemma-4 models (31 to 63%), where plain rotations already fit better.</p>
+          <p class="cap small" style="margin-top:18px">Small models: into Qwen, whitened fits beat a layer-permuted whitened null only narrowly (0.901 to 0.904), so strict null separation failed on 4 of 6 pairs, and Inkling ↔ Gemma-4 stays below the 80% closure floor. At scale, whitening helps far less between the two Gemma-4 models (31 to 63%), where plain rotations already fit better.</p>
         </div>
       </div>
     </article>
 
-    <article class="idea">
-      <div>
-        <span class="num">III · Function</span>
+    <article class="idea split">
+      <div class="stick">
+        <p class="eyebrow"><b>III</b>Function</p>
         <h3>Resemblance is not function</h3>
         <p>Across the 28 layers of Qwen2.5-1.5B Base → Instruct, nearest-neighbour similarity (mKNN, k = 10) is highest in early lexical layers, where grafting a representation changes nothing. It falls just as grafted states begin to carry facts across. The two curves are anti-correlated, Spearman ρ = −0.725 (block-permutation p = 0.034).</p>
         <p>The second surprise is where the computation lives. Replace only the last token's state and the recipient's own prefix keys and values overwrite the edit: 0% swap through layer 19. Replace the whole prefix and self-swap reaches 100%. Lean names the condition exactly: <code>prefix_subset_patch_zero_iff</code>.</p>
         <p class="lean">Across families (Gemma-4 ↔ Qwen) the anti-correlation weakens to ρ = −0.48 and −0.40 and does not survive circular-shift tests. It is reported as a within-family finding.</p>
       </div>
-      <div class="card">
+      <div class="card stick">
         <h4>Similarity peaks where grafting does nothing</h4>
         <div class="sub">Qwen2.5-1.5B Base → Instruct, per layer, Procrustes bridge. Hover for values.</div>
         <svg class="chart" id="mk" role="img" aria-label="Two stacked line charts over 28 layers. mKNN similarity peaks at layer 1 at 0.966 and declines; factual swap is zero until layer 20 and peaks at 53 percent at layer 24."></svg>
@@ -450,87 +523,146 @@ footer p{margin:0}
 <section class="band" id="evidence" aria-labelledby="evH">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><b>02</b>Evidence</p>
       <h2 id="evH">Where transverse methods win, and where they lose</h2>
       <p>Eight results. The two newest are controlled CPU studies that pass every pre-registered gate. One cross-domain audit has its derivation archived here and its GPU receipts in the companion quantization repository. Across the arms that run real models, methods that beat a tuned sparse autoencoder on toy superposition lose to gradient attribution, and a seam that is sharp at 2B cannot even be tested at 26B.</p>
     </div>
-    <div class="ev">
-      <div class="card">
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E1</b>Superposition</p>
         <h3>Past the rank wall at moderate density, a training-free method wins</h3>
-        <div class="sub">Feature-recovery F1, ReLU superposition, five held-out seeds. The TopK SAE is given the oracle m and k.</div>
+        <p class="sub">Feature-recovery F1, ReLU superposition, five held-out seeds. The TopK SAE is given the oracle m and k.</p>
+      </div>
+      <figure class="card stick">
         <div class="legend"><span><i class="dot b"></i>Transverse, 2nd order (TDT)</span><span><i class="dot p"></i>TopK SAE</span></div>
         <div class="rows" id="sup"></div>
         <div class="axis"><span></span><div class="ticks"><span>F1 0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span></span></div>
-      </div>
-      <div class="card">
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E2</b>Causal faithfulness</p>
         <h3>On causal faithfulness, gradient attribution wins 9 of 9</h3>
-        <div class="sub">Component-ablation AUC on native models. EAP-IG beats both transverse variants in every model–task cell.</div>
+        <p class="sub">Component-ablation AUC on native models. EAP-IG beats both transverse variants in every model–task cell.</p>
+        <p class="cap">In steering, EAP and HVP-AtP flip 41.7 to 81.2% of outputs against 0 to 2.1% for oblique transverse directions. In four Qwen cells a symmetric JᵀJ baseline or HVP-AtP matches or edges EAP-IG; neither transverse method does.</p>
+      </div>
+      <figure class="card stick">
         <div class="legend"><span><i class="dot o"></i>TDT_pure, gradient-free</span><span><i class="dot b"></i>TDT_hyb</span><span><i class="dot p"></i>EAP-IG</span></div>
         <div class="rows" id="eap"></div>
         <div class="axis"><span></span><div class="ticks"><span>0.6</span><span style="left:50%">0.8</span><span style="left:100%">1.0</span></div><span></span></div>
-        <p class="cap">In steering, EAP and HVP-AtP flip 41.7 to 81.2% of outputs against 0 to 2.1% for oblique transverse directions. In four Qwen cells a symmetric JᵀJ baseline or HVP-AtP matches or edges EAP-IG; neither transverse method does.</p>
+      </figure>
+    </article>
+
+    <article class="plate">
+      <div class="plate-head">
+        <div>
+          <p class="eyebrow"><b>E3</b>Architecture</p>
+          <h3>An architectural seam is visible from outside</h3>
+          <p class="sub" style="margin:0">Gemma-4-E2B-it, IOI prompts. Henrici non-normality ‖JJᵀ − JᵀJ‖ / ‖J‖² of each layer's projected Jacobian, mean over prompts. Hover a bar.</p>
+        </div>
+        <div class="cols">
+          <p class="cap">The drop is 20.4×, from 0.424 to 0.021, exactly where layers begin reusing earlier KV caches (layer-permutation Holm p = 0.002). Ticks under the axis mark full-attention layers; the rest use a 512-token sliding window. The skew ratio falls from 0.413 to 0.080 at the same boundary.</p>
+          <p class="cap"><strong>At 14B–31B the seam does not exist.</strong> Gemma-4-26B-A4B and Gemma-4-31B have no KV-shared layers, so the pre-registered transfer gate is not applicable. Once each layer's output scalar is divided out, their non-normality is flat across depth, with early-to-late ratios between 0.89 and 1.03.</p>
+        </div>
       </div>
-      <div class="card wide">
-        <h3>An architectural seam is visible from outside</h3>
-        <div class="sub">Gemma-4-E2B-it, IOI prompts. Henrici non-normality ‖JJᵀ − JᵀJ‖ / ‖J‖² of each layer's projected Jacobian, mean over prompts. Hover a bar.</div>
+      <figure class="card">
         <svg class="chart" id="hen" role="img" aria-label="Bar chart of 35 layers. Layers 0 to 14 average 0.424; from layer 15, where KV sharing begins, the mean drops to 0.021."></svg>
-        <p class="cap">The drop is 20.4×, from 0.424 to 0.021, exactly where layers begin reusing earlier KV caches (layer-permutation Holm p = 0.002). Ticks under the axis mark full-attention layers; the rest use a 512-token sliding window. The skew ratio falls from 0.413 to 0.080 at the same boundary.</p>
-        <p class="cap"><b style="color:var(--ink);font-weight:600">At 14B–31B the seam does not exist.</b> Gemma-4-26B-A4B and Gemma-4-31B have no KV-shared layers, so the pre-registered transfer gate is not applicable. Once each layer's output scalar is divided out, their non-normality is flat across depth, with early-to-late ratios between 0.89 and 1.03.</p>
-      </div>
-      <div class="card">
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E4</b>Steering geometry</p>
         <h3>Fisher-geometry steering cuts collateral damage, and one step is enough</h3>
-        <div class="sub">SmolLM2-135M on CPU, block 26, 72 held-out prompts, every method calibrated to the same 0.5-logit gain. Masked KL on all other tokens, relative to linear steering.</div>
+        <p class="sub">SmolLM2-135M on CPU, block 26, 72 held-out prompts, every method calibrated to the same 0.5-logit gain. Masked KL on all other tokens, relative to linear steering.</p>
+        <p class="cap">The geodesic lowered masked KL on 71 of 72 prompts against both baselines, and a single full-metric step recovered at least 99.98% of that saving; diagonal and rank-one metrics never reached 95%. On polarity it raised KL on neutral tokens, 0.000667 against 0.000467 for SLERP. Curved paths between activations beat LERP and SLERP on all five measures only at blocks 18, 22 and 29.</p>
+      </div>
+      <figure class="card stick">
         <div class="legend"><span><i class="dot o"></i>SLERP</span><span><i class="dot b"></i>Fisher geodesic, 4 steps</span><span><i class="dot p"></i>One natural-gradient step</span></div>
         <div class="rows" id="fis"></div>
         <div class="axis"><span></span><div class="ticks"><span>75%</span><span style="left:50%">90%</span><span style="left:100%">105%</span></div><span></span></div>
-        <p class="cap">The geodesic lowered masked KL on 71 of 72 prompts against both baselines, and a single full-metric step recovered at least 99.98% of that saving; diagonal and rank-one metrics never reached 95%. On polarity it raised KL on neutral tokens, 0.000667 against 0.000467 for SLERP. Curved paths between activations beat LERP and SLERP on all five measures only at blocks 18, 22 and 29.</p>
-      </div>
-      <div class="card">
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E5</b>Controls</p>
         <h3>Energy-matched nulls separate alignment from raw energy</h3>
-        <div class="sub">A toy visual-to-router attack on an 8×8 patch grid, in exact integers. Each control as a share of the attack signal's energy (1,024) and router logit (416).</div>
-        <div class="legend"><span><i class="dot b"></i>Signal energy</span><span><i class="dot p"></i>Router logit</span></div>
-        <div class="nulls" id="nul"></div>
+        <p class="sub">A toy visual-to-router attack on an 8×8 patch grid, in exact integers. Each control as a share of the attack signal's energy (1,024) and router logit (416).</p>
         <p class="cap">A flat-gray control carries 1/64 of the energy, so any logit drop against it confounds energy with geometry. The spectrum-matched and patch-shuffled nulls keep every unit of energy, yet the logit falls to 0 and 128. The invariants are proved in Lean and every figure is re-derived in Python and in C11.</p>
       </div>
-      <div class="card wide">
+      <figure class="card stick">
+        <div class="legend"><span><i class="dot b"></i>Signal energy</span><span><i class="dot p"></i>Router logit</span></div>
+        <div class="nulls" id="nul"></div>
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E6</b>Quantization</p>
         <h3>Low-bit flips cluster near decision boundaries</h3>
-        <div class="sub">The Wilkinson-tube audit compares three ways to spend the same 10% precision budget on 8,192 held-out Lean 4 proof tokens. Hover a row.</div>
-        <div class="legend"><span><i class="dot b"></i>Logit margin</span><span><i class="dot p"></i>Entropy</span><span><i class="dot o"></i>Random</span></div>
-        <div class="rows" id="wil"></div>
-        <div class="axis"><span></span><div class="ticks"><span>0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span>score</span></div>
+        <p class="sub">The Wilkinson-tube audit compares three ways to spend the same 10% precision budget on 8,192 held-out Lean 4 proof tokens. Hover a row.</p>
         <p class="cap">On <code>SiliGoedel-V3.2</code> at 2.125 bits per weight, the gap between the top two logits is a better warning signal than entropy. It scores AUROC 0.9214 against 0.8597 for entropy. Escalating the 10% smallest margins recovers 58.11% of flips, against 37.08% for entropy and 10.08% for random. Proof survival over 64 tokens rises 19.9×.</p>
         <p class="cap">The failures stay on the record. Global isotropic damping is falsified on mean Hessian-weighted error. In the 35B MoE audit, 75.7–80.7% of routing churn remains even with exact FP16 routers because upstream hidden-state drift dominates. The false-safe rate (flips that still show a large output margin) is 0.48% on the dense 8B audit and rises to 1.30–1.34% under saturated 3-bit MoE routing.</p>
         <p class="cap">The derivation is archived in <a href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/research_notes/wilkinson_tube_electrical_to_nn.md">the Wilkinson-tube research note</a>. Executable GPU receipts live in <a href="https://github.com/Moissanite-Labs/siliquant/pull/182">the companion quantization study</a>.</p>
       </div>
-      <div class="card">
+      <figure class="card stick">
+        <div class="legend"><span><i class="dot b"></i>Logit margin</span><span><i class="dot p"></i>Entropy</span><span><i class="dot o"></i>Random</span></div>
+        <div class="rows" id="wil"></div>
+        <div class="axis"><span></span><div class="ticks"><span>0</span><span style="left:50%">0.5</span><span style="left:100%">1.0</span></div><span>score</span></div>
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E7</b>Consolidation</p>
         <h3>Respect the curvature, or leak along it</h3>
-        <div class="sub">Retained-task loss per unit of new-task progress on a spiked Hessian with 32 stiff directions, d = 128, 24 seeds. Log scale; lower is better. Hover a row.</div>
+        <p class="sub">Retained-task loss per unit of new-task progress on a spiked Hessian with 32 stiff directions, d = 128, 24 seeds. Log scale; lower is better. Hover a row.</p>
+        <p class="cap">At κ = 1 the exact Euclidean projection and REM coincide, as the Lean proof requires. With stiff outliers at κ = 10⁴, enforcing Cᵀ∆ = 0 still loses 2,584× more retained loss. On a smooth log-spaced spectrum the gain is real but bounded, 1.97× to 162×. The same study cuts the INT4 rebound of unlearned weights 46.33× with explicit nullspace erasure, and float32 accumulation removes all 19 of 200 BF16 Polar Express runaways.</p>
+      </div>
+      <figure class="card stick">
         <div class="legend"><span><i class="dot o"></i>Euclidean OGD (dual, as in Muon-OGD)</span><span><i class="dot b"></i>Curvature-aware REM</span></div>
         <div class="rows" id="cons"></div>
         <div class="axis"><span></span><div class="ticks"><span></span><span style="left:13.1%">1</span><span style="left:38.1%">10</span><span style="left:63.1%">100</span><span style="left:88.1%">1,000</span><span></span></div><span>loss</span></div>
-        <p class="cap">At κ = 1 the exact Euclidean projection and REM coincide, as the Lean proof requires. With stiff outliers at κ = 10⁴, enforcing Cᵀ∆ = 0 still loses 2,584× more retained loss. On a smooth log-spaced spectrum the gain is real but bounded, 1.97× to 162×. The same study cuts the INT4 rebound of unlearned weights 46.33× with explicit nullspace erasure, and float32 accumulation removes all 19 of 200 BF16 Polar Express runaways.</p>
-      </div>
-      <div class="card">
+      </figure>
+    </article>
+
+    <article class="plate split">
+      <div class="stick">
+        <p class="eyebrow"><b>E8</b>Model editing</p>
         <h3>Editing through RMSNorm: invert the tangent</h3>
-        <div class="sub">Counterfactual logit flips that transfer after a weight edit placed before a post-MLP RMSNorm, as in OLMo-2. Synthetic blocks, d = 128, 16 seeds.</div>
+        <p class="sub">Counterfactual logit flips that transfer after a weight edit placed before a post-MLP RMSNorm, as in OLMo-2. Synthetic blocks, d = 128, 16 seeds.</p>
+        <p class="cap">RMSNorm annihilates every radial edit to first order and divides the rest by the RMS of its input. The naive write still agrees in sign 97.5% of the time, yet only 2.2% of flips land and held-out R² is 0.030. Pre-inverting the tangent Jacobian lifts R² to 0.938 and flips to 89.5%, a gain of 87.26 points (Holm p = 1.2 × 10⁻⁴). A purely radial target stays out of reach, exactly as the Lean theorem says.</p>
+      </div>
+      <figure class="card stick">
         <div class="legend"><span><i class="dot p"></i>Naive ridge write</span><span><i class="dot b"></i>Tangent pre-inversion</span><span><i class="dot" style="background:var(--faint)"></i>Ceiling and controls</span></div>
         <div class="rows" id="rms"></div>
         <div class="axis"><span></span><div class="ticks"><span>0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div><span></span></div>
-        <p class="cap">RMSNorm annihilates every radial edit to first order and divides the rest by the RMS of its input. The naive write still agrees in sign 97.5% of the time, yet only 2.2% of flips land and held-out R² is 0.030. Pre-inverting the tangent Jacobian lifts R² to 0.938 and flips to 89.5%, a gain of 87.26 points (Holm p = 1.2 × 10⁻⁴). A purely radial target stays out of reach, exactly as the Lean theorem says.</p>
-      </div>
-    </div>
+      </figure>
+    </article>
   </div>
 </section>
 
 <!-- LEDGER -->
-<section class="band deep" id="ledger" aria-labelledby="ledH">
+<section class="band alt" id="ledger" aria-labelledby="ledH">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><b>03</b>Ledger</p>
       <h2 id="ledH">The ledger: what held and what broke</h2>
       <p>Each arm ships a locked protocol, kill gates fixed before the run, and a machine-checked verdict. All eight formal libraries pass. The seven arms that run real models each fail at least one kill gate; only the two newest studies, controlled experiments on CPU, pass all of theirs. One more arm reports descriptive measurements only. All of that is the result.</p>
     </div>
-    <div class="note-box">
-      <h3>A correction, sealed: do not cite the 54.2% steering rate</h3>
+    <aside class="note-box" aria-labelledby="corrH">
+      <div>
+        <p class="eyebrow">Correction · sealed</p>
+        <h3 id="corrH">Do not cite the 54.2% steering rate</h3>
+      </div>
       <p>Arm 3 first reported that gradient-free curl steering flipped 54.2% of IOI outputs on Qwen2.5-1.5B. A nested 4-fold follow-up with zero test-fold selection traced it to a train-split anchor confound: the steering direction was partly anchored on EAP. Remove that anchor and gradient-free curl steering falls to 0 to 8.3%, indistinguishable from random orthogonal directions at 0 to 6.2%. EAP itself still clears three cells, 71.9%, 56.2% and 17.7%, at Holm p = 0.0045.</p>
+    </aside>
+    <div class="ledger-bar">
+      <div class="chips" role="group" aria-label="Filter the ledger by verdict" id="ledF"></div>
+      <p class="small" id="ledN" aria-live="polite"></p>
     </div>
     <div class="ledger" id="led"></div>
   </div>
@@ -540,23 +672,25 @@ footer p{margin:0}
 <section class="band" id="proofs" aria-labelledby="prH">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><b>04</b>Proofs</p>
       <h2 id="prH">The mathematics is checked by a kernel, not by trust</h2>
       <p>The eight Lean libraries depend on nothing but Lean's own <code>Init</code>: no Mathlib, no packages, and no classical choice. Where rationals are needed they are built from a quotient by hand; the four newest need no axioms at all. Every declaration is audited one by one, then the whole compiled environment is audited again with <code>Lean.collectAxioms</code>.</p>
     </div>
-    <div class="proofs">
-      <div class="card">
+    <div class="card axcard">
+      <div>
         <h4>Axioms each declaration depends on</h4>
         <div class="sub">Only <code>propext</code> and <code>Quot.sound</code> are permitted. Most declarations need neither.</div>
         <div class="legend" id="axleg"></div>
         <div class="axbars" id="ax"></div>
-        <div class="energy" style="margin-top:28px">
-          <div class="big">1,175</div>
-          <p class="mute">of 1,558 audited declarations use no axiom at all. They hold in Lean's bare type theory. The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass, quantization warp, taint non-interference, box-pool Nyquist annihilation, spectral phase obstructions, Lipschitz control caps, Cayley SO(d) stability, Woodbury–Tikhonov filter bounds, RMSNorm tangent projectors, Cayley–Menger curvature, H-orthogonal consolidation and Newton–Schulz fixed points.</p>
-        </div>
       </div>
-      <div class="code">
-        <span class="file">theory-lean/…/BilinearCurl.lean</span>
-        <button class="btn copy" data-copy="lean">Copy</button>
+      <div class="axstat">
+        <div class="big">1,175</div>
+        <p class="lead">of 1,558 audited declarations use no axiom at all. They hold in Lean's bare type theory.</p>
+        <p class="small">The libraries cover neural DAG cumulant sign laws, Jacobian curl, GL(d) gauge obstructions, Hankel rank bounds, Walsh–Hadamard spectra, SAE dead zones, prefix-KV bypass, quantization warp, taint non-interference, box-pool Nyquist annihilation, spectral phase obstructions, Lipschitz control caps, Cayley SO(d) stability, Woodbury–Tikhonov filter bounds, RMSNorm tangent projectors, Cayley–Menger curvature, H-orthogonal consolidation and Newton–Schulz fixed points.</p>
+      </div>
+    </div>
+    <div class="code">
+      <div class="bar-top"><span>theory-lean/…/BilinearCurl.lean</span><button class="btn copy" data-copy="lean">Copy</button></div>
 <pre id="lean"><span class="kw">theorem</span> jacCurl_zero_of_symm (F : <span class="ty">OrderedCharZeroField</span>) {n : <span class="ty">Nat</span>}
     (J : <span class="ty">Fin</span> n → <span class="ty">Fin</span> n → F.R) (hsymm : ∀ i j, J i j = J j i) (i j : <span class="ty">Fin</span> n) :
     jacCurl F J i j = F.zero := <span class="kw">by</span>
@@ -571,25 +705,25 @@ footer p{margin:0}
 
 <span class="cm">-- #print axioms tied_mlp_residual_zero_curl
 -- ⊢ no forbidden axioms: no Classical.choice, no sorryAx</span></pre>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- METHOD -->
-<section class="band deep" id="method" aria-labelledby="meH">
+<section class="band alt" id="method" aria-labelledby="meH">
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow"><b>05</b>Method</p>
       <h2 id="meH">Built so that it could fail</h2>
       <p>A method earns trust from the experiments it was allowed to lose. These are the disciplines every empirical arm runs under.</p>
     </div>
     <div class="steps">
-      <div><h4>Locked protocols</h4><p>Each arm's <code>PROTOCOL.md</code> fixes definitions and kill gates before any GPU run. The verdict is derived by script, not written by hand.</p></div>
-      <div><h4>Matched nulls</h4><p>Copy, shuffled, layer-permuted, pair-permuted and random-orthogonal controls. A signal counts only if it separates from all of them.</p></div>
-      <div><h4>Honest statistics</h4><p>Holm correction throughout. Depth curves are autocorrelated (ac1 up to 0.96), so block permutation, circular shift and HAC tests replace naive i.i.d. tests.</p></div>
-      <div><h4>Clean splits</h4><p>Nested 4-fold CV with zero test-fold selection. Train, validation and test prompts are disjoint by surface form, entity, target, stem and prefix.</p></div>
-      <div><h4>Tamper controls</h4><p>From 27 adversarial controls to 461 forged certificates per package. Each verifier must reject every tampered receipt and input, or the build fails.</p></div>
-      <div><h4>Bit-identical replay</h4><p>Every verifier runs three times in isolated Python and must produce the same bytes; the newest packages add an exact-integer C11 verifier that must match it byte for byte. Lean is replayed from cold with <code>leanchecker --fresh</code>.</p></div>
+      <div><span class="n">01</span><h4>Locked protocols</h4><p>Each arm's <code>PROTOCOL.md</code> fixes definitions and kill gates before any GPU run. The verdict is derived by script, not written by hand.</p></div>
+      <div><span class="n">02</span><h4>Matched nulls</h4><p>Copy, shuffled, layer-permuted, pair-permuted and random-orthogonal controls. A signal counts only if it separates from all of them.</p></div>
+      <div><span class="n">03</span><h4>Honest statistics</h4><p>Holm correction throughout. Depth curves are autocorrelated (ac1 up to 0.96), so block permutation, circular shift and HAC tests replace naive i.i.d. tests.</p></div>
+      <div><span class="n">04</span><h4>Clean splits</h4><p>Nested 4-fold CV with zero test-fold selection. Train, validation and test prompts are disjoint by surface form, entity, target, stem and prefix.</p></div>
+      <div><span class="n">05</span><h4>Tamper controls</h4><p>From 27 adversarial controls to 461 forged certificates per package. Each verifier must reject every tampered receipt and input, or the build fails.</p></div>
+      <div><span class="n">06</span><h4>Bit-identical replay</h4><p>Every verifier runs three times in isolated Python and must produce the same bytes; the newest packages add an exact-integer C11 verifier that must match it byte for byte. Lean is replayed from cold with <code>leanchecker --fresh</code>.</p></div>
     </div>
     <div class="energy">
       <div class="big">156 Wh</div>
@@ -600,15 +734,15 @@ footer p{margin:0}
 
 <!-- REPRODUCE -->
 <section class="band" id="reproduce" aria-labelledby="reH">
-  <div class="wrap proofs" style="align-items:center">
+  <div class="wrap split repro">
     <div>
-      <h2 id="reH" style="margin-bottom:18px">Verify every claim on a CPU</h2>
-      <p class="mute">No model weights, no GPU and no network. The verifiers re-derive each verdict from the stored receipts and replay the Lean proofs. The empirical arms need numpy, scipy and CPU-only torch; the rest is the Python standard library, a C11 compiler and Lean 4.36.0.</p>
+      <p class="eyebrow"><b>06</b>Reproduce</p>
+      <h2 id="reH">Verify every claim on a CPU</h2>
+      <p>No model weights, no GPU and no network. The verifiers re-derive each verdict from the stored receipts and replay the Lean proofs. The empirical arms need numpy, scipy and CPU-only torch; the rest is the Python standard library, a C11 compiler and Lean 4.36.0.</p>
       <div class="cta"><a class="btn primary" href="https://github.com/Moissanite-Labs/transverse-interp">Clone the repository</a><a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/README.md">Full README</a></div>
     </div>
     <div class="code">
-      <span class="file">bash</span>
-      <button class="btn copy" data-copy="cmds">Copy</button>
+      <div class="bar-top"><span>bash</span><button class="btn copy" data-copy="cmds">Copy</button></div>
 <pre id="cmds">make test-hygiene          <span class="cm"># leak, JSON, AST and pure-Init gate</span>
 make lean                  <span class="cm"># cold build + axiom audits of the four core libraries</span>
 make verify-theory         <span class="cm"># Arm 1: Lean + Decimal(96) smooth/gated theory</span>
@@ -628,7 +762,7 @@ bash studies/sleep_neurips26_ablations/check.sh</pre>
 
 </main>
 
-<footer class="band" style="padding-block:28px">
+<footer>
   <div class="wrap">
     <p>Transverse Interp · Moissanite Labs</p>
     <p>Root and empirical arms: MIT. <code>gl-gauge-theory</code>, <code>polymer-lean</code>, <code>whitening-hadamard-lean</code>: Apache-2.0.</p>
@@ -651,6 +785,7 @@ document.addEventListener('focusin', e => { const t = e.target.closest('[data-ti
 document.addEventListener('focusout', hideTip);
 const fmt = (v, d = 3) => v.toFixed(d);
 const pct = v => (v * 100).toFixed(1) + '%';
+const C = {blue: '#4a9fff', pink: '#ff5a86', ink: '#e8edf5', panel: '#0e1626', mute: '#8f9db2', sky: '#94cdff', grid: 'rgba(148,174,212,.09)'};
 
 /* ---------- Hero: curl of a gated vs tied block ---------- */
 const T = [
@@ -679,12 +814,12 @@ function field(x, y) {
   }
   return [gx, gy, (j10 - j01) / 2];
 }
-const stage = $('#stage'), cc = $('#curl'), fc = $('#flow');
+const hero = $('#hero'), stage = $('#stage'), cc = $('#curl'), fc = $('#flow');
 const cx = cc.getContext('2d'), fx = fc.getContext('2d');
-let W = 0, H = 0, sc = 1, dpr = 1, maxC = 0, P = [], running = false, raf = 0;
-const toD = (px, py) => [(px - W / 2) / sc, -(py - H / 2) / sc];
-const toP = (x, y) => [W / 2 + x * sc, H / 2 - y * sc];
-const BG = [10,37,64], BL = [56,163,240], PK = [236,74,122];
+let W = 0, H = 0, sc = 1, ox = .5, oy = .5, dpr = 1, maxC = 0, P = [], running = false, raf = 0;
+const toD = (px, py) => [(px - W * ox) / sc, -(py - H * oy) / sc];
+const toP = (x, y) => [W * ox + x * sc, H * oy - y * sc];
+const BG = [7,11,20], BL = [74,159,255], PK = [255,90,134];
 function paintCurl() {
   const step = 4, cols = Math.ceil(W / step), rows = Math.ceil(H / step);
   const vals = new Float32Array(cols * rows); maxC = 0;
@@ -696,7 +831,7 @@ function paintCurl() {
   const o = off.getContext('2d'), img = o.createImageData(cols, rows);
   const s = Math.max(maxC * .35, 1e-12);
   for (let k = 0; k < vals.length; k++) {
-    const c = vals[k], t = Math.tanh(Math.abs(c) / s) * .78, to = c >= 0 ? PK : BL;
+    const c = vals[k], t = Math.tanh(Math.abs(c) / s) * .86, to = c >= 0 ? PK : BL;
     img.data[k * 4] = BG[0] + (to[0] - BG[0]) * t;
     img.data[k * 4 + 1] = BG[1] + (to[1] - BG[1]) * t;
     img.data[k * 4 + 2] = BG[2] + (to[2] - BG[2]) * t;
@@ -708,13 +843,16 @@ function paintCurl() {
   cx.drawImage(off, 0, 0, cc.width, cc.height);
   $('#rMax').textContent = mode === 'tied' ? '0 exactly' : fmt(maxC / Math.SQRT2 * 2, 2);
 }
-const spawn = p => { p.x = (Math.random() - .5) * W / sc; p.y = (Math.random() - .5) * H / sc; p.age = 0; p.life = 60 + Math.random() * 140; return p; };
+const spawn = p => { [p.x, p.y] = toD(Math.random() * W, Math.random() * H); p.age = 0; p.life = 60 + Math.random() * 140; return p; };
 function resize() {
   const r = stage.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
-  W = r.width; H = r.height; sc = Math.min(W, H) / 3.4;
+  W = r.width; H = r.height; if (!W || !H) return;
+  const wide = W > 900 && getComputedStyle(stage).position === 'absolute';
+  ox = wide ? .66 : .5; oy = wide ? .4 : .5;
+  sc = Math.min(W, H) / (wide ? 3.1 : 3.4);
   for (const c of [cc, fc]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
   fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = Math.min(1600, Math.round(W * H / 380));
+  const n = Math.min(2600, Math.round(W * H / 420));
   P = Array.from({length: n}, () => { const p = spawn({}); p.age = Math.random() * p.life; return p; });
   paintCurl();
   fx.clearRect(0, 0, W, H);
@@ -726,21 +864,22 @@ function advance(p) {
   const a = toP(p.x, p.y), b = toP(nx, ny);
   fx.moveTo(a[0], a[1]); fx.lineTo(b[0], b[1]);
   p.x = nx; p.y = ny; p.age++;
-  if (p.age > p.life || Math.abs(p.x) > W / sc / 2 + .1 || Math.abs(p.y) > H / sc / 2 + .1 || m < 1e-4) spawn(p);
+  const [px, py] = toP(p.x, p.y);
+  if (p.age > p.life || px < -20 || px > W + 20 || py < -20 || py > H + 20 || m < 1e-4) spawn(p);
 }
 function frame() {
   fx.globalCompositeOperation = 'destination-out';
   fx.fillStyle = 'rgba(0,0,0,.07)'; fx.fillRect(0, 0, W, H);
   fx.globalCompositeOperation = 'source-over';
-  fx.strokeStyle = 'rgba(238,246,255,.62)'; fx.lineWidth = 1.1; fx.beginPath();
+  fx.strokeStyle = 'rgba(236,241,250,.6)'; fx.lineWidth = 1.1; fx.beginPath();
   for (const p of P) advance(p);
   fx.stroke();
   if (running) raf = requestAnimationFrame(frame);
 }
 function staticLines() {
   fx.clearRect(0, 0, W, H);
-  fx.strokeStyle = 'rgba(238,246,255,.45)'; fx.lineWidth = 1; fx.beginPath();
-  for (const p of P.slice(0, 500)) { spawn(p); p.life = 1e9; for (let k = 0; k < 70; k++) advance(p); }
+  fx.strokeStyle = 'rgba(236,241,250,.45)'; fx.lineWidth = 1; fx.beginPath();
+  for (const p of P.slice(0, 700)) { spawn(p); p.life = 1e9; for (let k = 0; k < 70; k++) advance(p); }
   fx.stroke();
 }
 function setMode(m) {
@@ -753,13 +892,22 @@ function setMode(m) {
 }
 $('#mGated').addEventListener('click', () => setMode('gated'));
 $('#mTied').addEventListener('click', () => setMode('tied'));
-stage.addEventListener('pointermove', e => {
-  const r = stage.getBoundingClientRect(), [x, y] = toD(e.clientX - r.left, e.clientY - r.top), c = field(x, y)[2];
+hero.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (px < 0 || py < 0 || px > r.width || py > r.height) return;
+  const [x, y] = toD(px, py), c = field(x, y)[2];
   $('#rAt').textContent = mode === 'tied' ? '0 (symmetric J)' : (c >= 0 ? '+' : '−') + fmt(Math.abs(c) * Math.SQRT2, 3);
 });
 const stageRO = new ResizeObserver(resize); stageRO.observe(stage);
 const stageIO = new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (vis && !running && !reduce) { running = true; raf = requestAnimationFrame(frame); } else if (!vis) { running = false; cancelAnimationFrame(raf); } });
 stageIO.observe(stage);
+
+/* ---------- Header: mark the section being read ---------- */
+const navLinks = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+const navIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { navLinks.forEach(a => a.removeAttribute('aria-current')); const a = navLinks.get(e.target.id); if (a) a.setAttribute('aria-current', 'true'); } }, {rootMargin: '-45% 0px -50% 0px'});
+navLinks.forEach((a, id) => { const s = document.getElementById(id); if (s) navIO.observe(s); });
+const heroIO = new IntersectionObserver(es => { if (es[0].isIntersecting) navLinks.forEach(a => a.removeAttribute('aria-current')); }, {rootMargin: '-45% 0px -50% 0px'});
+heroIO.observe(hero);
 
 /* ---------- Idea I: derivative ladder ---------- */
 const L3 = {Softplus: 6.53, SiLU: 26.11, GELU: 66.48}, L2 = 6.44e-76;
@@ -787,7 +935,6 @@ function drawW() {
   const D = white ? [1, 1] : [1, 4];
   const tr = D[0] + D[1], nn = D[0] ** 2 + D[1] ** 2;
   const err = 2 * s * s - 2 * s * tr * Math.cos(th) + nn;
-  const floor = nn - tr * tr / 2;
   $('#oth').textContent = wth.value + '°'; $('#os').textContent = s.toFixed(2);
   $('#werr').firstChild.textContent = err.toFixed(3);
   $('#wsub').textContent = '‖sR − ' + (white ? 'D·Z' : 'D') + '‖²_F, current fit';
@@ -796,21 +943,21 @@ function drawW() {
     : 'No choice of s and θ goes below <b>9/2 = 4.5</b>. Lean proves this for every s ∈ ℚ and every orthogonal R.';
   wsvg.innerHTML = '';
   const g = el('g', {}); wsvg.append(g);
-  for (let i = -4; i <= 4; i++) { g.append(el('line', {x1: c + i * k, y1: 8, x2: c + i * k, y2: 312, stroke: 'rgba(143,211,255,.08)'})); g.append(el('line', {x1: 8, y1: c + i * k, x2: 312, y2: c + i * k, stroke: 'rgba(143,211,255,.08)'})); }
-  g.append(el('ellipse', {cx: c, cy: c, rx: D[0] * k, ry: D[1] * k, fill: 'rgba(236,74,122,.10)', stroke: '#ec4a7a', 'stroke-width': 2}));
-  g.append(el('circle', {cx: c, cy: c, r: Math.max(s * k, .5), fill: 'rgba(56,163,240,.10)', stroke: '#38a3f0', 'stroke-width': 2}));
+  for (let i = -4; i <= 4; i++) { g.append(el('line', {x1: c + i * k, y1: 8, x2: c + i * k, y2: 312, stroke: C.grid})); g.append(el('line', {x1: 8, y1: c + i * k, x2: 312, y2: c + i * k, stroke: C.grid})); }
+  g.append(el('ellipse', {cx: c, cy: c, rx: D[0] * k, ry: D[1] * k, fill: 'rgba(255,90,134,.1)', stroke: C.pink, 'stroke-width': 2}));
+  g.append(el('circle', {cx: c, cy: c, r: Math.max(s * k, .5), fill: 'rgba(74,159,255,.1)', stroke: C.blue, 'stroke-width': 2}));
   const tE = [[D[0], 0], [0, D[1]]], fE = [[s * Math.cos(th), s * Math.sin(th)], [-s * Math.sin(th), s * Math.cos(th)]];
   const P2 = v => [c + v[0] * k, c - v[1] * k];
   for (let i = 0; i < 2; i++) {
     const a = P2(tE[i]), b = P2(fE[i]);
-    g.append(el('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#eef6ff', 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}));
-    g.append(el('line', {x1: c, y1: c, x2: a[0], y2: a[1], stroke: '#ec4a7a', 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
-    g.append(el('line', {x1: c, y1: c, x2: b[0], y2: b[1], stroke: '#38a3f0', 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
-    g.append(el('circle', {cx: a[0], cy: a[1], r: 4.5, fill: '#ec4a7a', stroke: '#0e2d4d', 'stroke-width': 2}));
-    g.append(el('circle', {cx: b[0], cy: b[1], r: 4.5, fill: '#38a3f0', stroke: '#0e2d4d', 'stroke-width': 2}));
+    g.append(el('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: C.ink, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}));
+    g.append(el('line', {x1: c, y1: c, x2: a[0], y2: a[1], stroke: C.pink, 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
+    g.append(el('line', {x1: c, y1: c, x2: b[0], y2: b[1], stroke: C.blue, 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
+    g.append(el('circle', {cx: a[0], cy: a[1], r: 4.5, fill: C.pink, stroke: C.panel, 'stroke-width': 2}));
+    g.append(el('circle', {cx: b[0], cy: b[1], r: 4.5, fill: C.blue, stroke: C.panel, 'stroke-width': 2}));
   }
-  const t1 = el('text', {x: c + D[0] * k + 6, y: c - 6, fill: '#ec4a7a', 'font-size': 13}); t1.textContent = 'De₁'; g.append(t1);
-  const t2 = el('text', {x: c + 6, y: c - D[1] * k + 14, fill: '#ec4a7a', 'font-size': 13}); t2.textContent = 'De₂'; g.append(t2);
+  const t1 = el('text', {x: c + D[0] * k + 6, y: c - 6, fill: C.pink, 'font-size': 13}); t1.textContent = 'De₁'; g.append(t1);
+  const t2 = el('text', {x: c + 6, y: c - D[1] * k + 14, fill: C.pink, 'font-size': 13}); t2.textContent = 'De₂'; g.append(t2);
 }
 wth.addEventListener('input', drawW); ws.addEventListener('input', drawW);
 $('#wbest').addEventListener('click', () => { wth.value = 0; ws.value = white ? 1 : 2.5; drawW(); });
@@ -892,14 +1039,14 @@ function drawMK() {
   for (let i = 0; i <= 27; i += stepT) svgText(g, x(i), top2 + h2 + 20, 'L' + i, {'text-anchor': 'middle'});
   svgText(g, pl, top1 - 8, 'Neighbour similarity, mKNN', {class: 'lbl'});
   svgText(g, pl, top2 - 10, 'Factual swap after grafting', {class: 'lbl'});
-  g.append(el('path', {d: mknn.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y1(v)).join(''), fill: 'none', stroke: '#38a3f0', 'stroke-width': 2, 'stroke-linejoin': 'round'}));
-  g.append(el('path', {d: swap.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y2(v)).join('') + `L${x(27)} ${y2(0)}L${x(0)} ${y2(0)}Z`, fill: 'rgba(236,74,122,.16)'}));
-  g.append(el('path', {d: swap.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y2(v)).join(''), fill: 'none', stroke: '#ec4a7a', 'stroke-width': 2, 'stroke-linejoin': 'round'}));
-  g.append(el('circle', {cx: x(1), cy: y1(mknn[1]), r: 5, fill: '#38a3f0', stroke: '#0e2d4d', 'stroke-width': 2}));
+  g.append(el('path', {d: mknn.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y1(v)).join(''), fill: 'none', stroke: C.blue, 'stroke-width': 2, 'stroke-linejoin': 'round'}));
+  g.append(el('path', {d: swap.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y2(v)).join('') + `L${x(27)} ${y2(0)}L${x(0)} ${y2(0)}Z`, fill: 'rgba(255,90,134,.16)'}));
+  g.append(el('path', {d: swap.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y2(v)).join(''), fill: 'none', stroke: C.pink, 'stroke-width': 2, 'stroke-linejoin': 'round'}));
+  g.append(el('circle', {cx: x(1), cy: y1(mknn[1]), r: 5, fill: C.blue, stroke: C.panel, 'stroke-width': 2}));
   svgText(g, x(1) + 10, y1(mknn[1]) + 4, 'L1 peak 0.966, swap 0%', {class: 'lbl'});
-  g.append(el('circle', {cx: x(24), cy: y2(swap[24]), r: 5, fill: '#ec4a7a', stroke: '#0e2d4d', 'stroke-width': 2}));
+  g.append(el('circle', {cx: x(24), cy: y2(swap[24]), r: 5, fill: C.pink, stroke: C.panel, 'stroke-width': 2}));
   svgText(g, x(24) - 10, y2(swap[24]) - 2, 'L24 peak 53%', {class: 'lbl', 'text-anchor': 'end'});
-  const cross = el('line', {y1: top1, y2: top2 + h2, stroke: 'rgba(238,246,255,.5)', 'stroke-dasharray': '3 3', visibility: 'hidden'}); g.append(cross);
+  const cross = el('line', {y1: top1, y2: top2 + h2, stroke: 'rgba(232,237,245,.5)', 'stroke-dasharray': '3 3', visibility: 'hidden'}); g.append(cross);
   const hit = el('rect', {x: pl, y: top1, width: Wd - pl - pr, height: top2 + h2 - top1, fill: 'transparent'}); g.append(hit);
   const move = e => { const r = mk.getBoundingClientRect(); const i = Math.max(0, Math.min(27, Math.round((e.clientX - r.left - pl) / (Wd - pl - pr) * 27))); cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible'); showTip(`Layer ${i}\nmKNN ${fmt(mknn[i])}\nFactual swap ${pct(swap[i])}`, e.clientX, e.clientY); };
   hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
@@ -917,19 +1064,19 @@ function drawHen() {
   const n = hen.length, bw = (Wd - pl - pr) / n, y = v => top + h * (1 - v / .85);
   const g = el('g', {}); hs.append(g);
   [0, .2, .4, .6, .8].forEach(v => { g.append(el('line', {x1: pl, x2: Wd - pr, y1: y(v), y2: y(v), class: 'grid'})); svgText(g, pl - 8, y(v) + 4, v.toFixed(1), {'text-anchor': 'end'}); });
-  g.append(el('rect', {x: pl + 15 * bw, y: top - 22, width: 20 * bw, height: h + 22, fill: 'rgba(143,211,255,.05)'}));
+  g.append(el('rect', {x: pl + 15 * bw, y: top - 22, width: 20 * bw, height: h + 22, fill: 'rgba(148,174,212,.05)'}));
   hen.forEach((v, i) => {
     const bx = pl + i * bw + 1, bh = Math.max(1.5, h - (y(v) - top));
-    const r = el('rect', {x: bx, y: top + h - bh, width: Math.max(1, bw - 2), height: bh, rx: Math.min(3, bw / 4), fill: i < 15 ? '#38a3f0' : '#ec4a7a', tabindex: 0, 'data-tip': `Layer ${i}${i >= 15 ? ', KV shared' : ''}\n${(i % 5 === 4) ? 'full attention' : 'sliding-window attention'}\nHenrici ${fmt(v, 4)}`});
+    const r = el('rect', {x: bx, y: top + h - bh, width: Math.max(1, bw - 2), height: bh, rx: Math.min(3, bw / 4), fill: i < 15 ? C.blue : C.pink, tabindex: 0, 'data-tip': `Layer ${i}${i >= 15 ? ', KV shared' : ''}\n${(i % 5 === 4) ? 'full attention' : 'sliding-window attention'}\nHenrici ${fmt(v, 4)}`});
     g.append(r);
-    if (i % 5 === 4) g.append(el('rect', {x: pl + i * bw + bw / 2 - 1, y: top + h + 4, width: 2, height: 6, fill: '#a3bbd4'}));
+    if (i % 5 === 4) g.append(el('rect', {x: pl + i * bw + bw / 2 - 1, y: top + h + 4, width: 2, height: 6, fill: C.mute}));
   });
   const m1 = .4240, m2 = .0208;
-  g.append(el('line', {x1: pl, x2: pl + 15 * bw, y1: y(m1), y2: y(m1), stroke: '#eef6ff', 'stroke-dasharray': '5 4', 'stroke-width': 1.5}));
-  g.append(el('line', {x1: pl + 15 * bw, x2: Wd - pr, y1: y(m2), y2: y(m2), stroke: '#eef6ff', 'stroke-dasharray': '5 4', 'stroke-width': 1.5}));
+  g.append(el('line', {x1: pl, x2: pl + 15 * bw, y1: y(m1), y2: y(m1), stroke: C.ink, 'stroke-dasharray': '5 4', 'stroke-width': 1.5}));
+  g.append(el('line', {x1: pl + 15 * bw, x2: Wd - pr, y1: y(m2), y2: y(m2), stroke: C.ink, 'stroke-dasharray': '5 4', 'stroke-width': 1.5}));
   svgText(g, pl + 4, top - 8, Wd < 560 ? 'mean 0.424' : 'L0–14 mean 0.424 (dashed)', {class: 'lbl'});
   svgText(g, pl + 15 * bw + 6, top - 8, Wd < 560 ? 'KV shared, L15+: 0.021' : 'KV sharing from L15: mean 0.021', {class: 'lbl'});
-  g.append(el('line', {x1: pl + 15 * bw, x2: pl + 15 * bw, y1: top - 22, y2: top + h, stroke: '#8fd3ff', 'stroke-width': 1.5}));
+  g.append(el('line', {x1: pl + 15 * bw, x2: pl + 15 * bw, y1: top - 22, y2: top + h, stroke: C.sky, 'stroke-width': 1.5}));
   const stepT = Wd < 520 ? 10 : 5;
   for (let i = 0; i < n; i += stepT) svgText(g, pl + i * bw + bw / 2, top + h + 26, 'L' + i, {'text-anchor': 'middle'});
 }
@@ -996,6 +1143,7 @@ $('#rms').innerHTML = rms.map(([n, s, v, c]) => `
     <div class="note"><b>${v.toFixed(1)}%</b></div>
   </div>`).join('');
 
+
 /* ---------- Ledger ---------- */
 const L = [
   ['theory-lean', 'Arm 1 · Lean DAG core and smooth/gated theory', 'pass', 'Verified pass',
@@ -1053,20 +1201,32 @@ const L = [
     ['As its evidence ledger reports: a smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations', 'A REM-style overdose cliff on 5 of 5 architectures, 11× to 74× KL'],
     ['Reported falsified: hard cutoff broke BF16 and 4-bit models; stacking the filter before curvature-aware quantization', 'Its 480 Lean theorems and GPU runs live in other repositories; the verifier here checks only the manuscript, citations and checksums']]
 ];
+
 const li = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+const brk = s => esc(s).replace(/([\/_])/g, '$1<wbr>');
 $('#led').innerHTML = L.map(([n, w, k, v, held, broke]) => `
-  <div class="entry">
-    <div><h4>${esc(n)}</h4><div class="what">${esc(w)}</div><span class="tag ${k}">${esc(v)}</span></div>
+  <div class="entry" data-k="${k}">
+    <div><h4>${brk(n)}</h4><div class="what">${esc(w)}</div><span class="tag ${k}">${esc(v)}</span></div>
     <div class="col held"><h5>${k === 'ext' ? 'Reported' : 'Held'}</h5>${li(held)}</div>
     <div class="col broke"><h5>${k === 'pass' ? 'Limits and scope' : k === 'ext' ? 'Broke, and limits' : k === 'desc' ? 'Did not hold' : 'Broke'}</h5>${li(broke)}</div>
   </div>`).join('');
+const KF = [['all', 'All'], ['pass', 'Verified pass'], ['part', 'Partial or mixed'], ['neg', 'Negative'], ['desc', 'Descriptive'], ['ext', 'External evidence']];
+const cnt = k => k === 'all' ? L.length : L.filter(e => e[2] === k).length;
+$('#ledF').innerHTML = KF.filter(([k]) => cnt(k)).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === 'all'}">${esc(n)} <span>${cnt(k)}</span></button>`).join('');
+const setLed = k => {
+  document.querySelectorAll('#ledF button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  document.querySelectorAll('#led .entry').forEach(e => { e.hidden = k !== 'all' && e.dataset.k !== k; });
+  $('#ledN').textContent = `Showing ${cnt(k)} of ${L.length} entries`;
+};
+document.querySelectorAll('#ledF button').forEach(b => b.addEventListener('click', () => setLed(b.dataset.k)));
+setLed('all');
 
 /* ---------- Axioms ---------- */
 const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77], ['VisualTaint', 'visual-taint-jacobian-nulls', 111, 0, 0, 0], ['SpectralPhaseObstruction', 'spectral-phase-obstruction', 197, 0, 0, 0], ['PortalBraid', 'studies/portal_braid_fern_ikey_rotedit', 35, 0, 0, 0], ['SleepAblations', 'studies/sleep_neurips26_ablations', 37, 0, 0, 0]];
-const AXC = [['No axioms', '#cfeaff'], ['propext', '#8fd3ff'], ['Quot.sound', '#5bb6f5'], ['propext + Quot.sound', '#2f86cc']];
+const AXC = [['No axioms', '#d7e8ff'], ['propext', '#94c4ff'], ['Quot.sound', '#5b9dff'], ['propext + Quot.sound', '#3a6fd8']];
 $('#axleg').innerHTML = AXC.map(([n, c]) => `<span><i class="dot" style="background:${c}"></i>${esc(n)}</span>`).join('');
 $('#ax').innerHTML = AX.map(([n, p, ...v]) => { const t = v.reduce((a, b) => a + b, 0); return `
-  <div class="axrow"><div class="name">${esc(n)}<small>${esc(p)}</small></div>
+  <div class="axrow"><div class="name">${esc(n)}<small>${brk(p)}</small></div>
   <div class="stackbar">${v.map((x, i) => x ? `<i tabindex="0" style="flex:${x};background:${AXC[i][1]}" data-tip="${esc(n)}\n${esc(AXC[i][0])}: ${x} of ${t}">${x / t > .07 ? x : ''}</i>` : '').join('')}</div>
   <div class="tot">${t}</div></div>`; }).join('');
 
