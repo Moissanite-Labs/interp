@@ -232,6 +232,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--verify-polymer-lean", action="store_true")
     group.add_argument("--verify-whitening-hadamard", action="store_true")
     group.add_argument("--verify-arms", action="store_true")
+    group.add_argument("--verify-fisher", action="store_true")
     group.add_argument("--check-paper-assets", action="store_true")
     group.add_argument("--test-paper-assets", action="store_true")
     args = parser.parse_args(argv)
@@ -252,6 +253,9 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_verify_whitening_hadamard()
     if args.verify_arms:
         return cmd_verify_arms()
+    if args.verify_fisher:
+        sys.stdout.write(_run_3mode("fisher-geodesic/verify.py", []))
+        return 0
     if args.check_paper_assets:
         return cmd_check_paper_assets()
     if args.test_paper_assets:

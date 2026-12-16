@@ -3,7 +3,18 @@ PYTHON ?= python3
 
 .PHONY: all lean test-hygiene test-theory verify-theory verify-gl-gauge verify-polymer-lean verify-whitening-hadamard verify-arms paper-assets check-paper-assets test-paper-assets clean
 
-all: test-hygiene verify-theory verify-gl-gauge verify-polymer-lean verify-whitening-hadamard verify-arms check-paper-assets test-paper-assets
+all: test-hygiene verify-theory verify-gl-gauge verify-polymer-lean verify-whitening-hadamard verify-arms verify-fisher check-paper-assets test-paper-assets
+
+.PHONY: verify-fisher sanitize-fisher
+
+verify-fisher:
+	@CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -I -B tests/run_checks.py --verify-fisher
+
+sanitize-fisher:
+	@set -eu; tmp=$$(mktemp -d); trap 'rm -f -- "$$tmp/sanitize"; rmdir -- "$$tmp"' EXIT; \
+	$(CC) -std=c11 -O3 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined \
+		-fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie \
+		fisher-geodesic/csrc/*.c -lm -o "$$tmp/sanitize"; "$$tmp/sanitize"
 
 lean:
 	@CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -I -B tests/run_checks.py --lean

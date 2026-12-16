@@ -102,6 +102,8 @@ jobs:
           HF_HUB_OFFLINE: "1"
           PYTHONDONTWRITEBYTECODE: "1"
         run: make verify-arms
+      - name: Verify Fisher geometry, offline Transformer and C11 kernel
+        run: make verify-fisher sanitize-fisher
 
   paper-assets-verify:
     runs-on: ubuntu-latest
