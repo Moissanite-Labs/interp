@@ -536,9 +536,35 @@ def run_mutation_suite(summary_path: Path) -> dict[str, Any]:
                     raise
                 killed += 1
 
-        # 2 source-code oracle mutations executed in isolated subprocesses
+        # 2 source-code oracle mutations executed in isolated subprocesses.
+        # Copy the rest of the study's Python context into the work directory so
+        # static hygiene is not what fails, and establish a green unmutated
+        # control in exactly the same execution context first.
         src_path = Path(__file__).resolve()
         src_text = src_path.read_text(encoding="utf-8")
+        for ctx in sorted(STUDY_DIR.glob("*.py")):
+            if ctx.resolve() != src_path:
+                shutil.copy2(ctx, work_dir / ctx.name)
+        control = work_dir / "m00_unmutated_control.py"
+        control.write_text(src_text, encoding="utf-8")
+
+        def _run_verifier(script: Path) -> subprocess.CompletedProcess[str]:
+            env = dict(os.environ)
+            env["PYTHONDONTWRITEBYTECODE"] = "1"
+            return subprocess.run(
+                [sys.executable, "-I", "-B", str(script), "--summary", str(summary_path)],
+                capture_output=True,
+                text=True,
+                env=env,
+                check=False,
+            )
+
+        control_proc = _run_verifier(control)
+        require(
+            control_proc.returncode == 0,
+            f"Unmutated control failed in the mutation context: {control_proc.stderr[-500:]}",
+        )
+
         src_mutations = [
             ("m21_oracle_ns_coeff_tamper", "Fraction(15, 8), Fraction(-10, 8), Fraction(3, 8)", "Fraction(14, 8), Fraction(-10, 8), Fraction(3, 8)"),
             ("m22_oracle_hort_tamper", "d_rem = (Fraction(1, k_int), Fraction(-1))", "d_rem = (Fraction(2, k_int), Fraction(-1))"),
@@ -548,15 +574,7 @@ def run_mutation_suite(summary_path: Path) -> dict[str, Any]:
             require(old_s in src_text, f"Source mutation anchor not found: {name}")
             mut_script = work_dir / f"{name}.py"
             mut_script.write_text(src_text.replace(old_s, new_s, 1), encoding="utf-8")
-            env = dict(os.environ)
-            env["PYTHONDONTWRITEBYTECODE"] = "1"
-            proc = subprocess.run(
-                [sys.executable, "-I", "-B", str(mut_script), "--summary", str(summary_path)],
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
+            proc = _run_verifier(mut_script)
             if proc.returncode == 0:
                 raise RuntimeError(f"Source mutation SURVIVED: {name}")
             killed += 1
