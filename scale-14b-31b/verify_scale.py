@@ -2452,7 +2452,7 @@ def run_negative_control_tests() -> dict[str, Any]:
         passed.append(_expect_code("nofollow_symlink_file", "FILE_OPEN_ERROR", lambda: read_regular_file_nofollow(sym_f)))
         passed.append(_expect_code("nofollow_dir_not_reg", "NON_REGULAR_FILE", lambda: read_regular_file_nofollow(sub_d)))
         passed.append(_expect_code("nofollow_write_symdir", "SYMLINK_OR_DIR_ERROR", lambda: write_regular_file_atomic(sym_d / "out.txt", b"x")))
-        passed.append(_expect_code("nofollow_bad_dotdot", "BAD_PATH", lambda: _open_dir_chain_nofollow(Path(SLASH + "tmp" + SLASH + ".."))))
+        passed.append(_expect_code("nofollow_bad_dotdot", "BAD_PATH", lambda: _open_dir_chain_nofollow(sub_d / "..")))
         ro_d = td / "ro_dir"
         ro_d.mkdir()
         os.chmod(ro_d, 0o555)
