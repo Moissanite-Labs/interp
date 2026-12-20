@@ -1,4 +1,4 @@
-# SOP-27 W16-A · Superadditivity at h23
+# W16-A · Superadditivity at h23
 
 ## Result and scope
 

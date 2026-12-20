@@ -1,10 +1,10 @@
-# W17-C · SOP-25 × SOP-27 recursive Why peel and false-bedrock ledger
+# W17-C · Recursive Why peel and false-bedrock ledger
 
 [Report](REPORT_W17C_DEEP_PEEL_E1_E3_PUZZLE_ARTWORK.md) · [Analysis](w17c_peel8_deep_theory/analysis.json) · [Symbolic verification](w17c_peel8_deep_theory/verification.json) · [Peel 9 audit](w17c_peel8_deep_theory/peel9.json) · [R4 hashes](w17c_peel8_deep_theory/R4.sha256) · [Receipt](RECEIPT_W17C_DEEP_PEEL_E1_E3.md)
 
 ## Scope and law of evidence
 
-SOP-25 asks the next “Why?” recursively; SOP-27 tests each apparent stopping point against alternative explanations and interventions. Law-4 tags below apply to the proposition **as worded**, not to an enlarged causal story: `CERTIFIED_BEDROCK` means an algebraic identity or a recorded result within its stated precision, sample, intervention and assumptions; `FALSE_BEDROCK_SUSPECT` marks a proposed stopping explanation contradicted or undermined by the recorded counterexample; `OPEN_BOUNDARY` marks an unresolved mechanism or untested extrapolation. Numerical results are saved FP32 forwards or numerical SVDs, not exact real-arithmetic claims; rational verification operates on recorded decimal values. B/I means Qwen2.5 1.5B Base/Instruct, 150 directed swaps each across 25 prompts, six targets per prompt. All wins are unrestricted-vocabulary spaced target-word top IDs. Q is a distinct checkpoint. Rounded numbers below follow the report; exact recorded values and hashes are linked above.
+The recursive analysis asks the next “Why?”; the review tests each apparent stopping point against alternative explanations and interventions. Law-4 tags below apply to the proposition **as worded**, not to an enlarged causal story: `CERTIFIED_BEDROCK` means an algebraic identity or a recorded result within its stated precision, sample, intervention and assumptions; `FALSE_BEDROCK_SUSPECT` marks a proposed stopping explanation contradicted or undermined by the recorded counterexample; `OPEN_BOUNDARY` marks an unresolved mechanism or untested extrapolation. Numerical results are saved FP32 forwards or numerical SVDs, not exact real-arithmetic claims; rational verification operates on recorded decimal values. B/I means Qwen2.5 1.5B Base/Instruct, 150 directed swaps each across 25 prompts, six targets per prompt. All wins are unrestricted-vocabulary spaced target-word top IDs. Q is a distinct checkpoint. Rounded numbers below follow the report; exact recorded values and hashes are linked above.
 
 ## Recursive peel: the puzzle assembled
 
