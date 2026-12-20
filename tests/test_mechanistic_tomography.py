@@ -10,6 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from mechanistic_tomography import compositional_birth as cb
 from mechanistic_tomography import fingerprint_tomography as ft
 from mechanistic_tomography import swiglu_damper as sd
 
@@ -102,6 +103,59 @@ class TomographyTests(unittest.TestCase):
         self.assertGreaterEqual(ft.permutation_pvalue(0, null), ft.permutation_pvalue(1, null))
         with self.assertRaises(ValueError):
             ft.permutation_pvalue(0, [])
+
+    def test_nested_projector_and_unique_fraction(self):
+        a, b = np.indices((4, 4)).reshape(2, -1)
+        k = a + b
+        p = cb.nested_operand_additive_projector(a, b)
+        np.testing.assert_allclose(p @ p, p, atol=1e-12)
+        np.testing.assert_allclose(p, p.T, atol=1e-12)
+        additive = np.column_stack((a*a + 2*b, 3*a - b*b))
+        self.assertAlmostEqual(cb.nonlinear_unique_sum_fraction(additive, a, b, k), 0, places=25)
+        interaction = k*k - p @ (k*k) - np.mean(k*k)
+        self.assertAlmostEqual(cb.nonlinear_unique_sum_fraction(interaction[:, None], a, b, k), 1)
+        with self.assertRaises(ValueError):
+            cb.nonlinear_unique_sum_fraction(np.ones((len(a), 2)), a, b, k)
+        with self.assertRaises(ValueError):
+            cb.nested_operand_additive_projector(a, b[:-1])
+
+    def test_nested_echo_linear_embeddings(self):
+        # Nested positive-pair panels have mean a = mean b = k/2.
+        pairs = [(a, k-a) for k in range(2, 10) for a in range(1, k)]
+        a, b = np.array(pairs).T
+        k = a+b
+        labels, echo = cb.nested_prefix_echo_null(np.column_stack((a, 2*a)), np.column_stack((b, -b)), k)
+        expected = labels[:, None] * np.array([.5, 1, .5, -.5])
+        np.testing.assert_allclose(echo, expected, atol=1e-12)
+        self.assertEqual(np.linalg.matrix_rank(echo-echo.mean(axis=0)), 1)
+
+    def test_centroid_ablation_and_rescue(self):
+        q, _ = np.linalg.qr(self.rng.normal(size=(8, 3)))
+        centroids = np.vstack((np.eye(3), -np.ones((1, 3)))) @ q.T
+        x = np.repeat(centroids, 2, axis=0)
+        basis = cb.centroid_span_basis(x, np.repeat(np.arange(4), 2))
+        self.assertEqual(basis.shape, (8, 3))
+        np.testing.assert_allclose(basis @ basis.T, q @ q.T, atol=1e-12)
+        h = self.rng.normal(size=(4, 8))
+        ablated, rescued = cb.ablate_and_rescue_subspace(h, basis, h)
+        np.testing.assert_allclose(ablated @ basis, 0, atol=1e-12)
+        np.testing.assert_allclose(rescued, h, atol=1e-12)
+        donor = self.rng.normal(size=8)
+        ablated, rescued = cb.ablate_and_rescue_subspace(h, basis, donor)
+        np.testing.assert_allclose(rescued @ basis, np.broadcast_to(donor @ basis, (4, 3)), atol=1e-12)
+        np.testing.assert_allclose((rescued-ablated) @ (np.eye(8)-basis@basis.T), 0, atol=1e-12)
+        with self.assertRaises(ValueError):
+            cb.ablate_and_rescue_subspace(h, basis*2, donor)
+
+    def test_matched_orthogonal_control(self):
+        v = self.rng.normal(size=10)
+        for seed in range(8):
+            z = cb.matched_orthogonal_control(v, np.random.default_rng(seed))
+            self.assertAlmostEqual(z @ v, 0, places=12)
+            self.assertAlmostEqual(np.linalg.norm(z), np.linalg.norm(v), places=12)
+        np.testing.assert_array_equal(cb.matched_orthogonal_control(np.zeros(1), self.rng), np.zeros(1))
+        with self.assertRaises(ValueError):
+            cb.matched_orthogonal_control(np.ones(1), self.rng)
 
     def test_no_bare_asserts(self):
         for path in (ROOT/'mechanistic_tomography').glob('*.py'):
