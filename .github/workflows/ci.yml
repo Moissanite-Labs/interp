@@ -96,6 +96,16 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install numpy scipy
           python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify mechanistic tomography in three isolated modes
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          HF_HUB_OFFLINE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python3 -I -B tests/test_mechanistic_tomography.py
+          python3 -I -O -B tests/test_mechanistic_tomography.py
+          python3 -I -B -W error tests/test_mechanistic_tomography.py
       - name: Verify Arms 2, 3, 3B, 3C, 3D, & 3E offline CPU rederivation, R5 controls, & 3x -I parity
         env:
           CUDA_VISIBLE_DEVICES: ""
