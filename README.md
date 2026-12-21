@@ -249,6 +249,8 @@ All GPU experiments (`real-llm-tomography/`, `platos-key-base-instruct/`, `cross
 
 ## Repository Layout
 
+The additional [SwiGLU circuit map](swiglu-circuit-map/README.md) indexes the Value27 interval experiment and the ChainSearch exact-arithmetic bridge.
+
 ```text
 interp/
 ├── theory-lean/                 # Arm 1: Pure-Init Lean 4.36.0 DAG Core (191 decls) + Decimal(96) verifier
