@@ -1,4 +1,13 @@
-# Transverse Interp (`Moissanite-Labs/transverse-interp`)
+# Transverse Interp (`Moissanite-Labs/interp`)
+
+**Site:** [moissanite-labs.github.io/interp](https://moissanite-labs.github.io/interp/) · **Papers:** [moissanite-labs.github.io/interp/paper](https://moissanite-labs.github.io/interp/paper/)
+
+| Paper | Read | PDF | alphaXiv |
+| :--- | :--- | :--- | :--- |
+| **When a Value Brake Fails to Predict Bit Allocation in Qwen2.5** · Ahraz Arifuddin · December 2026 | [on site](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/) | [17 pages](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf) | [abs](https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25) |
+| **Sleep-Derived Consolidation Operators for Neural Networks** · Ahraz Arifuddin · December 2026 | [on site](https://moissanite-labs.github.io/interp/paper/sleep-consolidation-resolvent/) | [39 pages](https://moissanite-labs.github.io/interp/paper/sleep-consolidation-resolvent/sleep-consolidation-resolvent.pdf) | [overview](https://www.alphaxiv.org/overview/2612.sleep-consolidation-woodbury-tikhonov-filteringv1) |
+
+The first paper's Markdown, LaTeX, bibliography and figure script live in [`papers/value-brake-bit-allocation/`](papers/value-brake-bit-allocation/); `scripts/build_value_brake_reader.py` turns the Markdown into its on-site reader.
 
 **Transverse Defect Tomography & Geometric Interpretability: Pure-`Init` Lean 4.36.0 Neural DAG Proofs, Controlled Superposition & Grokking Benchmarks, Guarded Real-LLM Causal Showdowns, Cross-Family & Whitened-Procrustes Bridging, and Simplex Polymerization Experiments.**
 
@@ -240,7 +249,7 @@ All GPU experiments (`real-llm-tomography/`, `platos-key-base-instruct/`, `cross
 ## Repository Layout
 
 ```text
-transverse-interp/
+interp/
 ├── theory-lean/                 # Arm 1: Pure-Init Lean 4.36.0 DAG Core (191 decls) + Decimal(96) verifier
 │   ├── lean/                    #   TransverseDAG/{FieldQ,DirectedDAGCumulant,BilinearCurl,GaugeObstructions}.lean + VerifyAxioms.lean
 │   ├── PROTOCOL.md              #   Locked mathematical protocol & acceptance gates
@@ -297,6 +306,9 @@ transverse-interp/
 │   ├── STAGE1_REPORT.md         #   Programmatically rendered standalone verification report
 │   ├── README.md                #   Package documentation & references
 │   └── LICENSE                  #   Apache License 2.0
+├── papers/
+│   └── value-brake-bit-allocation/  # Markdown, LaTeX, BibTeX, SVG figures & figure script for the Qwen2.5 Value-brake paper
+├── docs/                        # GitHub Pages site: landing page, papers index (paper/), one reader per paper
 ├── tests/
 │   └── test_repo_hygiene.py     # Zero-leak, zero-internal-ID, strict JSON, AST, & Lean pure-Init gate
 ├── .github/workflows/
