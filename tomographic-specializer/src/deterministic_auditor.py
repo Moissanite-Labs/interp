@@ -29,7 +29,7 @@ import os
 import sys
 from typing import Any
 
-HOLM_ALPHA = 0.05
+EXPLORATORY_ALPHA = 0.05
 PERMUTATION_COUNT = 1000
 EXPECTED_TENSOR_COUNT_FULL = 1244
 
@@ -72,14 +72,14 @@ def gate_g1_disjointness(report: dict) -> dict:
     if expert_overlap:
         result["passed"] = False
 
-    # Token disjointness (even vs odd)
-    token_disc = splits.get("token_discovery", "")
-    token_val = splits.get("token_validation", "")
-    result["checks"]["token_split_disjoint"] = (
-        "even" in token_disc.lower() and "odd" in token_val.lower()
-    )
-    if not result["checks"]["token_split_disjoint"]:
-        result["passed"] = False
+    vocabulary = report.get("scan2_vocabulary_xray", {})
+    scans = [vocabulary.get(key, {}) for key in ("embed_tokens", "lm_head")]
+    def valid_token_counts(scan: dict) -> bool:
+        n = scan.get("n_tokens", 0)
+        return (type(n) is int and n >= 2 and scan.get("fold_token_counts") ==
+                {"discovery": (n + 1) // 2, "validation": n // 2})
+    result["checks"]["token_fold_counts_match"] = all(map(valid_token_counts, scans))
+    result["passed"] &= result["checks"]["token_fold_counts_match"]
 
     # Verify from scan data: check that per-expert fold labels are consistent
     census = report.get("scan1_expert_census", {})
@@ -141,22 +141,28 @@ def gate_g2_artifact_veto(report: dict) -> dict:
     return result
 
 
+def canonical_sha256(value: dict) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def gate_g3_receipt_integrity(report: dict) -> dict:
     """G3: Verify SHA-256 hashes, zero NaNs/Infs, exact tensor count."""
     result = {"gate": "G3_RECEIPT_INTEGRITY", "passed": True, "checks": {}}
 
     # Check input SHA-256 present
     input_sha = report.get("input_sha256", {})
-    result["checks"]["has_base_sha256"] = bool(input_sha.get("base"))
-    result["checks"]["has_post_sha256"] = bool(input_sha.get("post"))
-    if not input_sha.get("base") or not input_sha.get("post"):
+    def valid_digest(value: Any) -> bool:
+        return isinstance(value, str) and len(value) == 64 and all(
+            c in "0123456789abcdef" for c in value)
+    result["checks"]["valid_base_sha256"] = valid_digest(input_sha.get("base"))
+    result["checks"]["valid_post_sha256"] = valid_digest(input_sha.get("post"))
+    if not all(result["checks"].values()):
         result["passed"] = False
 
-    # Check output SHA-256 present
-    output_sha = report.get("output_sha256", "")
-    result["checks"]["has_output_sha256"] = bool(output_sha)
-    if not output_sha:
-        result["passed"] = False
+    output_sha = report.get("output_sha256")
+    result["checks"]["output_sha256_matches"] = output_sha == canonical_sha256(
+        {k: v for k, v in report.items() if k != "output_sha256"})
+    result["passed"] &= result["checks"]["output_sha256_matches"]
 
     # Check tensor count
     tensor_count = report.get("tensor_count", {})
@@ -165,7 +171,7 @@ def gate_g3_receipt_integrity(report: dict) -> dict:
     result["checks"]["base_tensor_count"] = base_count
     result["checks"]["post_tensor_count"] = post_count
     result["checks"]["tensor_counts_match"] = base_count == post_count
-    if base_count != post_count:
+    if type(base_count) is not int or base_count <= 0 or base_count != post_count:
         result["passed"] = False
 
     # For full model, verify exact count
@@ -223,12 +229,26 @@ def gate_g4_replication(report: dict) -> dict:
             base_name = law_key[:-11]  # len("_validation") == 11
             law_groups.setdefault(base_name, {})["validation"] = law_data
 
+    ordering_keys = {
+        "Q>K>O>V": ("q_mean", "k_mean", "o_mean", "v_mean"),
+        "forget>gain>down": ("forget_mean", "gain_mean", "down_mean"),
+        "router_early>late": ("early_mean", "late_mean"),
+    }
+
+    def holds(name: str, fold: dict) -> bool:
+        keys = ordering_keys.get(name)
+        if not keys or fold.get("holds") is not True:
+            return False
+        values = [fold.get(key) for key in keys]
+        return (all(type(x) in (int, float) and math.isfinite(x) for x in values)
+                and all(a > b for a, b in zip(values, values[1:])))
+
     for base_name, folds in law_groups.items():
         disc = folds.get("discovery", {})
         val = folds.get("validation", {})
 
-        disc_holds = disc.get("holds", False)
-        val_holds = val.get("holds", False)
+        disc_holds = holds(base_name, disc)
+        val_holds = holds(base_name, val)
 
         if disc_holds and val_holds:
             status = "CERTIFIED_LAW"
@@ -255,8 +275,8 @@ def gate_g4_replication(report: dict) -> dict:
         val_rho = ra_data.get("spearman_rho_validation", 0.0)
         val_p = ra_data.get("permutation_p_validation", 1.0)
 
-        disc_significant = disc_p < HOLM_ALPHA and abs(disc_rho) > 0.1
-        val_significant = val_p < HOLM_ALPHA and abs(val_rho) > 0.1
+        disc_significant = disc_p < EXPLORATORY_ALPHA and abs(disc_rho) > 0.1
+        val_significant = val_p < EXPLORATORY_ALPHA and abs(val_rho) > 0.1
         same_sign = (disc_rho >= 0) == (val_rho >= 0)
 
         if disc_significant and val_significant and same_sign:
@@ -267,7 +287,8 @@ def gate_g4_replication(report: dict) -> dict:
             status = "REJECTED"
 
         result["laws"][f"router_alignment_{layer_key}"] = {
-            "status": status,
+            "status": "EXPLORATORY_ASSOCIATION" if status == "CERTIFIED_LAW" else status,
+            "expert_metric": ra_data.get("expert_metric", "unspecified"),
             "discovery_rho": disc_rho,
             "discovery_p": disc_p,
             "validation_rho": val_rho,
@@ -275,6 +296,17 @@ def gate_g4_replication(report: dict) -> dict:
             "same_sign": same_sign,
         }
 
+    required = {"Q>K>O>V"}
+    if report.get("mode") == "full-model":
+        required |= {"forget>gain>down", "router_early>late"}
+    result["missing_or_rejected_required"] = sorted(
+        name for name in required
+        if result["laws"].get(name, {}).get("status") != "CERTIFIED_LAW")
+    result["rejected_fold_orderings"] = sorted(
+        name for name in law_groups
+        if result["laws"][name]["status"] != "CERTIFIED_LAW")
+    result["passed"] = not (result["missing_or_rejected_required"] or
+                            result["rejected_fold_orderings"])
     return result
 
 
@@ -383,7 +415,7 @@ def gate_g5_unfloored_honesty(report: dict) -> dict:
     return result
 
 
-def gate_g6_blueprint_synthesis(report: dict, g4_result: dict, out_dir: str) -> dict:
+def gate_g6_blueprint_synthesis(report: dict, g4_result: dict) -> dict:
     """G6: Distill ONLY CERTIFIED_LAW s into INKLING2_SPECIALIZATION_BLUEPRINT.json."""
     result = {"gate": "G6_BLUEPRINT_SYNTHESIS", "passed": True, "blueprint": {}}
 
@@ -395,9 +427,12 @@ def gate_g6_blueprint_synthesis(report: dict, g4_result: dict, out_dir: str) -> 
     result["certified_law_count"] = len(certified_laws)
     result["certified_laws"] = list(certified_laws.keys())
 
+    if not g4_result.get("passed") or "Q>K>O>V" not in certified_laws:
+        return {**result, "passed": False, "reason": "No accepted projection ordering"}
+
     # Build blueprint from certified laws
     blueprint = {
-        "blueprint_version": "1.0.0",
+        "blueprint_version": "1.1.0",
         "source_report_sha256": report.get("output_sha256", ""),
         "certified_laws": {},
         "projection_rank_weights": {"q": 1.0, "k": 1.0, "v": 1.0, "o": 1.0, "mlp": 1.0},
@@ -415,6 +450,9 @@ def gate_g6_blueprint_synthesis(report: dict, g4_result: dict, out_dir: str) -> 
         o_mean = disc.get("o_mean", 1.0)
         v_mean = disc.get("v_mean", 1.0)
         total = q_mean + k_mean + o_mean + v_mean
+        if not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+                   for x in (q_mean, k_mean, o_mean, v_mean)):
+            return {**result, "passed": False, "reason": "Invalid projection weights"}
         if total > 0:
             blueprint["projection_rank_weights"] = {
                 "q": q_mean / total,
@@ -453,10 +491,13 @@ def gate_g6_blueprint_synthesis(report: dict, g4_result: dict, out_dir: str) -> 
         }
         early_mean = disc.get("early_mean", 1.0)
         late_mean = disc.get("late_mean", 1.0)
+        if not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+                   for x in (early_mean, late_mean)):
+            return {**result, "passed": False, "reason": "Invalid depth weights"}
         blueprint["depth_curve_weights"] = {
-            "early_layers": early_mean,
-            "late_layers": late_mean,
-            "ratio": early_mean / late_mean if late_mean > 0 else 1.0,
+            "early": early_mean / late_mean,
+            "mid": (early_mean / late_mean + 1.0) / 2,
+            "late": 1.0,
         }
 
     # Router alignment laws
@@ -469,16 +510,11 @@ def gate_g6_blueprint_synthesis(report: dict, g4_result: dict, out_dir: str) -> 
 
     result["blueprint"] = blueprint
 
-    # Write blueprint
-    blueprint_path = os.path.join(out_dir, "INKLING2_SPECIALIZATION_BLUEPRINT.json")
-    with open(blueprint_path, "w") as f:
-        json.dump(blueprint, f, indent=2, sort_keys=True, default=str)
-
     blueprint_sha = hashlib.sha256(
         json.dumps(blueprint, sort_keys=True, default=str).encode()
     ).hexdigest()
     result["blueprint_sha256"] = blueprint_sha
-    result["blueprint_path"] = blueprint_path
+    result["blueprint_path"] = "INKLING2_SPECIALIZATION_BLUEPRINT.json"
 
     return result
 
@@ -562,8 +598,8 @@ def run_auditor(report_path: str, out_dir: str, mutation_test: bool = False) -> 
 
     audit_result = {
         "auditor": "deterministic_auditor",
-        "version": "1.0.1",
-        "report_path": report_path,
+        "version": "1.1.0",
+        "report_path": os.path.basename(report_path),
         "gates": {},
         "all_gates_passed": True,
     }
@@ -589,6 +625,7 @@ def run_auditor(report_path: str, out_dir: str, mutation_test: bool = False) -> 
     # G4: Replication Gate
     g4 = gate_g4_replication(report)
     audit_result["gates"]["G4_REPLICATION_GATE"] = g4
+    audit_result["all_gates_passed"] &= g4["passed"]
 
     # G5: Unfloored Honesty
     g5 = gate_g5_unfloored_honesty(report)
@@ -598,8 +635,9 @@ def run_auditor(report_path: str, out_dir: str, mutation_test: bool = False) -> 
 
     # G6: Blueprint Synthesis (only if G1-G5 pass)
     if audit_result["all_gates_passed"]:
-        g6 = gate_g6_blueprint_synthesis(report, g4, out_dir)
+        g6 = gate_g6_blueprint_synthesis(report, g4)
         audit_result["gates"]["G6_BLUEPRINT_SYNTHESIS"] = g6
+        audit_result["all_gates_passed"] &= g6["passed"]
     else:
         audit_result["gates"]["G6_BLUEPRINT_SYNTHESIS"] = {
             "gate": "G6_BLUEPRINT_SYNTHESIS",
@@ -630,13 +668,19 @@ def run_auditor(report_path: str, out_dir: str, mutation_test: bool = False) -> 
         )
         audit_result["mutation_tests"]["non_replicating_claim"] = {
             "injected": True,
-            "caught_by_g4": overfit_count > 0,
+            "caught_by_g4": not mutated_g4["passed"] and overfit_count > 0,
             "overfit_rejected_count": overfit_count,
         }
 
-    # Compute audit SHA-256
-    audit_json = json.dumps(audit_result, sort_keys=True, default=str)
-    audit_result["audit_sha256"] = hashlib.sha256(audit_json.encode()).hexdigest()
+        audit_result["all_gates_passed"] &= all(
+            item.get("caught_by_g2", False) or item.get("caught_by_g4", False)
+            for item in audit_result["mutation_tests"].values())
+
+    if audit_result["all_gates_passed"]:
+        g6 = audit_result["gates"]["G6_BLUEPRINT_SYNTHESIS"]
+        with open(os.path.join(out_dir, g6["blueprint_path"]), "w") as f:
+            json.dump(g6["blueprint"], f, indent=2, sort_keys=True, default=str)
+    audit_result["audit_sha256"] = canonical_sha256(audit_result)
 
     return audit_result
 

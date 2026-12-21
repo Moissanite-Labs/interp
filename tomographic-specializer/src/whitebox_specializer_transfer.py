@@ -170,6 +170,15 @@ def compute_depth_weight(
     if not depth_curve:
         return 1.0
 
+    if {"early_layers", "late_layers"} & depth_curve.keys():
+        require({"early_layers", "late_layers"} <= depth_curve.keys()
+                and not ({"early", "mid", "late"} & depth_curve.keys()),
+                "Legacy depth curve must define both endpoints without mixed schemas")
+        early, late = (float(depth_curve[k]) for k in ("early_layers", "late_layers"))
+        require(math.isfinite(early) and math.isfinite(late) and early > 0 and late > 0,
+                "Invalid depth curve endpoints")
+        depth_curve = {"early": early / late, "mid": (early / late + 1.0) / 2, "late": 1.0}
+
     # Direct hit on target layer index
     w = _band_weight(depth_curve, layer_idx, num_layers)
     if w is not None:
@@ -203,7 +212,7 @@ def compute_depth_weight(
         if band_name in depth_curve:
             return float(depth_curve[band_name])
 
-    return 1.0
+    raise RuntimeError("Non-empty depth curve has no recognized weights")
 
 
 def compute_module_weight(
@@ -687,8 +696,9 @@ def run_self_test(blueprint_path: str, script_path: str) -> Dict[str, Any]:
         "num_attention_modules": len(modules),
     }
 
-    # Test with existing blueprint (empty depth_curve_weights)
-    alloc_empty = allocate_parameter_matched_ranks(modules, blueprint, r_uniform=4, num_layers=num_layers)
+    # Test a projection-only blueprint.
+    bp_empty = {**blueprint, "depth_curve_weights": {}}
+    alloc_empty = allocate_parameter_matched_ranks(modules, bp_empty, r_uniform=4, num_layers=num_layers)
     results["checks"]["alloc_empty_depth_curve"] = {
         "uniform_params": alloc_empty["uniform_params"],
         "blueprint_params": alloc_empty["blueprint_params"],
@@ -1206,9 +1216,11 @@ def evaluate_model_full(model: Any, tokenizer: Any, val_examples: List[Dict[str,
     if args.max_new_tokens > 0:
         preds = generate_test_predictions(model, tokenizer, test_examples,
                                           args.max_new_tokens, args.eval_batch_size, device)
+        scores = score_predictions(test_examples, preds)
     else:
-        preds = [""] * len(test_examples)
-    scores = score_predictions(test_examples, preds)
+        preds = None
+        scores = dict.fromkeys(("exact_match_strict", "exact_match_numeric",
+                                "per_example_correct_strict", "per_example_correct_numeric"))
     val_mean, _ = mean_std(val_nlls)
     test_mean, _ = mean_std(test_nlls)
     return {
@@ -1353,17 +1365,35 @@ def bootstrap_mean_ci(diffs: List[float], n_resample: int = BOOTSTRAP_RESAMPLES,
             float(arr.mean()))
 
 
+def holm_adjust(pvalues: List[float]) -> List[float]:
+    require(all(math.isfinite(p) and 0 <= p <= 1 for p in pvalues),
+            "Invalid p-value in Holm family")
+    adjusted = [0.0] * len(pvalues)
+    previous = 0.0
+    for rank, index in enumerate(sorted(range(len(pvalues)), key=pvalues.__getitem__)):
+        previous = min(1.0, max(previous, (len(pvalues) - rank) * pvalues[index]))
+        adjusted[index] = previous
+    return adjusted
+
+
+def adjust_paired_tests(paired: Dict[str, Any]) -> None:
+    for key in ("wilcoxon", "mcnemar_numeric_em"):
+        tests = [row[key] for row in paired.values() if row[key] is not None]
+        for test, p in zip(tests, holm_adjust([t["p_two_sided_exact"] for t in tests])):
+            test["p_holm"] = p
+
+
 def law4_verdict(paired: Dict[str, Any]) -> Tuple[str, str]:
     """Honest Law-4 verdict from paired significance & direction only."""
     iu = paired["inkling_vs_uniform"]
     ii = paired["inkling_vs_inverted"]
 
     def nll_better(t: Dict[str, Any]) -> bool:
-        return (t["wilcoxon"]["p_two_sided_exact"] < SIG_ALPHA
+        return (t["wilcoxon"]["p_holm"] <= SIG_ALPHA
                 and t["mean_nll_diff_a_minus_b"] < 0)
 
     def nll_worse(t: Dict[str, Any]) -> bool:
-        return (t["wilcoxon"]["p_two_sided_exact"] < SIG_ALPHA
+        return (t["wilcoxon"]["p_holm"] <= SIG_ALPHA
                 and t["mean_nll_diff_a_minus_b"] > 0)
 
     if nll_worse(iu) or nll_worse(ii):
@@ -1376,11 +1406,11 @@ def law4_verdict(paired: Dict[str, Any]) -> Tuple[str, str]:
         return ("PARTIAL_TRANSFER",
                 "Inkling significantly lower NLL than exactly one control arm")
     mc = iu["mcnemar_numeric_em"]
-    if mc["p_two_sided_exact"] < SIG_ALPHA and mc["b"] > mc["c"]:
+    if mc is not None and mc["p_holm"] <= SIG_ALPHA and mc["b"] > mc["c"]:
         return ("PARTIAL_TRANSFER",
                 "NLL tie but Inkling wins significantly more per-example exact matches vs Uniform")
     return ("NULL_NO_DIFFERENCE",
-            "No paired significant NLL or exact-match difference between arms")
+            "No detected transfer advantage after Holm correction in measured endpoints")
 
 
 # ---------------------------------------------------------------------------
@@ -1550,7 +1580,7 @@ def run_transfer(args: Any, model: Any = None, tokenizer: Any = None,
         for key in ("val_answer_nll", "test_answer_nll", "test_exact_match_strict",
                     "test_exact_match_numeric", "train_loss_start", "train_loss_end"):
             vals = [per_seed[str(s)][key] for s in seeds]
-            m, sd = mean_std(vals)
+            m, sd = mean_std(vals) if vals[0] is not None else (None, None)
             agg[key + "_mean"] = m
             agg[key + "_std"] = sd
         agg["val_ppl_mean"] = math.exp(min(agg["val_answer_nll_mean"], 100.0))
@@ -1566,15 +1596,15 @@ def run_transfer(args: Any, model: Any = None, tokenizer: Any = None,
     deltas: Dict[str, Any] = {}
     for arm in ARM_NAMES:
         agg = result["arms"][arm]["aggregate"]
-        d_em_s = agg["test_exact_match_strict_mean"] - base_em_strict
-        d_em_n = agg["test_exact_match_numeric_mean"] - base_em_numeric
+        d_em_s = agg["test_exact_match_strict_mean"] - base_em_strict if base_em_strict is not None else None
+        d_em_n = agg["test_exact_match_numeric_mean"] - base_em_numeric if base_em_numeric is not None else None
         d_nll = base_nll - agg["test_answer_nll_mean"]
         deltas[arm] = {
             "delta_em_strict_unfloored": d_em_s,
             "delta_em_numeric_unfloored": d_em_n,
             "delta_nll_gain_unfloored": d_nll,
-            "delta_em_strict_floored": max(0.0, d_em_s),
-            "delta_em_numeric_floored": max(0.0, d_em_n),
+            "delta_em_strict_floored": max(0.0, d_em_s) if d_em_s is not None else None,
+            "delta_em_numeric_floored": max(0.0, d_em_n) if d_em_n is not None else None,
             "delta_nll_gain_floored": max(0.0, d_nll),
         }
     result["deltas_vs_base"] = deltas
@@ -1602,10 +1632,12 @@ def run_transfer(args: Any, model: Any = None, tokenizer: Any = None,
         diffs = [x - y for x, y in zip(na, nb)]
         w = wilcoxon_signed_rank_exact(diffs)
         lo, hi, mdiff = bootstrap_mean_ci(diffs)
-        ca, cb = arm_example_correct(a), arm_example_correct(b)
-        b_disc = sum(1 for x, y in zip(ca, cb) if x == 1 and y == 0)
-        c_disc = sum(1 for x, y in zip(ca, cb) if x == 0 and y == 1)
-        mc = mcnemar_exact(b_disc, c_disc)
+        mc = None
+        if args.max_new_tokens > 0:
+            ca, cb = arm_example_correct(a), arm_example_correct(b)
+            b_disc = sum(1 for x, y in zip(ca, cb) if x == 1 and y == 0)
+            c_disc = sum(1 for x, y in zip(ca, cb) if x == 0 and y == 1)
+            mc = mcnemar_exact(b_disc, c_disc)
         diffs_base = [x - y for x, y in zip(na, base_ex_nll)]
         paired[name] = {
             "arm_a": a,
@@ -1618,16 +1650,17 @@ def run_transfer(args: Any, model: Any = None, tokenizer: Any = None,
             "mcnemar_numeric_em": mc,
             "arm_a_vs_base_wilcoxon": wilcoxon_signed_rank_exact(diffs_base),
         }
+    adjust_paired_tests(paired)
     result["paired_tests"] = paired
 
     verdict, verdict_reason = law4_verdict(paired)
     result["verdict"] = verdict
     result["verdict_reason"] = verdict_reason
     result["verdict_rule"] = (
-        "FALSIFIED_REVERSED if Inkling significantly worse (Wilcoxon p<0.05, higher NLL) "
+        "FALSIFIED_REVERSED if Inkling significantly worse (Holm-adjusted Wilcoxon p<=0.05, higher NLL) "
         "than Uniform or Inverted; PASS_TRANSFER if significantly better than Uniform and not "
         "worse than Inverted; PARTIAL_TRANSFER if better than exactly one control or wins "
-        "McNemar EM vs Uniform on an NLL tie; else NULL_NO_DIFFERENCE."
+        "Holm-adjusted McNemar EM vs Uniform when measured and no NLL difference detected; else NULL_NO_DIFFERENCE."
     )
 
     # ---- Flush-before-teardown & CUDA memory verification ----
@@ -1660,6 +1693,11 @@ def run_transfer(args: Any, model: Any = None, tokenizer: Any = None,
 
 def render_findings_md(result: Dict[str, Any]) -> str:
     """FINDINGS_DIR2_TRANSFER.md, <= 35 lines."""
+    signed = "+.4f"
+
+    def metric(value: Any, spec: str = ".4f") -> str:
+        return "not measured" if value is None else format(value, spec)
+
     L: List[str] = []
     L.append("# FINDINGS_DIR2_TRANSFER.md")
     L.append("")
@@ -1683,34 +1721,36 @@ def render_findings_md(result: Dict[str, Any]) -> str:
     L.append("|---|---|---|---|---|---|---|")
     b = result["ZeroShot_Base"]
     L.append(f"| ZeroShot_Base | 0 | 0 | {b['test_answer_nll']:.4f} | {b['test_ppl']:.2f} | "
-             f"{b['test_exact_match_strict']:.4f} | {b['test_exact_match_numeric']:.4f} |")
+             f"{metric(b['test_exact_match_strict'])} | {metric(b['test_exact_match_numeric'])} |")
     for arm in ARM_NAMES:
         a = result["arms"][arm]
         agg = a["aggregate"]
         planned = result["alloc"]["planned_params"][arm]
         actuals = sorted({v["trainable_params_actual"] for v in a["per_seed"].values()})
         L.append(f"| {arm} | {planned} | {actuals} | {agg['test_answer_nll_mean']:.4f} | "
-                 f"{agg['test_ppl_mean']:.2f} | {agg['test_exact_match_strict_mean']:.4f} | "
-                 f"{agg['test_exact_match_numeric_mean']:.4f} |")
+                 f"{agg['test_ppl_mean']:.2f} | {metric(agg['test_exact_match_strict_mean'])} | "
+                 f"{metric(agg['test_exact_match_numeric_mean'])} |")
     L.append("")
     L.append("## Deltas vs base (unfloored / floored)")
     L.append("| Arm | dEM strict | dEM numeric | dNLL gain | floored dEM num | floored dNLL |")
     L.append("|---|---|---|---|---|---|")
     for arm in ARM_NAMES:
         d = result["deltas_vs_base"][arm]
-        L.append(f"| {arm} | {d['delta_em_strict_unfloored']:+.4f} | "
-                 f"{d['delta_em_numeric_unfloored']:+.4f} | {d['delta_nll_gain_unfloored']:+.4f} | "
-                 f"{d['delta_em_numeric_floored']:.4f} | {d['delta_nll_gain_floored']:.4f} |")
+        L.append(f"| {arm} | {metric(d['delta_em_strict_unfloored'], signed)} | "
+                 f"{metric(d['delta_em_numeric_unfloored'], signed)} | {d['delta_nll_gain_unfloored']:+.4f} | "
+                 f"{metric(d['delta_em_numeric_floored'])} | {d['delta_nll_gain_floored']:.4f} |")
     L.append("")
     L.append("## Paired tests (per-example, seed-averaged)")
-    L.append("| Comparison | mean dNLL (a-b) | Wilcoxon p | Boot CI95 | McNemar b/c | McNemar p |")
+    L.append("| Comparison | mean dNLL (a-b) | Wilcoxon p (raw / Holm) | Boot CI95 (unadjusted) | McNemar b/c | McNemar p (raw / Holm) |")
     L.append("|---|---|---|---|---|---|")
     for name, t in result["paired_tests"].items():
         ci = t["bootstrap_ci95_mean_diff"]
         mc = t["mcnemar_numeric_em"]
+        mc_counts = f"{mc['b']}/{mc['c']}" if mc is not None else "not measured"
+        mc_p = f"{mc['p_two_sided_exact']:.4g} / {mc['p_holm']:.4g}" if mc is not None else "not measured"
         L.append(f"| {name} | {t['mean_nll_diff_a_minus_b']:+.4f} | "
-                 f"{t['wilcoxon']['p_two_sided_exact']:.4g} | [{ci[0]:+.4f}, {ci[1]:+.4f}] | "
-                 f"{mc['b']}/{mc['c']} | {mc['p_two_sided_exact']:.4g} |")
+                 f"{t['wilcoxon']['p_two_sided_exact']:.4g} / {t['wilcoxon']['p_holm']:.4g} | [{ci[0]:+.4f}, {ci[1]:+.4f}] | "
+                 f"{mc_counts} | {mc_p} |")
     L.append("")
     L.append(f"## Verdict: **{result['verdict']}**")
     L.append(f"- {result['verdict_reason']}")

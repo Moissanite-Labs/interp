@@ -633,9 +633,21 @@ def _scan_nvfp4_layer(base: SafeTensorFile, post: SafeTensorFile, layer: int) ->
             "w2_scale_changed_rate": scale_changed_2,
             "w2_scale_rel_l2": scale_rel_l2_2,
             "combined_shift": nibble_flip_rate_13 + nibble_flip_rate_2,
+            "shift_metric": "nibble_flip_rate",
         })
 
     return per_expert
+
+
+def apply_block_scales(weights: np.ndarray, scales: np.ndarray) -> np.ndarray:
+    """Expand exactly one complete row of scales; never truncate weights."""
+    require(weights.ndim >= 1 and scales.ndim == weights.ndim
+            and scales.shape[:-1] == weights.shape[:-1],
+            "MXFP8 scale rows do not match weight rows")
+    width, blocks = weights.shape[-1], scales.shape[-1]
+    require(width > 0 and blocks > 0 and width % blocks == 0,
+            "MXFP8 scales must cover all weight columns")
+    return weights * np.repeat(scales, width // blocks, axis=-1)
 
 
 def _scan_mxfp8_layer(base: SafeTensorFile, post: SafeTensorFile, layer: int) -> list[dict]:
@@ -664,18 +676,8 @@ def _scan_mxfp8_layer(base: SafeTensorFile, post: SafeTensorFile, layer: int) ->
         s13_b = e8m0_to_float32(w13_scale_base[e])
         s13_p = e8m0_to_float32(w13_scale_post[e])
 
-        # Determine block size from shape ratio
-        n_scale_cols = s13_b.shape[-1]
-        n_weight_cols = b13_f32.shape[-1]
-        block_size = n_weight_cols // n_scale_cols if n_scale_cols > 0 else 32
-
-        s13_b_full = np.repeat(s13_b, block_size, axis=-1)
-        s13_p_full = np.repeat(s13_p, block_size, axis=-1)
-
-        # Trim to match
-        min_cols = min(s13_b_full.shape[-1], b13_f32.shape[-1])
-        b13_deq = b13_f32[..., :min_cols] * s13_b_full[..., :min_cols]
-        p13_deq = p13_f32[..., :min_cols] * s13_p_full[..., :min_cols]
+        b13_deq = apply_block_scales(b13_f32, s13_b)
+        p13_deq = apply_block_scales(p13_f32, s13_p)
 
         diff13 = p13_deq - b13_deq
         norm_b13 = np.linalg.norm(b13_deq)
@@ -695,15 +697,8 @@ def _scan_mxfp8_layer(base: SafeTensorFile, post: SafeTensorFile, layer: int) ->
         s2_b = e8m0_to_float32(w2_scale_base[e])
         s2_p = e8m0_to_float32(w2_scale_post[e])
 
-        n_scale_cols2 = s2_b.shape[-1]
-        n_weight_cols2 = b2_f32.shape[-1]
-        block_size2 = n_weight_cols2 // n_scale_cols2 if n_scale_cols2 > 0 else 32
-
-        s2_b_full = np.repeat(s2_b, block_size2, axis=-1)
-        s2_p_full = np.repeat(s2_p, block_size2, axis=-1)
-        min_cols2 = min(s2_b_full.shape[-1], b2_f32.shape[-1])
-        b2_deq = b2_f32[..., :min_cols2] * s2_b_full[..., :min_cols2]
-        p2_deq = p2_f32[..., :min_cols2] * s2_p_full[..., :min_cols2]
+        b2_deq = apply_block_scales(b2_f32, s2_b)
+        p2_deq = apply_block_scales(p2_f32, s2_p)
 
         diff2 = p2_deq - b2_deq
         norm_b2 = np.linalg.norm(b2_deq)
@@ -726,6 +721,7 @@ def _scan_mxfp8_layer(base: SafeTensorFile, post: SafeTensorFile, layer: int) ->
             "w2_cos_sim": cos_sim_2,
             "w2_e8m0_scale_changed_rate": scale_changed_2,
             "combined_shift": rel_frob_13 + rel_frob_2,
+            "shift_metric": "dequantized_rel_frob",
         })
 
     return per_expert
@@ -762,6 +758,7 @@ def _scan_f32_expert_layer(base: SafeTensorFile, post: SafeTensorFile, layer: in
             "w13_rel_frob": rel_frob_13,
             "w2_rel_frob": rel_frob_2,
             "combined_shift": rel_frob_13 + rel_frob_2,
+            "shift_metric": "dequantized_rel_frob",
         })
 
     return per_expert
@@ -788,13 +785,14 @@ def _scan_router_alignment(
     disc_mask = np.array([expert_fold(e) == "discovery" for e in range(n)])
     val_mask = ~disc_mask
 
-    result = {"layer": layer, "fold": layer_fold(layer)}
+    result = {"layer": layer, "fold": layer_fold(layer),
+              "expert_metric": expert_metrics[0]["shift_metric"]}
 
     for fold_name, mask in [("discovery", disc_mask), ("validation", val_mask)]:
         x = expert_shifts[mask]
         y = router_shifts[mask]
         if len(x) >= 3:
-            rho, p = spearman_permutation_p(x, y)
+            rho, p = spearman_permutation_p(x, y, seed=SEED + 2 * layer + (fold_name == "validation"))
             result[f"spearman_rho_{fold_name}"] = rho
             result[f"permutation_p_{fold_name}"] = p
         else:
@@ -888,7 +886,7 @@ def scan_vocabulary_xray(
                     "median_rel_frob": float(np.median(rel_frob_per_row[mask])),
                 }
 
-        even_mask = np.arange(n_tokens) % 2 == 0
+        even_mask = np.array([token_fold(i) == "discovery" for i in range(n_tokens)])
         odd_mask = ~even_mask
 
         class_groups_disc = []
@@ -923,6 +921,8 @@ def scan_vocabulary_xray(
 
         xray[key] = {
             "n_tokens": int(n_tokens),
+            "fold_token_counts": {"discovery": int(even_mask.sum()),
+                                  "validation": int(odd_mask.sum())},
             "top50_indices": [int(i) for i in top50_idx],
             "top50_rel_frob": [float(v) for v in rel_frob_per_row[top50_idx]],
             "bottom50_indices": [int(i) for i in bot50_idx],
@@ -1597,7 +1597,7 @@ def run_self_test(out_dir: str) -> dict:
 
     report = {
         "engine": "tomographic_specializer_engine",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "seed": SEED,
         "mode": "self-test",
         "splits": {
@@ -1623,6 +1623,18 @@ def run_self_test(out_dir: str) -> dict:
         scan_vision_audit(base, post, report)
         scan_llm_core(base, post, report)
         scan_hadamard_tail(base, post, report)
+
+    require(report["tensor_name_match"] and report["tensor_count"]["base"] > 0,
+            "Synthetic checkpoints must contain the same tensors")
+    laws = report["scan4_llm_core"]["laws"]
+    for fold in ("discovery", "validation"):
+        require(laws.get(f"Q>K>O>V_{fold}", {}).get("holds") is True,
+                f"Synthetic attention ordering missing in {fold}")
+    xray = report["scan2_vocabulary_xray"]["embed_tokens"]
+    require(xray["fold_token_counts"] == {"discovery": (xray["n_tokens"] + 1) // 2,
+                                         "validation": xray["n_tokens"] // 2},
+            "Synthetic token folds are incomplete")
+    require(xray["top50_indices"][0] == 42, "Synthetic embedding delta not detected")
 
     report_json = json.dumps(report, sort_keys=True, default=str)
     report["output_sha256"] = hashlib.sha256(report_json.encode()).hexdigest()
@@ -1655,7 +1667,7 @@ def main() -> int:
 
         report = {
             "engine": "tomographic_specializer_engine",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "seed": SEED,
             "mode": "full-model",
             "splits": {
