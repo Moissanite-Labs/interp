@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Build the on-site reader for the Value-brake / bit-allocation paper.
+"""Build the on-site readers for the papers whose Markdown lives in papers/.
 
-Converts ``papers/value-brake-bit-allocation/paper.md`` (the source the PDF is
-typeset from) into ``docs/paper/value-brake-bit-allocation/index.html`` using
-``scripts/value_brake_page_template.html``. The Markdown dialect, citation
+For each paper in ``PAPERS``, converts ``papers/<slug>/paper.md`` (the source
+the PDF is typeset from) into ``docs/paper/<slug>/index.html`` using
+``scripts/paper_reader_template.html``. The Markdown dialect, citation
 resolution and inline rules follow the PDF build exactly, so the reader and the
 PDF carry the same text, numbering and references. Math is left in ``$...$`` /
 ``$$...$$`` delimiters for KaTeX 0.16.22 auto-render in the browser.
 
 Usage:
-    python3 -I -B scripts/build_value_brake_reader.py [--check]
+    python3 -I -B scripts/build_paper_reader.py [--paper SLUG] [--check]
 
-``--check`` rebuilds in memory and exits non-zero if the committed reader
-differs. Pure Python stdlib; no network.
+Without ``--paper`` every reader is built. ``--check`` rebuilds in memory and
+exits non-zero if a committed reader differs. Pure Python stdlib; no network.
 """
 
 from __future__ import annotations
@@ -26,15 +26,45 @@ import re
 import sys
 
 REPO = Path(__file__).resolve().parent.parent
-SRC = REPO / "papers" / "value-brake-bit-allocation"
-OUT = REPO / "docs" / "paper" / "value-brake-bit-allocation"
-TEMPLATE = REPO / "scripts" / "value_brake_page_template.html"
+TEMPLATE = REPO / "scripts" / "paper_reader_template.html"
 SITE = "https://moissanite-labs.github.io/interp/"
-PAGE_PATH = "paper/value-brake-bit-allocation/"
-ALPHAXIV = "https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25"
-SOURCE_URL = "https://github.com/Moissanite-Labs/interp/tree/main/papers/value-brake-bit-allocation"
-PDF_NAME = "value-brake-bit-allocation-qwen25.pdf"
-DATE = "December 2026"
+
+ARROW = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>')
+
+
+def ext_button(href: str, label: str) -> str:
+    return '<a class="btn" href="%s" rel="noopener">\n        %s\n        %s\n      </a>' % (href, ARROW, label)
+
+
+# One entry per paper. "links" are the extra header buttons after Download PDF;
+# "status" is an optional muted label (no link) shown after them.
+PAPERS = {
+    "every-denoiser-scan-cycle": {
+        "pdf": "every-denoiser-scan-cycle.pdf",
+        "kicker": "Preprint v1",
+        "links": [("https://github.com/Moissanite-Labs/diffusion", "Diffusion repository")],
+        "status": "alphaXiv: v2 pending",
+    },
+    "value-brake-bit-allocation": {
+        "pdf": "value-brake-bit-allocation-qwen25.pdf",
+        "kicker": "Version 3",
+        "links": [("https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25", "Read on alphaXiv")],
+        "status": "",
+    },
+}
+
+# set per paper by configure()
+SRC = OUT = REPO
+CONF: dict = {}
+SLUG = ""
+
+
+def configure(slug: str) -> None:
+    global SRC, OUT, CONF, SLUG
+    SLUG, CONF = slug, PAPERS[slug]
+    SRC = REPO / "papers" / slug
+    OUT = REPO / "docs" / "paper" / slug
 
 
 class BuildError(RuntimeError):
@@ -378,15 +408,21 @@ def build() -> str:
     unused = fields.pop("_UNUSED")
     if unused:
         sys.stderr.write("note: references listed but not cited in the text: %s\n" % unused)
-    pdf = (OUT / PDF_NAME).read_bytes()
+    pdf_name = CONF["pdf"]
+    pdf = (OUT / pdf_name).read_bytes()
     need(pdf.startswith(b"%PDF-"), "PDF framing")
     src_hash = hashlib.sha256(md.encode("utf-8")).hexdigest()
+    links = [ext_button(href, label) for href, label in CONF["links"]]
+    if CONF["status"]:
+        links.append('<span class="pstatus">%s</span>' % html.escape(CONF["status"]))
     fields.update(
         SITE=SITE,
-        PAGE_URL=SITE + PAGE_PATH,
-        ALPHAXIV=ALPHAXIV,
-        SOURCE_URL=SOURCE_URL,
-        PDF_NAME=PDF_NAME,
+        PAGE_URL=SITE + "paper/%s/" % SLUG,
+        SOURCE_DIR="papers/" + SLUG,
+        SOURCE_URL="https://github.com/Moissanite-Labs/interp/tree/main/papers/" + SLUG,
+        KICKER=html.escape(CONF["kicker"]),
+        LINKS="\n      ".join(links),
+        PDF_NAME=pdf_name,
         PDF_SIZE="%.1f MB" % (len(pdf) / 1e6) if len(pdf) >= 1e6 else "%d KB" % round(len(pdf) / 1e3),
         PAGES=str(pdf_pages(pdf)),
         PDF_SHA="sha256 " + hashlib.sha256(pdf).hexdigest()[:12],
@@ -402,20 +438,25 @@ def build() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="fail if the committed reader is stale")
+    ap.add_argument("--paper", choices=sorted(PAPERS), help="build one paper (default: all)")
+    ap.add_argument("--check", action="store_true", help="fail if a committed reader is stale")
     args = ap.parse_args()
-    page = build()
-    target = OUT / "index.html"
-    if args.check:
-        current = target.read_text(encoding="utf-8") if target.is_file() else ""
-        if current != page:
-            sys.stderr.write("error: %s is stale; rerun scripts/build_value_brake_reader.py\n" % target.relative_to(REPO))
-            return 1
-        sys.stdout.write("ok: %s is current\n" % target.relative_to(REPO))
-        return 0
-    target.write_text(page, encoding="utf-8", newline="\n")
-    sys.stdout.write("wrote %s (%d bytes)\n" % (target.relative_to(REPO), len(page.encode("utf-8"))))
-    return 0
+    rc = 0
+    for slug in [args.paper] if args.paper else list(PAPERS):
+        configure(slug)
+        page = build()
+        target = OUT / "index.html"
+        if args.check:
+            current = target.read_text(encoding="utf-8") if target.is_file() else ""
+            if current != page:
+                sys.stderr.write("error: %s is stale; rerun scripts/build_paper_reader.py\n" % target.relative_to(REPO))
+                rc = 1
+            else:
+                sys.stdout.write("ok: %s is current\n" % target.relative_to(REPO))
+            continue
+        target.write_text(page, encoding="utf-8", newline="\n")
+        sys.stdout.write("wrote %s (%d bytes)\n" % (target.relative_to(REPO), len(page.encode("utf-8"))))
+    return rc
 
 
 if __name__ == "__main__":

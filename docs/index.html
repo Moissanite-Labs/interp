@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transverse Interp</title>
 <meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a full-bleed live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Ink-dark editorial scientific style with serif display type, like a research lab landing page or interactive paper.">
-<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, two papers, and every falsified hypothesis kept on the record.">
+<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, three papers, and every falsified hypothesis kept on the record.">
 <link rel="canonical" href="https://moissanite-labs.github.io/interp/">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -171,6 +171,9 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 .allp>a:hover{color:var(--ink)}
 .allp-n a{color:var(--mute)}
 .allp-n a:hover{color:var(--ink)}
+.paper .eyebrow{flex-wrap:wrap;row-gap:8px}
+.ptag{padding:3px 9px;border:1px solid rgba(148,205,255,.35);border-radius:999px;color:var(--sky);letter-spacing:.1em}
+.pstatus{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .cover{display:block;justify-self:center;width:min(100%,330px);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(148,205,255,.22);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
 .cover img{display:block;width:100%;height:auto}
 .cover:hover,.cover:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 46px 90px -20px rgba(0,0,0,.7),0 0 0 1px var(--sky)}
@@ -414,18 +417,20 @@ footer p{margin:0}
 <section class="band paper-band" id="paper" aria-labelledby="paH">
   <div class="wrap paper">
     <div>
-      <p class="eyebrow"><b>New paper</b>December 2026 · 22 pages</p>
-      <h2 id="paH"><a class="ptitle" href="paper/value-brake-bit-allocation/">When a Value Brake Fails to Predict Bit Allocation in Qwen2.5</a></h2>
+      <p class="eyebrow"><b>New paper</b><span class="ptag">Preprint v1</span>December 2026 · 15 pages</p>
+      <h2 id="paH"><a class="ptitle" href="paper/every-denoiser-scan-cycle/">Every Denoiser Is a Scan Cycle</a></h2>
+      <p class="psub">Synchronous Control, Fluid Relaminarisation and Bare-Metal Diffusion</p>
       <p class="byl"><b>Ahraz Arifuddin</b> · Moissanite Labs</p>
-      <p class="body">Live interventions on the late feed-forward blocks of Qwen2.5-1.5B Base and Instruct work: restoring the final-layer Value pathway returns 33 and 27 lost target wins to the source answer. The precision prescription built on them does not, because uniform allocation gives the lowest held-out prose KL at equal bit budget. The final RMSNorm explains why. Its Jacobian is a rank-1 Woodbury–Tikhonov resolvent that almost erases radial weight error, so clipping aimed at the tangential error (TANG_KRON) lowers 2-bit KL by 5.58% and 5.71% against diagonal activation weighting and keeps the FP32 arithmetic totals.</p>
+      <p class="body">Diffusion and flow matching samplers repeat one update loop many times, yet nothing fixes the order in which a step reads, changes and commits its state. This paper borrows the scan cycle of programmable logic controllers: six fixed stages that read one snapshot and commit every write together. Swapping two operations changed the output for 210 of 435 tested pairs. A C++20 engine passed 100 of 100 gates with bit-exact Python parity, and small networks trained from scratch on synthetic tasks passed 6 of 7 preregistered gates. The failed gate, extra churn in committed tokens, is reported beside the passes.</p>
       <div class="cta">
-        <a class="btn primary" href="paper/value-brake-bit-allocation/">Read on site</a>
-        <a class="btn" href="paper/value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
-        <a class="btn" href="https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25" rel="noopener">Read on alphaXiv<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a class="btn primary" href="paper/every-denoiser-scan-cycle/">Read on site</a>
+        <a class="btn" href="paper/every-denoiser-scan-cycle/every-denoiser-scan-cycle.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+        <a class="btn" href="https://github.com/Moissanite-Labs/diffusion" rel="noopener">Diffusion repository<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        <span class="pstatus">alphaXiv: v2 pending</span>
       </div>
-      <p class="allp"><a href="paper/">All papers<span aria-hidden="true"> →</span></a><span class="allp-n">including <a href="paper/sleep-consolidation-resolvent/">Sleep-Derived Consolidation Operators for Neural Networks</a></span></p>
+      <p class="allp"><a href="paper/">All papers<span aria-hidden="true"> →</span></a><span class="allp-n">including <a href="paper/value-brake-bit-allocation/">The Radial Blind Spot in RMSNorm Transformers</a> and <a href="paper/sleep-consolidation-resolvent/">Sleep-Derived Consolidation Operators for Neural Networks</a></span></p>
     </div>
-    <a class="cover" href="paper/value-brake-bit-allocation/" aria-label="Read When a Value Brake Fails to Predict Bit Allocation in Qwen2.5 on this site"><img src="paper/value-brake-bit-allocation/cover.jpg" width="720" height="932" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
+    <a class="cover" href="paper/every-denoiser-scan-cycle/" aria-label="Read Every Denoiser Is a Scan Cycle on this site"><img src="paper/every-denoiser-scan-cycle/cover.jpg" width="720" height="932" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
   </div>
 </section>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Interpretability Papers · Transverse Interp</title>
-<meta name="description" content="Two interpretability papers from Moissanite Labs: a Value brake that fails to predict bit allocation in Qwen2.5, and sleep-derived consolidation operators ending in Woodbury–Tikhonov spectral filtering.">
+<meta name="description" content="Three papers from Moissanite Labs: diffusion sampling as a synchronous scan cycle, the radial blind spot of RMSNorm Transformers, and sleep-derived consolidation operators ending in Woodbury–Tikhonov spectral filtering.">
 <link rel="canonical" href="https://moissanite-labs.github.io/interp/paper/">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Transverse Interp">
 <meta property="og:title" content="Interpretability Papers · Transverse Interp">
-<meta property="og:description" content="Two interpretability papers from Moissanite Labs, each readable on the site, as a PDF and on alphaXiv.">
+<meta property="og:description" content="Three papers from Moissanite Labs, each readable on the site and as a PDF.">
 <meta property="og:url" content="https://moissanite-labs.github.io/interp/paper/">
-<meta property="og:image" content="https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/og.jpg">
+<meta property="og:image" content="https://moissanite-labs.github.io/interp/paper/every-denoiser-scan-cycle/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Title card for the paper When a Value Brake Fails to Predict Bit Allocation in Qwen2.5, by Ahraz Arifuddin, over a field of streamlines on a deep blue ground.">
+<meta property="og:image:alt" content="Title card for the paper Every Denoiser Is a Scan Cycle, by Ahraz Arifuddin, over a field of streamlines on a deep blue ground.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Interpretability Papers · Transverse Interp">
-<meta name="twitter:description" content="Two interpretability papers from Moissanite Labs, each readable on the site, as a PDF and on alphaXiv.">
-<meta name="twitter:image" content="https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/og.jpg">
+<meta name="twitter:description" content="Three papers from Moissanite Labs, each readable on the site and as a PDF.">
+<meta name="twitter:image" content="https://moissanite-labs.github.io/interp/paper/every-denoiser-scan-cycle/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -92,6 +92,9 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#0a0f1a;font-weight:600}
 .btn.primary:hover{background:#fff;border-color:#fff;color:#0a0f1a}
 .btn svg{flex:none}
+.paper .eyebrow{row-gap:8px}
+.ptag{padding:3px 9px;border:1px solid rgba(148,205,255,.35);border-radius:999px;color:var(--sky);letter-spacing:.1em}
+.pstatus{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .cover{display:block;justify-self:center;width:min(100%,320px);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(148,205,255,.22);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
 .paper.companion .cover{transform:rotate(-2deg)}
 .cover img{display:block;width:100%;height:auto}
@@ -127,27 +130,45 @@ footer p{margin:0}
 <section class="intro" aria-labelledby="title">
   <div class="wrap">
     <p class="crumbs"><a href="../">Home</a><span>/</span>Papers</p>
-    <p class="eyebrow"><b>Moissanite Labs</b>Two papers · December 2026</p>
+    <p class="eyebrow"><b>Moissanite Labs</b>Three papers · December 2026</p>
     <h1 id="title">Interpretability <em>Papers</em></h1>
-    <p class="lede">One paper finds that a live intervention on Qwen2.5 works while the precision prescription built on it does not; the other takes the biology out of sleep and keeps the matrix operators that remain.</p>
+    <p class="lede">The newest paper gives diffusion samplers the fixed read, compute and commit order of an industrial controller. The second traces a failed bit-allocation rule to the radial blind spot of the final RMSNorm. The third takes the biology out of sleep and keeps the matrix operators that remain.</p>
   </div>
 </section>
 
 <div class="wrap list">
 
-  <article class="paper" id="value-brake-bit-allocation" aria-labelledby="p1">
+  <article class="paper" id="every-denoiser-scan-cycle" aria-labelledby="p3">
     <div>
-      <p class="eyebrow"><b>Latest</b>December 2026 · 22 pages</p>
-      <h2 id="p1"><a href="value-brake-bit-allocation/">When a Value Brake Fails to Predict Bit Allocation in Qwen2.5</a></h2>
+      <p class="eyebrow"><b>Featured</b><span class="ptag">Preprint v1</span>December 2026 · 15 pages</p>
+      <h2 id="p3"><a href="every-denoiser-scan-cycle/">Every Denoiser Is a Scan Cycle</a></h2>
+      <p class="psub">Synchronous Control, Fluid Relaminarisation and Bare-Metal Diffusion</p>
       <p class="byl"><b>Ahraz Arifuddin</b> · Moissanite Labs</p>
-      <p class="body">Live interventions on the late feed-forward blocks of Qwen2.5-1.5B Base and Instruct work: across 150 directed steering swaps, restoring the final-layer Value pathway returns 33 (Base) and 27 (Instruct) lost target wins to the source answer. The precision prescription built on them fails at equal bit budget, where uniform allocation gives the lowest held-out prose KL and the proposed protection schedule loses to its own inverse. Version 2 traces the failure to the final readout. The RMSNorm Jacobian is a rank-1 Woodbury–Tikhonov resolvent whose radial direction vanishes as epsilon tends to zero, so 2-bit weight error matters almost only in its tangential part. Clipping that couples activation second moments with Fisher-RMSNorm row weights (TANG_KRON) lowers 2-bit final down-projection KL by 5.58% and 5.71% against diagonal activation weighting, beats three shuffled controls and recovers the FP32 arithmetic totals. The fixed-readout interval result transfers to modded-nanogpt under explicit assumptions.</p>
+      <p class="body">Diffusion and flow matching samplers repeat one update loop many times, yet nothing fixes the order in which a step reads, changes and commits its state. This paper borrows the scan cycle of programmable logic controllers: six fixed stages that read one snapshot and commit every write together. Swapping two operations changed the output for 210 of 435 tested pairs. Four operators borrowed from fluid flow damp the update, and one of them is the dual of the radial blind spot in the paper below. A C++20 engine passed 100 of 100 gates with bit-exact Python parity, and small networks trained from scratch on synthetic tasks passed 6 of 7 preregistered gates. The failed gate, extra churn in committed tokens, is reported beside the passes.</p>
+      <div class="cta">
+        <a class="btn primary" href="every-denoiser-scan-cycle/">Read on site</a>
+        <a class="btn" href="every-denoiser-scan-cycle/every-denoiser-scan-cycle.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+        <a class="btn" href="https://github.com/Moissanite-Labs/diffusion" rel="noopener">Diffusion repository<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        <span class="pstatus">alphaXiv: v2 pending</span>
+      </div>
+    </div>
+    <a class="cover" href="every-denoiser-scan-cycle/" aria-label="Read Every Denoiser Is a Scan Cycle on this site"><img src="every-denoiser-scan-cycle/cover.jpg" width="720" height="932" alt="First page of the paper, showing its title, author and abstract."></a>
+  </article>
+
+  <article class="paper companion" id="value-brake-bit-allocation" aria-labelledby="p1">
+    <div>
+      <p class="eyebrow"><b>Version 3</b>December 2026 · 24 pages</p>
+      <h2 id="p1"><a href="value-brake-bit-allocation/">The Radial Blind Spot in RMSNorm Transformers</a></h2>
+      <p class="psub">From Value Brakes to Bit Allocation</p>
+      <p class="byl"><b>Ahraz Arifuddin</b> · Moissanite Labs</p>
+      <p class="body">Allocating bits by steering sensitivity gave higher quantisation loss than uniform precision on Qwen2.5-1.5B Base and Instruct, even though restoring the live final-layer Value reversed 33 and 27 steering wins out of 150 directed swaps. Version 3 finds the cause in the final RMSNorm, which suppresses changes in a vector's length far more than changes in its direction. A 2-bit clipping rule built on that geometry (TANG_KRON) cut KL divergence by 5.58% and 5.71% against a diagonal activation baseline. A proof shows that each token's winning set along a fixed final-Value interpolation is an interval, and 345 exact rational tests check the algebra.</p>
       <div class="cta">
         <a class="btn primary" href="value-brake-bit-allocation/">Read on site</a>
         <a class="btn" href="value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
         <a class="btn" href="https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25" rel="noopener">Read on alphaXiv<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
     </div>
-    <a class="cover" href="value-brake-bit-allocation/" aria-label="Read When a Value Brake Fails to Predict Bit Allocation in Qwen2.5 on this site"><img src="value-brake-bit-allocation/cover.jpg" width="720" height="932" alt="First page of the paper, showing its title, author and abstract."></a>
+    <a class="cover" href="value-brake-bit-allocation/" aria-label="Read The Radial Blind Spot in RMSNorm Transformers on this site"><img src="value-brake-bit-allocation/cover.jpg" width="720" height="932" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
   </article>
 
   <article class="paper companion" id="sleep-consolidation-resolvent" aria-labelledby="p2">
@@ -176,5 +197,13 @@ footer p{margin:0}
   </div>
 </footer>
 
+<script>
+/* This address used to be the reader of the sleep-consolidation paper. Old links to its sections
+   (paper/#sec-...) carry a fragment this index does not have, so send them to that reader. */
+(function () {
+  var id = decodeURIComponent(location.hash.slice(1));
+  if (id && !document.getElementById(id)) location.replace('sleep-consolidation-resolvent/' + location.hash);
+})();
+</script>
 </body>
 </html>

@@ -1,40 +1,36 @@
-# When a Value Brake Fails to Predict Bit Allocation in Qwen2.5
+# The Radial Blind Spot in RMSNorm Transformers: From Value Brakes to Bit Allocation
 
 **Ahraz Arifuddin** · Moissanite Labs · December 2026
 
-*Version 2. Includes the exact readout geometry, the coupled clipping experiment and the transfer to modded-nanogpt.*
+*Version 3.*
 
 ## Abstract
 
-Can a live activation intervention tell us where to allocate precision? On Qwen2.5-1.5B Base (B) and Instruct (I), restoring final-layer Value returns 33 and 27 lost target wins to the source answer across 150 directed swaps per checkpoint. An exact theorem gives interval-valued token winner sets along a fixed final-Value interpolation. Uniform allocation nevertheless gives the lowest held-out prose KL at equal 3- and 4-bit budgets, and the proposed protection schedule loses to its inverse. The resolution lies in the readout geometry. The final RMSNorm Jacobian is a rank-1 Woodbury–Tikhonov resolvent whose radial direction vanishes as epsilon tends to zero, while the softmax Fisher retains Hellinger curvature 1/4. At finite epsilon, the predicted squared radial suppression is about 3.01e-16 (B) and 3.83e-16 (I). The measured radial-to-tangential KL ratios, 9.22e-15 and -1.85e-14, lie at the float64 noise floor. Exact obstructions show that a diagonal-input proxy can reverse risk rankings and that minimising weight MSE gives no general KL ordering. Coupling full within-block activation second moments with Fisher-RMSNorm row weights (TANG_KRON) gives 2-bit final down-projection KL of 0.116443 and 0.118210, reductions of 5.58% and 5.71% against ACT_DIAG and factors of 5.30 and 5.38 against round-to-nearest. All three shuffled-second-moment controls lose on each model, and arithmetic recovers the FP32 totals of 140/142 and 141/142 with no custom loader. The fixed-readout interval structure transfers to modded-nanogpt under explicit assumptions. The exact geometry is supported by 345 rational checks, and the clipping measurements cover one tensor on CPU, 766 held-out prose positions and 142 arithmetic prompts.
+Allocating bits by steering sensitivity gave higher quantisation loss than uniform precision on two Transformer checkpoints. Final RMSNorm suppresses length changes more than direction changes, guiding a 2-bit clipping rule that cut KL divergence by 5.58% and 5.71% against a diagonal activation baseline. On Qwen2.5-1.5B Base and Instruct, restoring live final-layer Value reversed 33 and 27 steering wins across 150 directed swaps per checkpoint. Uniform Gate and Value precision gave the lowest prose KL among tested allocations at both 3 and 4 bits per weight. For clipping, TANG_KRON combines within-block activation second moments with row weights derived from RMSNorm and the softmax Fisher. In a CPU simulation on the final down projection alone, held-out KL was 0.116443 and 0.118210 over 766 prose positions. Round-to-nearest incurred 5.30 and 5.38 times as much KL. Arithmetic totals matched FP32 at 140/142 and 141/142. For interpretability, we prove that each token's winning set is an interval, possibly empty, along a fixed final-Value interpolation. The proof also covers affine residual paths in modded-nanogpt with a fixed readout. A separate suite checks the algebra with 345 exact rational tests. Training gains and packed inference costs remain unmeasured.
 
 ## 1. Introduction
 
-A freeze of a live activation and a perturbation of the weights that produce it answer different questions. We map late SwiGLU interventions in two Qwen2.5 checkpoints, then quantise those blocks at equal bit budgets. The final Value pathway opposes the injected steering signal, but protecting branches according to that intervention gives worse held-out KL than uniform allocation.
+If freezing a branch changes which word a Transformer predicts, should that branch get more bits? In the last SwiGLU block, restoring the live Value pathway consistently pulled lost steering targets back to their source answers. Yet allocating precision according to the late-layer interventions gave higher held-out KL divergence than reversing the schedule.
 
-The final readout determines which weight errors matter. Its RMSNorm Jacobian has an exact rank-1 Woodbury–Tikhonov form, and its softmax Fisher measures the logit changes that alter the teacher distribution. In the limit of zero RMSNorm epsilon the radial error vanishes, whereas the Fisher retains spherical curvature.
+A freeze replaces a signal. Quantising a weight changes the signal by an amount that depends on its input. At the final down projection, we can follow this error through RMSNorm and the vocabulary head to the output distribution. The derivative of RMSNorm before its learned gain attenuates the radial component. Only in the zero-epsilon limit at a nonzero state does that component disappear.
 
-The resulting local quadratic loss depends on the joint geometry of the input activations and the output readout. This suggests a clipping objective that preserves both within-block activation correlations and Fisher-RMSNorm row sensitivity. We test it after establishing the failures of the intervention-derived allocation and the earlier diagonal proxies.
+For the final down projection at 2 bits with round-to-nearest, the tangential share of output error energy was 99.75% on Base and 99.78% on Instruct. Even within that plane, two errors of equal length can move probability mass by different amounts. This motivates a clipping objective that combines the correlations between input columns with the sensitivity of the readout to each output row.
 
-Two bodies of prior work frame the question. On the interpretability side, ChainSearch [chainsearch2026] reports that reasoning correctness is linearly decodable from activations (end-of-trace test AUROC ≈ 0.94) while additive steering improves outcomes inconsistently; we use it as an external comparator, verify its exact combinatorial core independently (Appendix B), and do not replicate its probe or claim its failure mechanism.
+ChainSearch [chainsearch2026] reports that reasoning correctness is linearly decodable from activations (end-of-trace test AUROC ≈ 0.94) while additive steering improves outcomes inconsistently; we use it as an external comparator, verify its exact combinatorial core independently (Appendix B), and do not replicate its probe or claim its failure mechanism.
 
-Representation-convergence results [platonicrep2024, jepa_prh2026] supply geometric context (agreement up to rotation under shared positives and stated model assumptions, not an unconditional proof) and behavioural fingerprinting asks what fixed-probe activation signatures contain [muat2026] (Appendix A).
+The Platonic Representation Hypothesis concerns convergence across models [platonicrep2024]. The JEPA result gives agreement up to rotation under assumptions on the model and the positive pairs [jepa_prh2026]. Plato's Key tests whether a rotation and a global scale let a recipient use a donor's hidden state [platoskey2026]. Our fingerprinting controls in Appendix A compare representations on fixed inputs, a question related to behavioural fingerprinting [muat2026]. They do not test donor substitution.
 
-On the precision side, GPTQ [frantar2022gptq] established post-training quantisation as a calibration problem rather than a rounding problem. Engineering precedent for protecting late down projections exists [lxe_qfnx2026]: a trellis quantiser that promotes `down_proj` above a matched layer index, which corroborates the relevance of testing late down-projection precision without isolating that effect, replicating it on the same model, or evidencing the benefit of the promotion alone.
+GPTQ [frantar2022gptq] uses calibration data to minimise reconstruction error during quantisation. The qfnx trellis quantiser [lxe_qfnx2026] promotes `down_proj` from a specified layer onward. That implementation motivates testing late down projections but does not isolate the effect of promotion. The q4x implementation uses group clipping with different quantiser geometry [lxe_q4x2026]. A calibration catalogue distinguishes routed down inputs from shared gate and up inputs [lxe_inference_opt2026].
 
-Group clipping with different quantiser geometry also has precedent [lxe_q4x2026], and calibration catalogs distinguish routed down inputs from shared gate/up inputs [lxe_inference_opt2026].
+The gated feed-forward block uses SwiGLU [shazeer2020glu]. The readout analysis draws on information geometry [amari_nagaoka2000], the Sherman-Morrison and Woodbury identities [sherman_morrison1950, woodbury1950] and regularisation [tikhonov1963].
 
-The gated feed-forward block we study uses the SwiGLU activation [shazeer2020glu], and the readout geometry connects to information geometry [amari_nagaoka2000] and to the Sherman-Morrison and Woodbury matrix identities [sherman_morrison1950, woodbury1950, tikhonov1963].
-
-The four-corner interventions identify the final Value brake and penultimate amplifier (§4), and the fixed-readout theorem determines the admissible winner sets (§5). The conditional allocation barrier and exact readout differential (§6) explain why clean-activation interventions alone cannot determine quantisation risk.
-
-The equal-budget and clipping experiments (§7–8) then test the geometry, and §9 establishes where the operator structure survives a change of architecture.
+The four-corner interventions isolate the final Value brake and penultimate amplifier (§4). With a fixed gate and readout, endpoint token IDs bound the number of steering wins throughout the interpolation (§5). We derive the allocation criterion and readout differential in §6, test the allocation and clipping rules in §7 and §8 and examine which assumptions hold for NanoGPT in §9. Section 10 separates measured effects from proposed tests.
 
 ## 2. Checkpoints, panels and interventions
 
 ### 2.1 Checkpoints and evaluation panels
 
-All experiments use Qwen2.5-1.5B Base (B, revision `8faed761d45a263340a0528343f099c05c9a4323`) and Qwen2.5-1.5B-Instruct (I, revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`) [qwen25family2024]. Both have 28 layers (indexed from zero, L0-L27), hidden width 1536, MLP width 8960, tied embeddings, vocabulary 151,936, and final RMSNorm epsilon $10^{-6}$.
+The main steering and quantisation experiments use Qwen2.5-1.5B Base (B, revision `8faed761d45a263340a0528343f099c05c9a4323`) and Qwen2.5-1.5B-Instruct (I, revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`) [qwen25family2024]. Both have 28 layers (indexed from zero, L0-L27), hidden width 1536, MLP width 8960, tied embeddings, vocabulary 151,936, and final RMSNorm epsilon $10^{-6}$.
 
 Evaluation is CPU FP32 on stored weights with eager attention, six threads, one inter-op thread and deterministic algorithms; weight simulation writes dequantised floats, so no packed-memory or GPU timing inference is drawn anywhere in this paper.
 
@@ -60,7 +56,7 @@ Raw orthogonality guarantees $Rn=0$ only in exact projection; it need not give $
 
 ### 2.3 The quantiser
 
-Within each contiguous row group of 128 weights let $c=(\max w+\min w)/2$, $r=(\max w-\min w)/2$, $\ell=c-\alpha r$, $u=c+\alpha r$, $K=2^b-1$, $s=\max((u-\ell)/K,10^{-30})$ and $\zeta=-\ell/s$. The quantiser is
+Within each contiguous row group of 128 weights, let $c=(\max w+\min w)/2$, $r=(\max w-\min w)/2$, $\ell=c-\alpha r$, $u=c+\alpha r$, $K=2^b-1$, $s=\max((u-\ell)/K,10^{-30})$ and $\zeta=-\ell/s$. The quantiser is
 
 $$Q_{b,\alpha}(w)=s\left[\operatorname{clip}_{[0,K]}\!\left(\operatorname{round}(w/s+\zeta)\right)-\zeta\right],$$
 
@@ -68,7 +64,7 @@ with a real zero point and nearest rounding, ties to even. For Gate and Value br
 
 The proposed schedule SURG assigns $(G,V)=(4,2)$ on L24 and L26 and $(2,4)$ on L25 and L27; INV reverses it.
 
-For the final down projection only L27 `down_proj` changes: one common $\alpha$ per each of 70 contiguous 128-column blocks across all 1536 rows, with separate affine scales per row group. Grids are 3L and 2L (3 and 2 bits, $\alpha\in\{0.65,\ldots,1.00\}$ step 0.05, 8 choices) and 2X (2 bits, $\alpha\in\{0.35,\ldots,1.00\}$ step 0.05, 14 choices); no finer spacing or extended 3-bit grid exists.
+For the final down projection only L27 `down_proj` changes: one common $\alpha$ for each of 70 contiguous 128-column blocks across all 1536 rows, with separate affine scales per row group. Grids are 3L and 2L (3 and 2 bits, $\alpha\in\{0.65,\ldots,1.00\}$ step 0.05, 8 choices) and 2X (2 bits, $\alpha\in\{0.35,\ldots,1.00\}$ step 0.05, 14 choices); no finer spacing or extended 3-bit grid exists.
 
 Five selection rules choose per-block $\alpha$ by minimising a block loss, first minimising grid value wins: RTN fixes $\alpha=1$; FROB minimises Frobenius error; RAW minimises the raw embedding Gram loss; GAIN the gain-weighted Gram loss; ACT the activation-weighted calibration loss (exact forms in §6.2). PPL and KL are evaluated only after assembling all blocks; neither selects the per-block alphas.
 
@@ -285,7 +281,7 @@ The implemented block objectives, with $B=Q_{b,\alpha}(W_j)-W_j$ and $A_i$ the s
 
 $$\begin{aligned}L_{\rm FROB}(B)&=\operatorname{tr}(B^\top B),\\ L_{\rm RAW}(B)&=\operatorname{tr}(B^\top E^\top E B),\\ L_{\rm GAIN}(B)&=\operatorname{tr}(B^\top G_{E\Gamma} B),\\ L_{\rm ACT}(B)&=\operatorname{tr}\!\left(B^\top G_{E\Gamma} B\operatorname{diag}(A_i\!:\!i\in j)\right).\end{aligned}$$
 
-ACT uses the **squared** activation RMS and drops within-block and across-block off-diagonal terms; only this diagonal approximation makes the activation-weighted proxy separable over blocks. GAIN assumes an identity second moment. RTN has no minimization.
+ACT uses the **squared** activation RMS and drops within-block and across-block off-diagonal terms; dropping the across-block terms alone suffices for separability. GAIN assumes an identity second moment. RTN has no minimisation.
 
 None of these procedures optimises true test KL, teacher entropy or observed-token NLL, and the 2-bit results should be read as measurements far outside any guaranteed small-error regime.
 
@@ -295,7 +291,7 @@ For random errors $e$ and fixed positive semidefinite metric $M$, centring gives
 
 We therefore cite the observed mean norm shifts separately rather than deriving them.
 
-### 6.3 The final RMSNorm Jacobian is a rank-1 Woodbury–Tikhonov resolvent
+### 6.3 The RMSNorm Jacobian as a Woodbury-Tikhonov resolvent
 
 With $\rho=\rho(x)$ and $\varepsilon>0$, applying the Sherman-Morrison identity at $u=v=x/\sqrt{d\varepsilon}$ gives the exact resolvent form
 
@@ -303,21 +299,23 @@ $$J_x=\rho^{-1}\left(I_d+\frac{xx^\top}{d\varepsilon}\right)^{-1}=\rho^{-1}\left
 
 valid for all $x$ and all $\varepsilon>0$. For $x\ne0$ the tangential eigenvalue is $1/\rho$ with multiplicity $d-1$, and the radial eigenvalue is $\varepsilon/\rho^3$. At $x=0$ all eigenvalues coincide. The determinant is $\varepsilon/\rho^{d+2}$.
 
-This is the rank-1 Woodbury–Tikhonov resolvent of our companion work [interp_companion2026] specialised to the final normalisation. Its radial amplitude is reduced relative to the tangent by $\varepsilon/\rho^2$, giving a squared suppression of $(\varepsilon/\rho^2)^2$. For nonzero $x$ as $\varepsilon\to0$, $J_x$ tends to $\rho^{-1}(I_d-xx^\top/\|x\|^2)$, with $\rho=\|x\|/\sqrt d$.
+The matrix inside the inverse is a rank-one update of the identity for $x\ne0$, as in the Woodbury-Tikhonov construction [interp_companion2026]. The Jacobian itself has full rank at positive epsilon. The learned gain is included in $A$.
 
-The radial direction is then annihilated.
+Before the gain, $J_x$ attenuates radial amplitude relative to the tangent by $\varepsilon/\rho^2$, giving a squared suppression of $(\varepsilon/\rho^2)^2$. For nonzero $x$ as $\varepsilon\to0$, $J_x$ tends to $\rho^{-1}(I_d-xx^\top/\|x\|^2)$, with $\rho=\|x\|/\sqrt d$. In this limit the Jacobian annihilates the radial direction.
 
 The softmax Fisher retains its geometry. With $u=\sqrt p$ and $p_i>0$, it is the exact congruence
 
 $$F_p=\operatorname{diag}(u)(I_V-uu^\top)\operatorname{diag}(u),\qquad \operatorname{In}(F_p)=(V-1,0,1),$$
 
-where the inertia counts positive, negative and zero eigenvalues. The Hellinger map $p\mapsto 2\sqrt p$ is an isometry onto the positive orthant of the sphere of radius 2, since $\sum_i dp_i^2/p_i=4\sum_i du_i^2$. The Fisher metric has curvature $1/4$. Squaring the coordinates back to probabilities preserves this curvature.
+where the inertia counts positive, negative and zero eigenvalues. The Hellinger map $p\mapsto 2\sqrt p$ is an isometry onto the positive orthant of the sphere of radius 2, since $\sum_i dp_i^2/p_i=4\sum_i du_i^2$. The Fisher metric on the probability simplex has sectional curvature $1/4$ for $V\ge3$. This describes the distribution manifold. It does not assign a common sensitivity or curvature to the residual directions perpendicular to $x$.
 
-RMSNorm therefore suppresses radial error before the head, while the Fisher continues to measure directional change in the output distribution. The squared radial suppression gives a KL scale prediction, with the actual ratio also depending on how the head and Fisher weight the chosen directions.
+RMSNorm therefore suppresses radial error before the head, while the Fisher continues to measure directional change in the output distribution. For equal-length perturbations the local KL ratio also depends on how the head and Fisher weight each direction. If the tangent induces only a common logit shift, its quadratic KL vanishes and that ratio is undefined.
 
-Two exact obstructions limit the earlier clipping proxies. First, replacing the activation second moment $\Sigma_a$ by its diagonal can reverse the full Kronecker risk ranking. An exact rational witness gives diagonal risks 232 and 288 for two perturbations, whose full risks are 400 and 376, respectively.
+Replacing the activation second moment $\Sigma_a$ by its diagonal can reverse the full Kronecker risk ranking. An exact rational witness gives diagonal risks 232 and 288 for two perturbations, whose full risks are 400 and 376, respectively.
 
-Second, a Frobenius-optimal clipping scale minimises weight error in its grid, while the KL quadratic form depends on $J_x^\top A^\top F_p A J_x$. Even an exact interior MSE minimum gives no general KL ordering. The measured reductions by factors of 4.87 and 5.07 in §7.3 require an explanation in the output metric.
+A Frobenius-optimal clipping scale minimises weight error in its grid, while the KL quadratic form depends on $J_x^\top A^\top F_p A J_x$. Even an exact interior MSE minimum gives no general KL ordering.
+
+For a symbolic counterexample, take two nonzero, Frobenius-orthogonal error matrices $B_0,B_1$ with $B_1a=0$. Suppose $B_0a$ changes the distribution at every positive scale. This holds, for instance, at $x=0$ when $AB_0a$ has unequal entries. Along $B(t)=(1-t)B_0+tB_1$, squared weight error is $(1-t)^2\|B_0\|_F^2+t^2\|B_1\|_F^2$. Its unique minimum lies strictly between the endpoints, where KL is positive. At $t=1$ KL vanishes. This argument compares weight errors in general. The measured reductions by factors of 4.87 and 5.07 in §7.3 concern a particular clipping grid.
 
 The exact NLL identity in §7.4 likewise accounts for the perplexity inversion through the difference between the sample-label logit shift and the teacher-weighted shift. The operator verification contains 345 exact rational checks with zero floating-point operations [quant_pr207]. Together these identities and obstructions motivate the coupled objective in §8.
 
@@ -371,7 +369,7 @@ Table 8. Gate and Value allocations at L24-L27; the budget covers the two branch
 
 Uniform allocation minimises prose KL at both budgets on both checkpoints: at 3.0 bpw the increasing KL order is G3_V3, G2_V4, INV, SURG, G4_V2 on both models, and at 4.0 bpw it is G4_V4, G3_V5, G5_V3 on both.
 
-The proposed schedule fails against its own inverse: INV beats SURG by 0.026296 (B) and 0.030939 (I) nats KL and by one arithmetic answer on each, and INV also has lower mean margin than SURG on both. G4_V2 versus G3_V3 gains three hits on B and none on I; G2_V4 is worst on hits (130, 136); the worst PPL is SURG's.
+Using the unrounded means, INV beats SURG by 0.026296 (B) and 0.030939 (I) nats KL and by one arithmetic answer on each, and INV also has lower mean margin than SURG on both. G4_V2 versus G3_V3 gains three hits on B and none on I; G2_V4 is worst on hits (130, 136); the worst PPL is SURG's.
 
 At 4.0 bpw G3_V5 has the lowest PPL in both checkpoints, with one fewer B hit but one more I hit than G4_V4. The word panels are perfect throughout this experiment (a ceiling effect that caps what hit counts can show), and only B G2_V4 also loses a digit SUB answer.
 
@@ -422,9 +420,9 @@ At 3L, FROB gives the lowest KL on both checkpoints with RAW and GAIN behind it;
 
 At 2L, FROB, RAW and GAIN coincide at $\alpha=0.65$ on all 70 blocks of each checkpoint, yielding identical quantiser inputs and reused metrics; ACT pins 63 (B) and 66 (I) blocks. Extending to 2X separates the objectives: pairwise selection disagreements run 17-53 (B) and 15-54 (I) blocks per pair, and I ACT alone selects the new floor once, at zero-based block 2 (columns 256-383).
 
-The best observed KL shifts to FROB on B (0.126903) and RAW on I (0.125357), different winners by checkpoint, against RTN these are 4.8671× and 5.0750× smaller KL. Compared like with like, FROB's KL falls by 0.025446 (B) and 0.010458 (I) from 2L to 2X while I FROB's PPL rises slightly; ACT's KL rises 0.019972 on B and falls 0.000768 on I, with hits increasing 132 → 139 and 138 → 141.
+Among these four objectives the best observed KL shifts to FROB on B (0.126903) and RAW on I (0.125357), different winners by checkpoint, against RTN these are 4.8671× and 5.0750× smaller KL. Compared like with like, FROB's KL falls by 0.025446 (B) and 0.010458 (I) from 2L to 2X while I FROB's PPL rises slightly; ACT's KL rises 0.019972 on B and falls 0.000768 on I, with hits increasing 132 → 139 and 138 → 141.
 
-Only I matches its FP32 hit total, and the archive does not establish that the correct cases are identical. Every 2-bit down-projection variant has higher PPL than FP32.
+In Table 9 only I matches its FP32 hit total, and the archive does not establish that the correct cases are identical. Every 2-bit variant in Table 9 has higher PPL than FP32.
 
 ![Figure 3: At 2 bits three objectives select the legacy minimum in all 70 blocks of each checkpoint. Extending the grid separates their selections. Among the original four objectives, Frobenius error gives the lowest extended-grid KL on Base and the raw embedding Gram gives the lowest on Instruct. Curves count selected block scales. Dots report the held-out KL of assembled matrices.](figures/fig_03.svg)
 
@@ -443,7 +441,7 @@ Only I matches its FP32 hit total, and the archive does not establish that the c
 
 Table 10. ACT and FP32 on 766 prose positions. Norm is the mean raw logit norm; agreement compares top tokens against FP32.
 
-The 3-bit ACT variant sits below FP32 perplexity on both checkpoints, and the obvious suspect is temperature: a common positive rescaling of logits softens distributions and can lower sample NLL. The measurements rule an exact temperature-only explanation out.
+The 3-bit ACT variant sits below FP32 perplexity on both checkpoints, and the obvious suspect is temperature: scaling logits by a positive factor below one softens nonuniform distributions and can lower sample NLL. The measurements rule an exact temperature-only explanation out.
 
 On 3L ACT the mean raw norm changes by −5.4536% (B) and −6.3871% (I), entropy rises 7.2550% and 8.4686%, and mean max probability falls on both; on 2X ACT the norm changes −14.0221% and −15.5625% with entropy +9.5242% and +11.7102% and positive ΔNLL, and on I the entropy actually falls slightly between 2L and 2X despite further norm shrinkage.
 
@@ -471,7 +469,7 @@ The median linearised squared suppression $(\varepsilon/\rho^2)^2$ is $3.01\time
 
 At round-to-nearest the radial energy fraction of the actual 2-bit L27 down-projection error is 0.0025 (B) and 0.0022 (I), with RTN KL 0.617648 and 0.636181. Across six common clipping scales the Pearson correlation of held-out KL with tangential Fisher-RMSNorm risk is 0.998 on each checkpoint, versus 0.136 and 0.093 with total output error energy.
 
-Radial Fisher risk stays near zero across the sweep. The measured association supports the mechanism behind the reductions by factors of 4.87 and 5.07 in §7.3. In particular, a clipping scale can reduce readout damage even when its unweighted output error grows.
+Radial Fisher risk stays near zero across the sweep. The association is consistent with the reductions by factors of 4.87 and 5.07 in §7.3. Six common scales cannot establish why particular blockwise selections won. In particular, a clipping scale can reduce readout damage even when its unweighted output error grows.
 
 ![Figure 5: Matched-norm radial versus tangential perturbations of the final pre-RMSNorm stream give a KL ratio at the float64 floor (9.22e-15 on B, -1.85e-14 on I) against a predicted (eps/rho^2)^2 of about 3.01e-16 on B (3.83e-16 on I) and a falsification gate of 0.1. The actual 2-bit L27 down-projection error carries only 0.25% (B) and 0.22% (I) radial energy, so 99.75% and 99.78% of its energy is tangential.](figures/fig_05_radial_vs_tangential.svg)
 
@@ -489,7 +487,7 @@ Scoring uses held-out prose and arithmetic with the standard model and simulated
 |--|--:|--:|--:|--:|
 | FP32 (reference) | 0.000000 | 0.000000 | 140 | 141 |
 | RTN ($\alpha=1$) | 0.617648 | 0.636181 | 116 | 133 |
-| RAW (= FROB_MSE) | 0.126903 | 0.139366 | 135 | 139 |
+| FROB_MSE (RAW in §8) | 0.126903 | 0.139366 | 135 | 139 |
 | ACT_DIAG | 0.123329 | 0.125367 | 138 | 140 |
 | KRON_SIGMA | 0.128243 | 0.130359 | 138 | 140 |
 | SHUFFLED_SIGMA (null 1) | 0.122603 | 0.136302 | 137 | 139 |
@@ -497,34 +495,78 @@ Scoring uses held-out prose and arithmetic with the standard model and simulated
 | SHUFFLED_SIGMA (null 3) | 0.122522 | 0.132601 | 137 | 139 |
 | **TANG_KRON** | **0.116443** | **0.118210** | **140** | **141** |
 
-Table 11. Held-out 2-bit L27 down-projection KL and correct-count results. RAW is FROB_MSE here (relative KL difference 0). ACT_DIAG uses the diagonal input second moment and KRON_SIGMA the full within-block second moment, both with unit output-row weights. Each SHUFFLED_SIGMA null applies a joint row/column permutation to that second moment, preserving eigenvalues, with unit output-row weights.
+Table 11. Held-out 2-bit L27 down-projection KL and correct-count results. The §8 implementation calls FROB_MSE “RAW” (relative KL difference 0). In Table 9 RAW instead uses the embedding Gram. ACT_DIAG also differs from ACT in Table 9. ACT_DIAG uses the diagonal input second moment and KRON_SIGMA the full within-block second moment, both with unit output-row weights. Each SHUFFLED_SIGMA null applies a joint row/column permutation to that second moment, preserving eigenvalues, with unit output-row weights.
 
-TANG_KRON gives KL 0.116443 (B) and 0.118210 (I), reductions of 5.58% and 5.71% from ACT_DIAG and factors of 5.30 and 5.38 from RTN. It passes the pre-specified improvement gate of 3% over the best existing objective and beats all three shuffled nulls on both checkpoints.
+TANG_KRON gives KL 0.116443 (B) and 0.118210 (I), reductions of 5.58% and 5.71% from ACT_DIAG and factors of 5.30 and 5.38 from RTN. It passes the improvement gate of 3% over the best existing objective, set before scoring these objectives but without preregistration, and beats all three shuffled nulls on both checkpoints.
 
-TANG_KRON recovers the exact FP32 arithmetic totals, 140/142 (B) and 141/142 (I), at 2 bits. KRON_SIGMA alone gives worse KL than ACT_DIAG on both models. The gain supports coupling activation correlations to readout sensitivity. A Fisher-weighted shuffled control would be needed to isolate the effect of column alignment from the effect of output-row weighting.
+TANG_KRON recovers the exact FP32 arithmetic totals, 140/142 (B) and 141/142 (I), at 2 bits. KRON_SIGMA alone gives worse KL than ACT_DIAG on both models. The comparison favours the combined objective on these panels. A Fisher-weighted diagonal-input control would isolate the benefit of retaining within-block correlations at fixed row weights. A Fisher-weighted shuffled control would be needed to isolate the effect of column alignment from the effect of output-row weighting.
 
 ![Figure 6: Held-out 2-bit L27 down-projection KL and exact arithmetic for RTN, RAW, ACT_DIAG, KRON_SIGMA, the three shuffled-second-moment nulls, and TANG_KRON. TANG_KRON gives the lowest KL on both checkpoints (0.116443 on B, 0.118210 on I) and matches the FP32 arithmetic totals (140/142 on B, 141/142 on I) at 2 bits, beating all three shuffled controls.](figures/fig_06_tang_kron_benchmark.svg)
 
 ## 9. Architectural transfer and scope limits
 
-The operator structure transfers to modded-nanogpt at revision 4ea6b93 [train_pr6, modded_nanogpt_2024]. Value-residual paths with frozen gates share Theorem 1's affine numerator and quadratic RMSNorm denominator, so their winner sets are intervals under a fixed readout. Four exact rational operator checks cover the transfer.
+At revision 4ea6b93 of modded-nanogpt [modded_nanogpt_2024], consider an intervention that makes the input to the final RMSNorm affine in the interpolation parameter. This holds for a linear mixture of fixed residual sources with one varying coefficient and all other gates fixed. Theorem 1 applies with the same fixed head and priority rule. Changing a value embedding earlier in the network need not produce such a path.
 
-The squared-ReLU Jacobian is diagonal and positive semidefinite, removing the SiLU gate-switch source of sign changes. A16/PIWL, FP8 delayed amax and bf16 mantissa splitting share the structure of lattice quantisers with residual memory.
+The evaluation readout applies the same strictly increasing sigmoid softcap to each logit. In exact arithmetic this preserves pairwise order, ties and their locations. The transformed logit differences generally lose the affine-over-root form. Rounding can introduce ties, and recomputing state-dependent MUDD residual mixing coefficients can break affinity before the readout.
 
-ANVIL's six-map cascade is a nullspace-preserving polynomial spectral filter of the gradient Gram. The relevant Gram here is the activation/Fisher Gram, so ANVIL's filtering gives no readout curvature guarantee. A degree-6 polynomial cannot equal a positive-regularisation Tikhonov resolvent at more than seven distinct spectral points. Softcap and MUDD obstruct the theorem's frozen-gate form.
+The separate speedrun verifier [train_pr6] runs four operator checks. Its readout check uses rational arithmetic for the denominator identity, tie points and sampled winner sets, and floating point for a derivative check. These examples illustrate the theorem. They do not establish interval behaviour along a training trajectory.
 
-Full-product tail ordering depends on convention, and bounded PIWL residuals cannot recover discarded information.
+The Jacobian of elementwise squared ReLU is diagonal and positive semidefinite. Unlike SiLU, it has no negative slope, though the surrounding projections can still reverse a direction. Tail comparisons depend on the product distribution. FP8 with delayed maximum tracking uses a past scale, whereas a split bfloat16 update retains low bits. A bounded PIWL rounding residual alone cannot reconstruct discarded information.
 
-The speedrun frontier spans 153 runs and 18 models [primeintellect2026], and recorded time to target fell from 2,700 s to 39.9 s (67.7×) [EpochAiImpactsNanogptSpeedrunRecordTime2026]. Our evaluation concerns single-tensor quantisation on CPU with FP32 scoring and FP64 diagnostic computations. Packed memory, GPU throughput and multi-tensor gains remain unmeasured.
+ANVIL's six successive polynomial maps preserve null directions in the idealised spectral calculation. They act on a gradient Gram matrix, which gives no guarantee about the readout metric. Separately, a degree-6 polynomial can match a positive-regularisation Tikhonov resolvent at most at seven distinct spectral points. Multiplying the difference by the linear denominator gives a nonzero polynomial of degree at most seven. The six maps need not compose to a degree-6 polynomial.
 
-## 10. Scope, limitations and open problems
+Prime Intellect reports 153 runs across 18 models in its optimiser study [primeintellect2026]. The separate Epoch AI series records a drop from 2,700 s to 39.9 s (67.7×) [EpochAiImpactsNanogptSpeedrunRecordTime2026]. Neither series measures the effect of the interventions proposed here.
+
+## 10. Practical Utility, Concrete Unlocks, and Estimated Scenario Gains
+
+### 10.1 Low-bit inference on memory-limited devices
+
+For an edge deployment, separate the choice of codes from the cost of storing and running them. In §8 we changed only the last down projection. We scored dequantised floats on CPU with the standard loader. Neither packed weights nor a custom kernel ran in this experiment, so it provides no estimate of loader overhead, peak memory or throughput.
+
+At a fixed 2-bit width the clipping rule changes which values the codes represent. TANG_KRON gave the lowest prose KL in Table 11 and matched the FP32 arithmetic totals. Equal totals do not establish identical answers. A device comparison needs the same packing format and runtime for each clipping rule, with scales, offsets and peak working memory counted separately.
+
+### 10.2 Steering and cross-model probes
+
+Freezing final Value multiplied steering wins by 2.100 and 1.5625. Restoring it reversed 33 and 27 target wins. These interventions test a branch in a specific context. The copied-signal example in §3.3 shows why even perfect decoding can fail to predict intervention effects. That counterexample does not depend on RMSNorm.
+
+For an edit immediately before the final RMSNorm, decompose it relative to the current nonzero state. The radial amplitude relative to an equal-length tangent is $\varepsilon/\rho^2$ before gain. Its square describes local energy attenuation. The head and Fisher still determine which directions change probabilities. In §8.1 the median radial-to-tangential KL ratios lie at the float64 noise floor. The negative estimate on I is numerical error.
+
+An earlier patch can change direction before reaching the readout. A cross-model swap such as Plato's Key [platoskey2026] also depends on the mapping between models and the recipient's subsequent layers. A test of readout sensitivity must follow the edit to the recipient's final state. The similarity changes in Appendix A alone cannot establish that a donor state will work.
+
+### 10.3 NanoGPT diagnostics
+
+At a frozen checkpoint, interpolate a final residual contribution with all mixing coefficients fixed. A token that wins at both endpoints must win throughout under Theorem 1. A loss inside that interval calls for checking the actual residual path, priority rule and numerical precision. Repeating with the gates live tests whether the constrained path describes the intervention of interest.
+
+Varying epsilon changes the local radial factor for a fixed nonzero state. Weight decay on a projection can also rotate the residual because other terms contribute to it. We have no evidence that varying either parameter improves training stability or time to target.
+
+### 10.4 Choosing an allocation and testing it
+
+Under Proposition 1, moving one bit from block 2 to block 1 improves the quadratic objective exactly when $S_1>4S_2$. The isolated 2-bit KL proxies satisfy $S_G<S_V<4S_G$ and correctly order all six pairwise comparisons among the three branch-wide allocations in §6.1. They do not identify constant sensitivities or rank the alternating schedules by themselves.
+
+For a new model, compare uniform allocation with both exchange directions at the same budget. For clipping, compare the coupled rule with a diagonal input baseline using identical output weights. Freeze the choices before evaluation. Resample paired passages for prose, operand pairs across both formats for arithmetic and owners for steering. The comparisons here remain exploratory because method selection and evaluation shared panels.
+
+### 10.5 Measured results and modelled scenarios
+
+Table 12 gives B then I wherever two values appear. Only the first two rows project numerical gains. The remaining rows propose tests without assigning an expected effect size.
+
+| Decision | Evidence in this study | Modelled scenario or hypothesis and falsifiable test |
+|--|--|--|
+| Pack the final down projection | Simulated 2-bit KL was 0.116443 and 0.118210, down 5.58% and 5.71% from ACT_DIAG. Arithmetic matched FP32 at 140/142 and 141/142. | **Modelled estimate.** With contiguous codes and no metadata or padding, 128 FP16 weights take 128 × 16 / 8 = 256 bytes. At 2 bits they take 128 × 2 / 8 = 32 bytes, an 8-fold payload ratio for this tensor alone. Pack and reload it, count code bytes separately and check the decoded weights and KL against the simulation. |
+| Choose between SURG and uniform | Among tested schedules, uniform had the lowest KL at 3 and 4 bpw. At 3 bpw INV beat SURG by 0.026296 and 0.030939 nats using unrounded means. | **Modelled estimate.** If Table 8 means recur on fresh prose, switching all eight matrices together at 3 bpw saves 0.218051 − 0.045284 = 0.172767 and 0.189505 − 0.047536 = 0.141969 nats per token from displayed values. Repeat both schedules on new passages and compare paired pooled KL differences with these projections. |
+| Rank final-state patches | Across six clipping scales, tangential risk correlated with KL at 0.998 on each checkpoint, versus 0.136 and 0.093 for total error energy. | **Untested hypothesis.** If local risk ranks small final-state edits, it should outperform raw norm at predicting KL. On unseen prompts compare both rankings by Spearman correlation with measured patch KL. |
+| Diagnose a NanoGPT readout | Theorem 1 bounds winners for affine paths. The speedrun verifier checked synthetic examples. | **Untested hypothesis.** Live gates may break endpoint persistence. At a fixed checkpoint compare frozen and live gates for the same input edits. Count interior losses of shared endpoint winners and recheck any loss at higher precision. |
+| Compare model pairs | With framed inputs the mean MLP changes were +0.003310 in centred CKA and −0.004406 in mKNN@5, with consistent signs in 7/7 pairs. | **Untested hypothesis.** If local readout risk predicts substitution effects, it should rank small mapped edits better than raw length. Fix the donor maps, then compare rank correlations with recipient KL on new inputs for the seven pairs. |
+
+Table 12. The numerical scenarios concern one tensor's code payload and one joint allocation decision. The proposed tests for patches, training checkpoints and model pairs have no measured gain here.
+
+## 11. Scope, limitations and open problems
 
 | Status | Permissible scope |
 |--|--|
 | Exact under explicit assumptions | Winner intervals and their count bounds (Theorem 1); the product-rule and Hessian identities of Appendix A; the finite enumeration of Appendix B; the quadratic allocation comparison (Proposition 1); the normalised differential, the numerator trace identity, and the resolvent and Fisher congruence forms (Proposition 2 and §6.3). |
 | Observed intervention contrasts | Changes of top IDs, margins and distributions after specified clean replacements, finite deletions and simulated weight changes on the specified checkpoints and panels. No attribution to unique neurons or a single natural route. |
 | Descriptive or external | Cross-checkpoint geometry, sensitivity proxies, degree of softening, the ChainSearch AUROC (as reported), the speedrun frontier, and engineering precedents. |
-| Unresolved | New data, other seeds and training lineages, other 0.5B variants, 7B-70B+ transfer, non-Qwen circuits, non-SwiGLU networks, learned sparse policies, calibrated generalization, packed costs and GPU fused-kernel throughput, multi-layer or multi-tensor TANG_KRON evaluation. |
+| Unresolved | New data, other seeds and training lineages, other 0.5B variants, 7B-70B+ transfer, non-Qwen circuits, non-SwiGLU networks, learned sparse policies, calibrated generalisation, packed costs and GPU fused-kernel throughput, multi-layer or multi-tensor TANG_KRON evaluation. |
 
 The sample units limit what the counts can mean. The 150 swaps are 25 owners × six answers, not 150 independent prompts; the 142 arithmetic queries are 71 pairs in two formats, not 142 independent problems; the 766 prose positions are pooled tokens from 12 passages, not 766 independent documents.
 
@@ -532,27 +574,25 @@ Three deterministic replays of the full suite produced byte-identical artifacts,
 
 For later inference we would retain per-query correctness, per-passage loss sums and lengths, and per-case endpoint gaps, and resample paired by owner for steering, by operand/problem across formats for arithmetic, and by passage for prose, recomputing the pooled ratio and PPL within each resample.
 
-Method choice and evaluation shared the same panels here, so all comparative language is exploratory; the observed minimum among several methods is not an unbiased estimate of future advantage, and fresh holdouts are required before any comparative generalization. Ceiling effects bind throughout: the word panels are perfect in the allocation experiment, which caps what hit counts can show.
+Method choice and evaluation shared the same panels here, so all comparative language is exploratory; the observed minimum among several methods is not an unbiased estimate of future advantage, and fresh holdouts are required before any comparative generalisation. Ceiling effects bind throughout: the word panels are perfect in the allocation experiment, which caps what hit counts can show.
 
 A comparator fork implementing symmetric GPTQ with an 11-point scale search exists [lxe_hyperqwen2026]. It remains unevaluated in this study.
 
 Open problems: (1) whether a single code-invariant abstract magnitude mediates ordinary arithmetic, or the late steering effects are code-specific readouts of a shared latent; (2) whether the final-Value brake is purely sparse or purely distributed, and whether any fixed suppressor set is deployable; (3) whether any of the circuit findings transfer to other SwiGLU families and pretraining lineages; (4) whether the coupled tangential-Kronecker objective replicates on other layers, bit widths and held-out tasks at matched compute, memory and quality budgets; (5) whether the $2^{-2b}$ convexity model can be promoted from a conditional proposition to a tested law with measured sensitivities; and (6) whether the full output-metric coupling (not only its diagonal) can be evaluated end to end.
 
-## 11. Conclusion
+## 12. Conclusion
 
 Restoring the final Value pathway returns every lost target win to the source answer in these trials (33 on B, 27 on I). The winner-interval theorem determines the admissible interpolation patterns. Yet the equal-budget experiment favours uniform Gate/Value precision and the proposed protection schedule loses to its inverse.
 
 An intervention on the signal therefore supplies insufficient information about the effect of perturbing its weights.
 
-The readout gives a way to measure that effect. The RMSNorm Jacobian is a rank-1 Woodbury–Tikhonov resolvent. Its radial direction is annihilated as epsilon tends to zero, while the softmax Fisher retains the Hellinger curvature of 1/4. At finite epsilon the live KL ratios sit at the numerical floor and round-to-nearest error is predominantly tangential.
+At a nonzero state, the RMSNorm Jacobian suppresses the radial direction completely in the zero-epsilon limit. The probability simplex retains Fisher curvature 1/4. At finite epsilon the live KL ratios sit at the numerical floor and round-to-nearest error is predominantly tangential.
 
 A diagonal input approximation can reverse Kronecker risk rankings, and an exact MSE optimum supplies no general ordering of output KL.
 
 The coupled TANG_KRON objective follows from these observations. At 2 bits on the final down projection it gives KL 0.116443 and 0.118210, reductions of 5.58% and 5.71% against ACT_DIAG and factors of 5.30 and 5.38 against RTN. It beats all three shuffled controls and matches FP32 arithmetic totals of 140/142 and 141/142, using the standard loader.
 
-The fixed-readout interval result transfers to the affine value-residual paths in modded-nanogpt. The gradient Gram of ANVIL, its polynomial filter and changing gates bound that transfer. Whether the coupled clipping objective generalises across layers and architectures remains an empirical question.
-
-For these two checkpoints the precision prescription has a resolution at the final down projection: preserve error geometry in the readout's sensitive directions, with the input correlations and output Fisher coupled in the calibration loss.
+For modded-nanogpt, the interval proof requires an affine path at the final normalisation. Whether readout sensitivity predicts the effects of earlier interventions or helps choose clipping scales across layers remains open.
 
 ## Appendix A. Exploratory fingerprinting and feedback controls
 
@@ -562,9 +602,9 @@ These controls are exploratory and descriptive; they motivated the main experime
 
 The seven cross-family pairs are QS, QH, BS, BH, IS, IH and SH. There is no 0.5B Instruct intervention or quantisation result in this study.
 
-**Global versus local change.** Equal-weighting the seven pairs after within-pair depth matching, the MLP pass raises mean centred CKA by +0.003310 (7/7 pairs positive) and lowers mean mKNN@5 by −0.004406 (7/7 negative), where centred CKA is the Frobenius inner product of the two centred Gram matrices divided by their Frobenius norms, and mKNN@5 averages over items the size of the intersection of the two cosine-neighbour sets divided by five, excluding self, with stable tie ordering.
+**Global versus local change.** On the framed inputs we match depths within each pair and weight the seven pairs equally. The MLP pass raises mean centred CKA by +0.003310 (7/7 pairs positive) and lowers mean mKNN@5 by −0.004406 (7/7 negative), where centred CKA is the Frobenius inner product of the two centred Gram matrices divided by their Frobenius norms, and mKNN@5 averages over items the size of the intersection of the two cosine-neighbour sets divided by five, excluding self, with stable tie ordering.
 
-Removing the 16 leading uncentred singular directions gives mean −0.001448 with only 4/7 negative, and bare raw CKA averages −0.000166. It is the **mean** that flips sign; the seven signs are descriptive.
+Removing the 16 leading uncentred singular directions separately at each stage gives a mean CKA change of −0.001448 on framed inputs, with only 4/7 negative. On bare inputs without removal, the mean CKA change is −0.000166. Both signs describe changes across the MLP.
 
 **Digit geometry.** For ten single-token digit targets with shared framing text and distinct digit characters (45 dependent dyads), the middle-layer native Spearman correlation of squared Euclidean distance with $|\log(1+i)-\log(1+j)|$ (log1p, since ordinary log is undefined at zero) is 0.9063-0.9374 over 15/15 model-frame cells.
 
@@ -590,7 +630,7 @@ Deleting only the negative projection along the write (the live edit removes $\m
 | B ADD, 36 prompts | 34 | 21 | 21 | 25 | 31 |
 | I ADD, 36 prompts | 35 | 26 | 29 | 30 | 34 |
 
-Table 12. Correct counts under negative-feedback deletion, with explicit panels and denominators. Q shows seven gains and zero losses, the same seven fixes with the Value term and only one with Gate; B and I both lose ADD accuracy under the broader deletion, and their filtered digit SUB scores remain 32/32 after it. Comparing a SUB result at one size to ADD at another confounds task with checkpoint, and this is insufficient evidence for a Base-Instruct sign inversion. For one neuron with $f(g,v)=s(g)v$ the preactivation Hessian is $\begin{smallmatrix}vs''(g)&s'(g)\\s'(g)&0\end{smallmatrix}$, so $f_{vv}=0$, $f_{gv}=s'(g)$ and $\det H_f=-s'(g)^2\le0$, with equality when $s'(g)=0$; for SiLU, $s''(g)=\sigma(g)(1-\sigma(g))(2-g\tanh(g/2))$ varies in sign. At one neuron this yields neither a sign theorem after projection nor a necessary gate mechanism in the network.
+Table 13. Correct counts under negative-feedback deletion, with explicit panels and denominators. Q shows seven gains and zero losses, the same seven fixes with the Value term and only one with Gate; B and I both lose ADD accuracy under the broader deletion, and their filtered digit SUB scores remain 32/32 after it. Comparing a SUB result at one size to ADD at another confounds task with checkpoint, and this is insufficient evidence for a Base-Instruct sign inversion. For one neuron with $f(g,v)=s(g)v$ the preactivation Hessian is $\begin{smallmatrix}vs''(g)&s'(g)\\s'(g)&0\end{smallmatrix}$, so $f_{vv}=0$, $f_{gv}=s'(g)$ and $\det H_f=-s'(g)^2\le0$, with equality when $s'(g)=0$; for SiLU, $s''(g)=\sigma(g)(1-\sigma(g))(2-g\tanh(g/2))$ varies in sign. At one neuron this yields neither a sign theorem after projection nor a necessary gate mechanism in the network.
 
 ## Appendix B. Exact enumeration for the external comparator
 
@@ -604,28 +644,29 @@ The six-leaf ordered, labelled, full binary syntactic count is $6!\,C_5\,4^5=720
 
 Artifacts and code live at https://github.com/Moissanite-Labs/interp and https://github.com/Moissanite-Labs/quant. Three independent replays of the complete two-checkpoint suite produced byte-identical result files (complete-suite SHA-256 `9bc77e74fc7668d6f090045d626a2dc950f50b42dc677b651e1ff51b450cc41c`), covering the recorded interpreter modes; this establishes deterministic agreement in this setup and nothing more.
 
-Checkpoint revisions, tokenizer and panel definitions are pinned in §2.
+Section 2 identifies the two main checkpoint revisions and describes the evaluation panels.
 
 ## References
 
 - [chainsearch2026] M. S. Nwadike, Z. M. K. Zuhri, A. Mekky, R. Genadi, A. Nurgazy, A. F. Aji, Z. Iklassov, K. Inui. *ChainSearch: A Synthetic Task for Chain-of-Thought and a Study on Reasoning Correctness Directions.* arXiv:2610.25464v2, 2026. https://arxiv.org/abs/2610.25464v2
-- [platonicrep2024] M. Huh, B. Cheung, T. Wang, P. Isola. *The Platonic Representation Hypothesis.* ICML 2024, PMLR 235. arXiv:2405.07987. https://arxiv.org/abs/2405.07987
+- [platonicrep2024] M. Huh, B. Cheung, T. Wang, P. Isola. *Position: The Platonic Representation Hypothesis.* ICML 2024, PMLR 235, 20617-20642. arXiv:2405.07987. https://proceedings.mlr.press/v235/huh24a.html
 - [jepa_prh2026] R. Balestriero, Y. LeCun. *Proving and Improving the Platonic Representation Hypothesis with JEPAs.* arXiv:2610.39302v1, 2026. https://arxiv.org/abs/2610.39302
+- [platoskey2026] V. Cheng, J. Liu, S. Sul, Y. Baig, M. Yau, C. Ré. *Plato's Key.* Stanford Hazy Research, 25 November 2026. https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key
 - [muat2026] M. Powers. *Weight-Space Learning for Interpretability.* 2026. https://github.com/maximus-powers/muat
 - [frantar2022gptq] E. Frantar, S. Ashkboos, T. Hoefler, D. Alistarh. *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers.* arXiv:2210.17323, 2022. https://arxiv.org/abs/2210.17323
-- [qwen25family2024] Qwen Team. *Qwen2.5: A Party of Foundation Models.* September 2024. https://qwenlm.github.io/blog/qwen2.5/
+- [qwen25family2024] Qwen Team. *Qwen2.5: A Party of Foundation Models!* September 2024. https://qwenlm.github.io/blog/qwen2.5/
 - [lxe_qfnx2026] lxe. *qfnx.* Software, revision 9fdac81974b89a1cef5835ad36b4503e70e96eb9, 2026. https://github.com/lxe/qfnx
 - [lxe_q4x2026] lxe. *q4x.* Software, revision 607d18b0060dc4b52d44493d9d4a6422d86bf1e7, 2026. https://github.com/lxe/q4x
 - [lxe_inference_opt2026] lxe. *Inference Techniques.* 2026. https://github.com/lxe/inference-optimization
 - [lxe_hyperqwen2026] lxe. *HyperQwen.* Software fork, revision 07443a8d869705ddfe8651829d90eb19ba849350, 2026. https://github.com/lxe/HyperQwen
-- [modded_nanogpt_2024] K. Jordan, J. Bernstein, B. Rappazzo, fernbear.bsky.social, B. Vlado, Y. Jiacheng, F. Cesista, B. Koszarsky, Grad62304977. *modded-nanogpt: Speedrunning the NanoGPT baseline.* 2024. https://github.com/KellerJordan/modded-nanogpt
+- [modded_nanogpt_2024] K. Jordan, J. Bernstein, B. Rappazzo, fernbear.bsky.social, V. Boza, J. You, F. Cesista, B. Koszarsky, Grad62304977. *modded-nanogpt: Speedrunning the NanoGPT baseline.* 2024. https://github.com/KellerJordan/modded-nanogpt
 - [EpochAiImpactsNanogptSpeedrunRecordTime2026] Epoch AI. *AI impacts observatory: NanoGPT speedrun record training time.* October 2026. Data from modded-nanogpt, processed by Epoch AI. https://epoch.ai/data/nanogpt-speedrun-record-time
 - [interp_companion2026] A. Arifuddin. *Sleep-Derived Consolidation Operators for Neural Networks: From Synaptic Homeostasis and REM Unlearning to Woodbury-Tikhonov Spectral Filtering.* Moissanite Labs companion report, 2026. https://www.alphaxiv.org/abs/2612.sleep-consolidation-woodbury-tikhonov-filtering
 - [shazeer2020glu] N. Shazeer. *GLU Variants Improve Transformer.* arXiv:2002.05202, 2020. https://arxiv.org/abs/2002.05202
 - [amari_nagaoka2000] S. Amari, H. Nagaoka. *Methods of Information Geometry.* American Mathematical Society, 2000.
-- [sherman_morrison1950] J. J. Sherman, W. J. Morrison. *Adjustments of matrix inverse.* Mathematical Tables and Other Aids to Computation 4(28), 365-369, 1950.
-- [woodbury1950] M. S. Woodbury. *Inverting modified matrices.* Mathematical Tables and Other Aids to Computation 4(27), 74-76, 1950.
-- [tikhonov1963] A. N. Tikhonov. *Solution of incorrectly formulated problems.* Soviet Mathematics Doklady 4, 1035-1038, 1963.
-- [train_pr6] Moissanite Labs. *NanoGPT speedrun operator map.* Pull request, Moissanite-Labs/train#6, revision daba545060cc2c75cdbdf47fb89c748b0d9aad98, 2026. https://github.com/Moissanite-Labs/train/pull/6
-- [quant_pr207] Moissanite Labs. *Tangential-Kronecker RMSNorm clipping study.* Pull request, Moissanite-Labs/quant#207, revision 698cb122a8400b47b7defcf0214982a75273b21b, 2026. https://github.com/Moissanite-Labs/quant/pull/207
+- [sherman_morrison1950] J. Sherman, W. J. Morrison. *Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix.* The Annals of Mathematical Statistics 21(1), 124-127, 1950.
+- [woodbury1950] M. A. Woodbury. *Inverting Modified Matrices.* Memorandum Report 42, Statistical Research Group, Princeton University, 1950.
+- [tikhonov1963] A. N. Tikhonov. *Solution of Incorrectly Formulated Problems and the Regularization Method.* Soviet Mathematics Doklady 4, 1035-1038, 1963.
+- [train_pr6] ahrazzle. *research: NanoGPT speedrun operator map and exact CPU verifier.* Pull request, Moissanite-Labs/train#6, revision daba545060cc2c75cdbdf47fb89c748b0d9aad98, 2026. https://github.com/Moissanite-Labs/train/pull/6
+- [quant_pr207] ahrazzle. *Add tangential-Kronecker RMSNorm clipping study: full-Sigma_a x tangential-Fisher 2-bit L27 W_down clipping.* Pull request, Moissanite-Labs/quant#207, revision 698cb122a8400b47b7defcf0214982a75273b21b, 2026. https://github.com/Moissanite-Labs/quant/pull/207
 - [primeintellect2026] Prime Intellect. *NanoGPT Speedrun Frontier.* 2026. 153 runs across 18 models. https://www.primeintellect.ai/research/nanogpt-speedrun

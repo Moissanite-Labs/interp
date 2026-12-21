@@ -4,10 +4,11 @@
 
 | Paper | Read | PDF | alphaXiv |
 | :--- | :--- | :--- | :--- |
-| **When a Value Brake Fails to Predict Bit Allocation in Qwen2.5** · Ahraz Arifuddin · December 2026 | [on site](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/) | [22 pages](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf) | [abs](https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25) |
+| **Every Denoiser Is a Scan Cycle: Synchronous Control, Fluid Relaminarisation and Bare-Metal Diffusion** · Ahraz Arifuddin · December 2026 · preprint v1 · code in [`Moissanite-Labs/diffusion`](https://github.com/Moissanite-Labs/diffusion) | [on site](https://moissanite-labs.github.io/interp/paper/every-denoiser-scan-cycle/) | [15 pages](https://moissanite-labs.github.io/interp/paper/every-denoiser-scan-cycle/every-denoiser-scan-cycle.pdf) | v2 pending |
+| **The Radial Blind Spot in RMSNorm Transformers: From Value Brakes to Bit Allocation** · Ahraz Arifuddin · December 2026 · version 3 | [on site](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/) | [24 pages](https://moissanite-labs.github.io/interp/paper/value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf) | [abs](https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25) |
 | **Sleep-Derived Consolidation Operators for Neural Networks** · Ahraz Arifuddin · December 2026 | [on site](https://moissanite-labs.github.io/interp/paper/sleep-consolidation-resolvent/) | [39 pages](https://moissanite-labs.github.io/interp/paper/sleep-consolidation-resolvent/sleep-consolidation-resolvent.pdf) | [overview](https://www.alphaxiv.org/overview/2612.sleep-consolidation-woodbury-tikhonov-filteringv1) |
 
-The first paper's Markdown, LaTeX, bibliography and figure script live in [`papers/value-brake-bit-allocation/`](papers/value-brake-bit-allocation/); `scripts/build_value_brake_reader.py` turns the Markdown into its on-site reader.
+The Markdown, LaTeX, bibliography and figure script of the first two papers live in [`papers/every-denoiser-scan-cycle/`](papers/every-denoiser-scan-cycle/) and [`papers/value-brake-bit-allocation/`](papers/value-brake-bit-allocation/); `scripts/build_paper_reader.py` turns each Markdown file into its on-site reader.
 
 **Transverse Defect Tomography & Geometric Interpretability: Pure-`Init` Lean 4.36.0 Neural DAG Proofs, Controlled Superposition & Grokking Benchmarks, Guarded Real-LLM Causal Showdowns, Cross-Family & Whitened-Procrustes Bridging, and Simplex Polymerization Experiments.**
 
@@ -307,7 +308,8 @@ interp/
 │   ├── README.md                #   Package documentation & references
 │   └── LICENSE                  #   Apache License 2.0
 ├── papers/
-│   └── value-brake-bit-allocation/  # Markdown, LaTeX, BibTeX, SVG figures & figure script for the Qwen2.5 Value-brake paper
+│   ├── every-denoiser-scan-cycle/   # Markdown, LaTeX, BibTeX, SVG figures & figure script for the scan-cycle diffusion paper
+│   └── value-brake-bit-allocation/  # Markdown, LaTeX, BibTeX, SVG figures & figure script for the radial blind spot paper (Qwen2.5 Value brake)
 ├── docs/                        # GitHub Pages site: landing page, papers index (paper/), one reader per paper
 ├── tests/
 │   └── test_repo_hygiene.py     # Zero-leak, zero-internal-ID, strict JSON, AST, & Lean pure-Init gate
