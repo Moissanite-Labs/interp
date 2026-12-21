@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transverse Interp</title>
 <meta name="claude:search" content="Project website for Transverse Interp, a geometric interpretability research repository that pairs Lean-checked theorems with GPU experiments on language models. Visitors explore a full-bleed live curl field of a gated neural block, interactive proofs about gauge freedom, charts of measured results, and a ledger of verified wins beside falsified hypotheses. Ink-dark editorial scientific style with serif display type, like a research lab landing page or interactive paper.">
-<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, a 39-page paper, and every falsified hypothesis kept on the record.">
-<link rel="canonical" href="https://moissanite-labs.github.io/transverse-interp/">
+<meta name="description" content="Transverse Defect Tomography and geometric interpretability: 1,558 pure-Init Lean 4 declarations, ten empirical studies from 135M to 31B parameters, two papers, and every falsified hypothesis kept on the record.">
+<link rel="canonical" href="https://moissanite-labs.github.io/interp/">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,9 +15,9 @@
 <meta property="og:site_name" content="Moissanite Labs">
 <meta property="og:title" content="Transverse Interp">
 <meta property="og:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,558 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
-<meta property="og:url" content="https://moissanite-labs.github.io/transverse-interp/">
-<meta property="og:image" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
-<meta property="og:image:secure_url" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
+<meta property="og:url" content="https://moissanite-labs.github.io/interp/">
+<meta property="og:image" content="https://moissanite-labs.github.io/interp/og.jpg">
+<meta property="og:image:secure_url" content="https://moissanite-labs.github.io/interp/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,13 +26,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transverse Interp">
 <meta name="twitter:description" content="Geometric interpretability through what the first derivative cannot see: curvature, curl and gauge freedom. 1,558 Lean-checked declarations, experiments from 135M to 31B parameters, and every falsified hypothesis kept on the record.">
-<meta name="twitter:image" content="https://moissanite-labs.github.io/transverse-interp/og.jpg">
+<meta name="twitter:image" content="https://moissanite-labs.github.io/interp/og.jpg">
 <meta name="twitter:image:alt" content="Transverse Interp: a field of streamlines over the pink and blue Jacobian curl of a gated neural block, beside the title and the figures 1,558 Lean declarations, 135M to 31B parameters probed, 0 sorry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ---------- tokens ---------- */
+/* tokens */
 :root{
   color-scheme:dark;
   --bg:#070b14;--bg2:#0a101c;--panel:#0e1626;--panel2:#131d31;--inset:#05080f;
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit}
 .eyebrow b::after{content:"";display:inline-block;width:22px;height:1px;background:var(--line2);vertical-align:middle;margin-left:12px}
 @media(max-width:600px){.eyebrow{letter-spacing:.11em;gap:10px}.eyebrow b::after{width:14px;margin-left:10px}}
 
-/* ---------- header ---------- */
+/* header */
 header{position:sticky;top:0;z-index:30;background:rgba(7,11,20,.74);backdrop-filter:saturate(150%) blur(14px);-webkit-backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:24px;min-height:var(--head)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.005em;white-space:nowrap;color:var(--ink);text-decoration:none}
@@ -82,7 +82,7 @@ nav a[aria-current]{color:var(--ink);background:rgba(148,174,212,.1)}
 nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 @media(max-width:760px){header{position:static}header .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px;min-height:0}nav.scroll{width:calc(100% + 12px);margin-left:-12px}}
 
-/* ---------- buttons, chips ---------- */
+/* buttons, chips */
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(148,174,212,.05);color:var(--ink);font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{color:var(--ink);background:rgba(148,174,212,.1);border-color:rgba(148,174,212,.4)}
@@ -96,7 +96,7 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 .chips button[aria-pressed=true]{color:#0a0f1a;background:var(--ink);border-color:var(--ink);font-weight:600}
 .chips button span{font:500 12px var(--mono);opacity:.7}
 
-/* ---------- hero ---------- */
+/* hero */
 .hero{position:relative;isolation:isolate;display:grid;min-height:clamp(640px,calc(100svh - var(--head)),940px);overflow:hidden;background:var(--bg)}
 .stage{position:absolute;inset:0;z-index:-2;touch-action:pan-y}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -131,7 +131,7 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
   .hero-panel{order:3;margin:12px var(--gut) 0;background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 
-/* ---------- key figures ---------- */
+/* key figures */
 .figs-band{padding-block:clamp(40px,5vw,64px) 0}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
 .figs>div{padding:28px 24px 28px 0}
@@ -140,7 +140,7 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 .figs span{display:block;font-size:14.5px;line-height:1.5;color:var(--mute);max-width:26ch}
 @media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs>div:nth-child(3){padding-left:0;border-left:0}.figs>div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* ---------- section heads, splits ---------- */
+/* section heads, splits */
 .sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px clamp(32px,6vw,96px);align-items:start;margin-bottom:clamp(48px,6vw,80px)}
 .sec-head .eyebrow{grid-column:1/-1;margin:0}
 .sec-head p{margin:0;padding-top:.55em;font-size:17px;line-height:1.65;color:var(--mute)}
@@ -149,13 +149,13 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 @media(max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:961px) and (min-height:760px){.split>.stick{position:sticky;top:calc(var(--head) + 32px)}}
 
-/* ---------- cards ---------- */
+/* cards */
 .card{margin:0;padding:clamp(18px,2.4vw,30px);border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 120px),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 24px 48px -32px rgba(0,0,0,.8)}
 .card h4{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.005em}
 .card .sub{margin-bottom:18px;font-size:14px;line-height:1.55;color:var(--mute)}
 .stack{display:grid;gap:20px}
 
-/* ---------- paper ---------- */
+/* paper */
 .paper-band{padding-top:clamp(56px,7vw,96px)}
 .paper{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(28px,4.6vw,64px);border-radius:22px;border:1px solid var(--line2);background:radial-gradient(760px 360px at 100% 0%,rgba(255,90,134,.13),transparent 62%),radial-gradient(680px 340px at 0% 100%,rgba(74,159,255,.12),transparent 62%),var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .paper h2{font-size:clamp(34px,3.8vw,52px);max-width:18ch}
@@ -163,12 +163,20 @@ nav a.ext::after{content:"↗";margin-left:5px;font-size:12px;opacity:.6}
 .paper .byl{font-size:15px;color:var(--mute)}
 .paper .byl b{color:var(--ink);font-weight:600}
 .paper .body{color:var(--ink2);max-width:62ch}
+.paper .ptitle{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.paper .ptitle:hover,.paper .ptitle:focus-visible{background-size:100% 1px}
+.paper .byl{margin:18px 0 16px}
+.allp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:22px 0 0;font-size:14.5px;color:var(--faint)}
+.allp>a{font:500 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sky);text-decoration:none}
+.allp>a:hover{color:var(--ink)}
+.allp-n a{color:var(--mute)}
+.allp-n a:hover{color:var(--ink)}
 .cover{display:block;justify-self:center;width:min(100%,330px);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(148,205,255,.22);transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease}
 .cover img{display:block;width:100%;height:auto}
 .cover:hover,.cover:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 46px 90px -20px rgba(0,0,0,.7),0 0 0 1px var(--sky)}
 @media(max-width:860px){.paper{grid-template-columns:minmax(0,1fr)}.cover{width:min(72%,300px);transform:none}}
 
-/* ---------- ideas ---------- */
+/* ideas */
 .idea{padding-block:clamp(56px,6vw,96px);border-top:1px solid var(--line)}
 .idea:last-child{padding-bottom:0}
 .idea p{color:var(--ink2)}
@@ -205,7 +213,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 .floor b{color:var(--pink);font-weight:600}
 @media(max-width:560px){.wit{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:6.5em minmax(0,1fr);gap:10px}.pill{padding:2px 8px}.rung .same{gap:6px}}
 
-/* ---------- dot-row charts ---------- */
+/* dot-row charts */
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:13.5px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend .dot{position:static;margin:0;box-shadow:none}
@@ -244,7 +252,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 .pfx .bar{grid-template-columns:10.5em minmax(0,1fr)}
 @media(max-width:600px){.pfx .bar{grid-template-columns:minmax(0,1fr)}.pfx .bar .v{grid-column:1}}
 
-/* ---------- evidence plates ---------- */
+/* evidence plates */
 .plate{padding-block:clamp(48px,5.5vw,80px);border-top:1px solid var(--line)}
 .plate:last-child{padding-bottom:0}
 .plate h3{font-size:clamp(28px,2.6vw,36px);margin-bottom:16px}
@@ -264,7 +272,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 .nul .bar .v{grid-column:auto;margin:0;text-align:right}
 @media(max-width:600px){.nul{grid-template-columns:minmax(0,1fr)}.nul .lab{grid-row:auto}}
 
-/* ---------- ledger ---------- */
+/* ledger */
 .note-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(28px,5vw,72px);margin-bottom:56px;padding:clamp(22px,3vw,36px);border-radius:18px;border:1px solid rgba(255,90,134,.4);background:linear-gradient(120deg,rgba(255,90,134,.1),rgba(255,90,134,.02) 60%),var(--panel)}
 .note-box .eyebrow{color:#ff9bb6}
 .note-box h3{font-size:clamp(26px,2.4vw,34px)}
@@ -293,7 +301,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 @media(max-width:900px){.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- proofs ---------- */
+/* proofs */
 .axcard{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-bottom:20px}
 .axstat{padding-left:clamp(28px,4vw,56px);border-left:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .axstat p{margin:0}
@@ -315,7 +323,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 .code pre{margin:0;padding:20px 22px;overflow-x:auto;font:13px/1.75 var(--mono);color:#d3dcea;tab-size:2}
 .kw{color:#ff86a6}.ty{color:var(--sky)}.cm{color:var(--faint)}
 
-/* ---------- method ---------- */
+/* method */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--line)}
 .steps>div{padding:clamp(22px,2.6vw,32px);background:var(--bg2)}
 .steps .n{display:block;margin-bottom:18px;font:500 12px var(--mono);letter-spacing:.12em;color:var(--pink)}
@@ -327,7 +335,7 @@ input[type=range]{width:100%;height:44px;margin:-12px 0 -6px;accent-color:var(--
 .energy p{margin:0;font-size:17px;color:var(--ink2)}
 @media(max-width:700px){.energy{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- reproduce, footer ---------- */
+/* reproduce, footer */
 .repro{align-items:center}
 .repro h2{margin-bottom:22px}
 .repro p{color:var(--mute)}
@@ -353,8 +361,8 @@ footer p{margin:0}
       <a href="#proofs">Proofs</a>
       <a href="#method">Method</a>
       <a href="#reproduce">Reproduce</a>
-      <a href="paper/">Paper</a>
-      <a class="ext" href="https://github.com/Moissanite-Labs/transverse-interp">GitHub</a>
+      <a href="paper/">Papers</a>
+      <a class="ext" href="https://github.com/Moissanite-Labs/interp">GitHub</a>
     </nav>
   </div>
 </header>
@@ -375,7 +383,7 @@ footer p{margin:0}
       <p class="meta">Eight pure-<code>Init</code> Lean 4.36 libraries and ten empirical studies, from a 135M-parameter model on a laptop CPU to 31B on an H200, all verifiable offline on a CPU.</p>
       <div class="cta">
         <a class="btn primary" href="#ledger">Read the ledger</a>
-        <a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp">Source on GitHub</a>
+        <a class="btn" href="https://github.com/Moissanite-Labs/interp">Source on GitHub</a>
       </div>
     </div>
     <figure class="hero-panel">
@@ -406,18 +414,18 @@ footer p{margin:0}
 <section class="band paper-band" id="paper" aria-labelledby="paH">
   <div class="wrap paper">
     <div>
-      <p class="eyebrow"><b>New paper</b>December 2026 · 39 pages</p>
-      <h2 id="paH">Sleep-Derived Consolidation Operators for Neural Networks</h2>
-      <p class="psub">From synaptic homeostasis and REM unlearning to Woodbury–Tikhonov spectral filtering</p>
-      <p class="byl"><b>Ahraz Arifuddin</b> · Foundation-0 &amp; Moissanite Labs</p>
-      <p class="body">Take the biology out of sleep and four matrix operators remain: protected-subspace contraction, anti-Hebbian deflation, nested phase gating and pulsatile clearance. The paper pairs 480 Lean theorems with live GPU runs on five architectures from 3B to 35B parameters. A smooth Woodbury–Tikhonov filter removed the Gibbs ringing of a hard spectral cutoff in 10 of 10 configurations, and every operator that broke is reported beside the ones that held.</p>
+      <p class="eyebrow"><b>New paper</b>December 2026 · 22 pages</p>
+      <h2 id="paH"><a class="ptitle" href="paper/value-brake-bit-allocation/">When a Value Brake Fails to Predict Bit Allocation in Qwen2.5</a></h2>
+      <p class="byl"><b>Ahraz Arifuddin</b> · Moissanite Labs</p>
+      <p class="body">Live interventions on the late feed-forward blocks of Qwen2.5-1.5B Base and Instruct work: restoring the final-layer Value pathway returns 33 and 27 lost target wins to the source answer. The precision prescription built on them does not, because uniform allocation gives the lowest held-out prose KL at equal bit budget. The final RMSNorm explains why. Its Jacobian is a rank-1 Woodbury–Tikhonov resolvent that almost erases radial weight error, so clipping aimed at the tangential error (TANG_KRON) lowers 2-bit KL by 5.58% and 5.71% against diagonal activation weighting and keeps the FP32 arithmetic totals.</p>
       <div class="cta">
-        <a class="btn primary" href="paper/">Read it on this site</a>
-        <a class="btn" href="paper/sleep-consolidation-resolvent.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
-        <a class="btn" href="https://www.alphaxiv.org/overview/2612.sleep-consolidation-woodbury-tikhonov-filteringv1" rel="noopener">Discuss on alphaXiv<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a class="btn primary" href="paper/value-brake-bit-allocation/">Read on site</a>
+        <a class="btn" href="paper/value-brake-bit-allocation/value-brake-bit-allocation-qwen25.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</a>
+        <a class="btn" href="https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25" rel="noopener">Read on alphaXiv<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
+      <p class="allp"><a href="paper/">All papers<span aria-hidden="true"> →</span></a><span class="allp-n">including <a href="paper/sleep-consolidation-resolvent/">Sleep-Derived Consolidation Operators for Neural Networks</a></span></p>
     </div>
-    <a class="cover" href="paper/" aria-label="Read the paper on this site"><img src="paper/cover.jpg" width="720" height="1019" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
+    <a class="cover" href="paper/value-brake-bit-allocation/" aria-label="Read When a Value Brake Fails to Predict Bit Allocation in Qwen2.5 on this site"><img src="paper/value-brake-bit-allocation/cover.jpg" width="720" height="932" loading="lazy" alt="First page of the paper, showing its title, author and abstract."></a>
   </div>
 </section>
 
@@ -606,7 +614,7 @@ footer p{margin:0}
         <p class="sub">The Wilkinson-tube audit compares three ways to spend the same 10% precision budget on 8,192 held-out Lean 4 proof tokens. Hover a row.</p>
         <p class="cap">On <code>SiliGoedel-V3.2</code> at 2.125 bits per weight, the gap between the top two logits is a better warning signal than entropy. It scores AUROC 0.9214 against 0.8597 for entropy. Escalating the 10% smallest margins recovers 58.11% of flips, against 37.08% for entropy and 10.08% for random. Proof survival over 64 tokens rises 19.9×.</p>
         <p class="cap">The failures stay on the record. Global isotropic damping is falsified on mean Hessian-weighted error. In the 35B MoE audit, 75.7–80.7% of routing churn remains even with exact FP16 routers because upstream hidden-state drift dominates. The false-safe rate (flips that still show a large output margin) is 0.48% on the dense 8B audit and rises to 1.30–1.34% under saturated 3-bit MoE routing.</p>
-        <p class="cap">The derivation is archived in <a href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/research_notes/wilkinson_tube_electrical_to_nn.md">the Wilkinson-tube research note</a>. Executable GPU receipts live in <a href="https://github.com/Moissanite-Labs/siliquant/pull/182">the companion quantization study</a>.</p>
+        <p class="cap">The derivation is archived in <a href="https://github.com/Moissanite-Labs/interp/blob/main/research_notes/wilkinson_tube_electrical_to_nn.md">the Wilkinson-tube research note</a>. Executable GPU receipts live in <a href="https://github.com/Moissanite-Labs/siliquant/pull/182">the companion quantization study</a>.</p>
       </div>
       <figure class="card stick">
         <div class="legend"><span><i class="dot b"></i>Logit margin</span><span><i class="dot p"></i>Entropy</span><span><i class="dot o"></i>Random</span></div>
@@ -739,7 +747,7 @@ footer p{margin:0}
       <p class="eyebrow"><b>06</b>Reproduce</p>
       <h2 id="reH">Verify every claim on a CPU</h2>
       <p>No model weights, no GPU and no network. The verifiers re-derive each verdict from the stored receipts and replay the Lean proofs. The empirical arms need numpy, scipy and CPU-only torch; the rest is the Python standard library, a C11 compiler and Lean 4.36.0.</p>
-      <div class="cta"><a class="btn primary" href="https://github.com/Moissanite-Labs/transverse-interp">Clone the repository</a><a class="btn" href="https://github.com/Moissanite-Labs/transverse-interp/blob/main/README.md">Full README</a></div>
+      <div class="cta"><a class="btn primary" href="https://github.com/Moissanite-Labs/interp">Clone the repository</a><a class="btn" href="https://github.com/Moissanite-Labs/interp/blob/main/README.md">Full README</a></div>
     </div>
     <div class="code">
       <div class="bar-top"><span>bash</span><button class="btn copy" data-copy="cmds">Copy</button></div>
@@ -787,7 +795,7 @@ const fmt = (v, d = 3) => v.toFixed(d);
 const pct = v => (v * 100).toFixed(1) + '%';
 const C = {blue: '#4a9fff', pink: '#ff5a86', ink: '#e8edf5', panel: '#0e1626', mute: '#8f9db2', sky: '#94cdff', grid: 'rgba(148,174,212,.09)'};
 
-/* ---------- Hero: curl of a gated vs tied block ---------- */
+/* Hero: curl of a gated vs tied block */
 const T = [
   {u:[1,.3], v:[.2,1], w:[-.6,.8], c:1.2},
   {u:[-.5,1], v:[1,-.4], w:[.9,.3], c:-1},
@@ -902,14 +910,14 @@ const stageRO = new ResizeObserver(resize); stageRO.observe(stage);
 const stageIO = new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (vis && !running && !reduce) { running = true; raf = requestAnimationFrame(frame); } else if (!vis) { running = false; cancelAnimationFrame(raf); } });
 stageIO.observe(stage);
 
-/* ---------- Header: mark the section being read ---------- */
+/* Header: mark the section being read */
 const navLinks = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
 const navIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { navLinks.forEach(a => a.removeAttribute('aria-current')); const a = navLinks.get(e.target.id); if (a) a.setAttribute('aria-current', 'true'); } }, {rootMargin: '-45% 0px -50% 0px'});
 navLinks.forEach((a, id) => { const s = document.getElementById(id); if (s) navIO.observe(s); });
 const heroIO = new IntersectionObserver(es => { if (es[0].isIntersecting) navLinks.forEach(a => a.removeAttribute('aria-current')); }, {rootMargin: '-45% 0px -50% 0px'});
 heroIO.observe(hero);
 
-/* ---------- Idea I: derivative ladder ---------- */
+/* Idea I: derivative ladder */
 const L3 = {Softplus: 6.53, SiLU: 26.11, GELU: 66.48}, L2 = 6.44e-76;
 const logw = v => Math.max(1.5, (Math.log10(v) + 80) / 82 * 100);
 function setAct(a) {
@@ -925,7 +933,7 @@ function setAct(a) {
 document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => setAct(b.dataset.act)));
 setAct('GELU');
 
-/* ---------- Idea II: Procrustes witness ---------- */
+/* Idea II: Procrustes witness */
 const NS = 'http://www.w3.org/2000/svg';
 const wsvg = $('#wsvg'), wth = $('#wth'), ws = $('#ws');
 let white = false;
@@ -964,7 +972,7 @@ $('#wbest').addEventListener('click', () => { wth.value = 0; ws.value = white ? 
 $('#wwhite').addEventListener('click', e => { white = !white; e.currentTarget.setAttribute('aria-pressed', white); e.currentTarget.textContent = white ? 'Undo whitening' : 'Whiten first'; drawW(); });
 drawW();
 
-/* ---------- Dot rows ---------- */
+/* Dot rows */
 const pos = (v, lo, hi) => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const closure = [
@@ -1020,7 +1028,7 @@ $('#eap').innerHTML = eap.map(([m, t, p, h, e]) => `
     <div class="note">EAP-IG by <b>${fmt(e - h, 3)}</b></div>
   </div>`).join('');
 
-/* ---------- Idea III: mKNN vs swap small multiples ---------- */
+/* Idea III: mKNN vs swap small multiples */
 const mknn = [0.942969,0.965625,0.960156,0.932813,0.950781,0.929688,0.928125,0.914063,0.930469,0.932031,0.928125,0.915625,0.920313,0.915625,0.89375,0.884375,0.896875,0.910156,0.901563,0.903125,0.888281,0.885938,0.8875,0.885938,0.884375,0.88125,0.869531,0.9];
 const swap = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.03125,0.15625,0.4375,0.5,0.53125,0.5,0.53125,0.3125];
 const mk = $('#mk');
@@ -1054,7 +1062,7 @@ function drawMK() {
 }
 const mkRO = new ResizeObserver(drawMK); mkRO.observe(mk);
 
-/* ---------- Gemma-4 Henrici ---------- */
+/* Gemma-4 Henrici */
 const hen = [0.0,0.0034,0.5558,0.2725,0.7685,0.4137,0.3417,0.3966,0.3731,0.741,0.7231,0.8107,0.6412,0.3133,0.0052,0.006,0.0875,0.0188,0.0074,0.0103,0.0058,0.0572,0.0645,0.0746,0.0174,0.0185,0.0077,0.0046,0.0052,0.0063,0.0061,0.0026,0.0146,0.0011,0.0001];
 const hs = $('#hen');
 function drawHen() {
@@ -1082,7 +1090,7 @@ function drawHen() {
 }
 const henRO = new ResizeObserver(drawHen); henRO.observe(hs);
 
-/* ---------- Fisher steering ---------- */
+/* Fisher steering */
 const fis = [
   ['Agreement', .00086856, .00086946, .00083326, .00083286],
   ['Pronoun', .0018785, .0018764, .0014936, .0014936],
@@ -1095,7 +1103,7 @@ $('#fis').innerHTML = fis.map(([n, lin, sl, geo, one]) => { const q = v => v / l
     <div class="note">KL <b>−${(100 - q(geo) * 100).toFixed(1)}%</b></div>
   </div>`; }).join('');
 
-/* ---------- Quotient-safe nulls ---------- */
+/* Quotient-safe nulls */
 const nul = [['Attack signal', 'seams and corner sinks', 1024, 416], ['Spectrum-matched null', 'odd WHT signs flipped', 1024, 0], ['Patch-shuffled null', '4×4 quadrants permuted', 1024, 128], ['Flat-gray null', 'the usual baseline', 16, 5]];
 $('#nul').innerHTML = nul.map(([n, s, e, l]) => `
   <div class="nul">
@@ -1104,7 +1112,7 @@ $('#nul').innerHTML = nul.map(([n, s, e, l]) => `
     <div class="bar" data-tip="${esc(n)}\nEnergy ${e} of 1,024\nRouter logit ${l} of 416"><div class="t"><div class="f" style="width:${Math.max(.6, l / 416 * 100)}%;background:var(--pink)"></div></div><div class="v">${l === 416 ? '100%' : (l / 416 * 100).toFixed(1) + '%'}</div></div>
   </div>`).join('');
 
-/* ---------- Wilkinson-tube margins ---------- */
+/* Wilkinson-tube margins */
 const wil = [
   ['Flip recall at 10% budget', 'share of caught argmax flips', .5811, .3708, .1008],
   ['AUROC', 'ranking flips against non-flips', .9214, .8597, .5]
@@ -1117,7 +1125,7 @@ $('#wil').innerHTML = wil.map(([n, s, m, e, r]) => `
     <div class="note">margin <b>${pct2(m)}</b></div>
   </div>`).join('');
 
-/* ---------- Curvature-aware consolidation ---------- */
+/* Curvature-aware consolidation */
 const cons = [['κ = 1', 'isotropic', .6947, .5715, 1.22], ['κ = 10', '', 2.2524, .6885, 3.26], ['κ = 10²', '', 17.6161, .6563, 26.73], ['κ = 10³', '', 186.0542, .6696, 277.66], ['κ = 10⁴', '', 1731.1565, .6658, 2584.44]]; // last column: the study's reported mean per-seed ratio
 const lpos = v => pos(Math.log10(v), Math.log10(.3), Math.log10(3000));
 $('#cons').innerHTML = cons.map(([n, s, e, r, q]) => `
@@ -1127,7 +1135,7 @@ $('#cons').innerHTML = cons.map(([n, s, e, r, q]) => `
     <div class="note"><b>${q.toLocaleString('en-US', {maximumFractionDigits: q < 100 ? 2 : 0})}×</b> more loss</div>
   </div>`).join('');
 
-/* ---------- RMSNorm tangent editing ---------- */
+/* RMSNorm tangent editing */
 const rms = [
   ['Pre-norm ceiling', 'no RMSNorm after the MLP', 99.448, 'var(--faint)'],
   ['Naive ridge write', 'R² 0.030', 2.208, 'var(--pink)'],
@@ -1144,7 +1152,7 @@ $('#rms').innerHTML = rms.map(([n, s, v, c]) => `
   </div>`).join('');
 
 
-/* ---------- Ledger ---------- */
+/* Ledger */
 const L = [
   ['theory-lean', 'Arm 1 · Lean DAG core and smooth/gated theory', 'pass', 'Verified pass',
     ['191 of 191 declarations audited, no Mathlib', 'Softplus, SiLU, GELU twins separate at 3rd order', 'Tied blocks have exactly zero curl; gated SwiGLU and GeGLU do not'],
@@ -1221,7 +1229,7 @@ const setLed = k => {
 document.querySelectorAll('#ledF button').forEach(b => b.addEventListener('click', () => setLed(b.dataset.k)));
 setLed('all');
 
-/* ---------- Axioms ---------- */
+/* Axioms */
 const AX = [['TransverseDAG', 'theory-lean', 151, 6, 0, 34], ['GLGaugeTheory', 'gl-gauge-theory', 185, 23, 1, 106], ['PolymerLean', 'polymer-lean', 278, 36, 2, 84], ['WhiteningHadamard', 'whitening-hadamard-lean', 181, 11, 3, 77], ['VisualTaint', 'visual-taint-jacobian-nulls', 111, 0, 0, 0], ['SpectralPhaseObstruction', 'spectral-phase-obstruction', 197, 0, 0, 0], ['PortalBraid', 'studies/portal_braid_fern_ikey_rotedit', 35, 0, 0, 0], ['SleepAblations', 'studies/sleep_neurips26_ablations', 37, 0, 0, 0]];
 const AXC = [['No axioms', '#d7e8ff'], ['propext', '#94c4ff'], ['Quot.sound', '#5b9dff'], ['propext + Quot.sound', '#3a6fd8']];
 $('#axleg').innerHTML = AXC.map(([n, c]) => `<span><i class="dot" style="background:${c}"></i>${esc(n)}</span>`).join('');
@@ -1230,7 +1238,7 @@ $('#ax').innerHTML = AX.map(([n, p, ...v]) => { const t = v.reduce((a, b) => a +
   <div class="stackbar">${v.map((x, i) => x ? `<i tabindex="0" style="flex:${x};background:${AXC[i][1]}" data-tip="${esc(n)}\n${esc(AXC[i][0])}: ${x} of ${t}">${x / t > .07 ? x : ''}</i>` : '').join('')}</div>
   <div class="tot">${t}</div></div>`; }).join('');
 
-/* ---------- Copy ---------- */
+/* Copy */
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
   const txt = document.getElementById(b.dataset.copy).textContent;
   const done = m => { b.textContent = m; setTimeout(() => b.textContent = 'Copy', 1600); };

@@ -6,7 +6,8 @@
   is reproducible. Render with a headless browser:
     card:  viewport 1200x630, screenshot the page, save as JPEG (quality 88)
     icon:  open card.html#icon at viewport 180x180, screenshot the page
-    paper: open card.html#paper at viewport 1200x630 for docs/paper/og.jpg
+    paper: open card.html#paper at viewport 1200x630 for docs/paper/sleep-consolidation-resolvent/og.jpg
+    value-brake: open card.html#value-brake at viewport 1200x630 for docs/paper/value-brake-bit-allocation/og.jpg
 -->
 <html lang="en">
 <head>
@@ -63,6 +64,14 @@ if (location.hash === '#paper') {
   document.querySelector('.txt p').textContent = 'From synaptic homeostasis and REM unlearning to Woodbury–Tikhonov spectral filtering.';
   document.querySelector('.stats').innerHTML = '<div><b>39 pages</b>PDF and web reader</div><div><b>480</b>core Lean theorems</div><div><b>3B–35B</b>five architectures</div>';
   document.querySelector('.eq').innerHTML = '<i>W</i><sub>WT</sub> = W(I − (1−γ)a(H+aI)<sup>−1</sup>)';
+}
+if (location.hash === '#value-brake') {
+  document.body.classList.add('paper');
+  document.querySelector('.brand').lastChild.textContent = 'Paper · Ahraz Arifuddin';
+  document.querySelector('h1').textContent = 'When a Value Brake Fails to Predict Bit Allocation in Qwen2.5';
+  document.querySelector('.txt p').textContent = 'Live interventions on late feed-forward blocks work; the equal-bit precision prescription built on them does not.';
+  document.querySelector('.stats').innerHTML = '<div><b>22 pages</b>PDF and web reader</div><div><b>150</b>steering swaps</div><div><b>Base + Instruct</b>Qwen2.5-1.5B</div>';
+  document.querySelector('.eq').innerHTML = '<i>z<sub>i</sub></i>(t) − <i>z<sub>j</sub></i>(t) = (a + bt) / √(q + 2ct + kt²)';
 }
 const W = icon ? 180 : 1200, H = icon ? 180 : 630, dpr = 2;
 const T = [

@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="690" viewBox="0 0 980 690">
+<rect x="0" y="0" width="980" height="690" fill="#ffffff"/>
+<text x="20" y="26" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="15" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">The clipping floor and the measured 2-bit outcomes</text>
+<text x="20" y="82" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="12" fill="#0072B2" text-anchor="start" font-weight="bold" font-style="normal">Model B</text>
+<text x="90" y="62" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">legacy grid (alpha 0.65-1)</text>
+<rect x="90" y="70" width="250" height="220" fill="none" stroke="#1a1a1a" stroke-width="1" rx="0"/>
+<rect x="90" y="70" width="115.38" height="220" fill="#efefef" stroke="none" stroke-width="1" rx="0"/>
+<text x="147.69" y="176" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9" fill="#6b6b6b" text-anchor="middle" font-weight="normal" font-style="normal">excluded</text>
+<text x="147.69" y="188" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#6b6b6b" text-anchor="middle" font-weight="normal" font-style="normal">(below 0.65)</text>
+<line x1="90" y1="290" x2="90" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="90" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.35</text>
+<line x1="147.69" y1="290" x2="147.69" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="147.69" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="205.38" y1="290" x2="205.38" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="205.38" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.65</text>
+<line x1="263.08" y1="290" x2="263.08" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="263.08" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.8</text>
+<line x1="340" y1="290" x2="340" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="340" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="90" y1="290" x2="340" y2="290" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="290" x2="90" y2="290" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="293" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="90" y1="191.28" x2="340" y2="191.28" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="191.28" x2="90" y2="191.28" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="194.28" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">35</text>
+<line x1="90" y1="92.56" x2="340" y2="92.56" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="92.56" x2="90" y2="92.56" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="95.56" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">70</text>
+<text x="215" y="320" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">clipping scale alpha</text>
+<text x="60" y="180" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal" transform="rotate(-90 60 180)">blocks selected (of 70)</text>
+<path d="M 90 290 L 205.38 290 L 205.38 290 L 224.62 290 L 224.62 290 L 243.85 290 L 243.85 290 L 263.08 290 L 263.08 290 L 282.31 290 L 282.31 290 L 301.54 290 L 301.54 290 L 320.77 290 L 320.77 290 L 340 290 L 340 92.56" fill="none" stroke="#7f7f7f" stroke-width="1.5"/>
+<path d="M 90 290 L 205.38 290 L 205.38 92.56 L 224.62 92.56 L 224.62 92.56 L 243.85 92.56 L 243.85 92.56 L 263.08 92.56 L 263.08 92.56 L 282.31 92.56 L 282.31 92.56 L 301.54 92.56 L 301.54 92.56 L 320.77 92.56 L 320.77 92.56 L 340 92.56 L 340 92.56" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M 90 290 L 205.38 290 L 205.38 92.56 L 224.62 92.56 L 224.62 92.56 L 243.85 92.56 L 243.85 92.56 L 263.08 92.56 L 263.08 92.56 L 282.31 92.56 L 282.31 92.56 L 301.54 92.56 L 301.54 92.56 L 320.77 92.56 L 320.77 92.56 L 340 92.56 L 340 92.56" fill="none" stroke="#009E73" stroke-width="1.5" stroke-dasharray="6,3"/>
+<path d="M 90 290 L 205.38 290 L 205.38 92.56 L 224.62 92.56 L 224.62 92.56 L 243.85 92.56 L 243.85 92.56 L 263.08 92.56 L 263.08 92.56 L 282.31 92.56 L 282.31 92.56 L 301.54 92.56 L 301.54 92.56 L 320.77 92.56 L 320.77 92.56 L 340 92.56 L 340 92.56" fill="none" stroke="#E69F00" stroke-width="1.5" stroke-dasharray="2,3"/>
+<path d="M 90 290 L 205.38 290 L 205.38 112.31 L 224.62 112.31 L 224.62 98.21 L 243.85 98.21 L 243.85 92.56 L 263.08 92.56 L 263.08 92.56 L 282.31 92.56 L 282.31 92.56 L 301.54 92.56 L 301.54 92.56 L 320.77 92.56 L 320.77 92.56 L 340 92.56 L 340 92.56" fill="none" stroke="#CC79A7" stroke-width="1.5" stroke-dasharray="8,3,2,3"/>
+<rect x="93" y="73" width="118" height="60" fill="#ffffff" stroke="#cccccc" stroke-width="0.6" rx="2"/>
+<line x1="96" y1="79" x2="112" y2="79" stroke="#7f7f7f" stroke-width="1.8"/>
+<text x="116" y="82" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RTN (mean 1.000)</text>
+<line x1="96" y1="90" x2="112" y2="90" stroke="#0072B2" stroke-width="1.8"/>
+<text x="116" y="93" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">FROB (mean 0.650)</text>
+<line x1="96" y1="101" x2="112" y2="101" stroke="#009E73" stroke-width="1.8" stroke-dasharray="6,3"/>
+<text x="116" y="104" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RAW (mean 0.650)</text>
+<line x1="96" y1="112" x2="112" y2="112" stroke="#E69F00" stroke-width="1.8" stroke-dasharray="2,3"/>
+<text x="116" y="115" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">GAIN (mean 0.650)</text>
+<line x1="96" y1="123" x2="112" y2="123" stroke="#CC79A7" stroke-width="1.8" stroke-dasharray="8,3,2,3"/>
+<text x="116" y="126" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">ACT (mean 0.656)</text>
+<text x="390" y="62" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">extended grid (alpha 0.35-1)</text>
+<rect x="390" y="70" width="250" height="220" fill="none" stroke="#1a1a1a" stroke-width="1" rx="0"/>
+<line x1="390" y1="290" x2="390" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="390" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.35</text>
+<line x1="447.69" y1="290" x2="447.69" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="447.69" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="505.38" y1="290" x2="505.38" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="505.38" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.65</text>
+<line x1="563.08" y1="290" x2="563.08" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="563.08" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.8</text>
+<line x1="640" y1="290" x2="640" y2="294" stroke="#1a1a1a" stroke-width="1"/>
+<text x="640" y="305" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="390" y1="290" x2="640" y2="290" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="290" x2="390" y2="290" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="293" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="390" y1="191.28" x2="640" y2="191.28" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="191.28" x2="390" y2="191.28" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="194.28" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">35</text>
+<line x1="390" y1="92.56" x2="640" y2="92.56" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="92.56" x2="390" y2="92.56" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="95.56" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">70</text>
+<text x="515" y="320" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">clipping scale alpha</text>
+<text x="360" y="180" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal" transform="rotate(-90 360 180)">blocks selected (of 70)</text>
+<path d="M 390 290 L 390 290 L 390 290 L 409.23 290 L 409.23 290 L 428.46 290 L 428.46 290 L 447.69 290 L 447.69 290 L 466.92 290 L 466.92 290 L 486.15 290 L 486.15 290 L 505.38 290 L 505.38 290 L 524.62 290 L 524.62 290 L 543.85 290 L 543.85 290 L 563.08 290 L 563.08 290 L 582.31 290 L 582.31 290 L 601.54 290 L 601.54 290 L 620.77 290 L 620.77 290 L 640 290 L 640 92.56" fill="none" stroke="#7f7f7f" stroke-width="1.5"/>
+<path d="M 390 290 L 390 290 L 390 290 L 409.23 290 L 409.23 290 L 428.46 290 L 428.46 290 L 447.69 290 L 447.69 290 L 466.92 290 L 466.92 284.36 L 486.15 284.36 L 486.15 92.56 L 505.38 92.56 L 505.38 92.56 L 524.62 92.56 L 524.62 92.56 L 543.85 92.56 L 543.85 92.56 L 563.08 92.56 L 563.08 92.56 L 582.31 92.56 L 582.31 92.56 L 601.54 92.56 L 601.54 92.56 L 620.77 92.56 L 620.77 92.56 L 640 92.56 L 640 92.56" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M 390 290 L 390 290 L 390 290 L 409.23 290 L 409.23 290 L 428.46 290 L 428.46 290 L 447.69 290 L 447.69 290 L 466.92 290 L 466.92 182.82 L 486.15 182.82 L 486.15 95.38 L 505.38 95.38 L 505.38 92.56 L 524.62 92.56 L 524.62 92.56 L 543.85 92.56 L 543.85 92.56 L 563.08 92.56 L 563.08 92.56 L 582.31 92.56 L 582.31 92.56 L 601.54 92.56 L 601.54 92.56 L 620.77 92.56 L 620.77 92.56 L 640 92.56 L 640 92.56" fill="none" stroke="#009E73" stroke-width="1.5" stroke-dasharray="6,3"/>
+<path d="M 390 290 L 390 290 L 390 290 L 409.23 290 L 409.23 290 L 428.46 290 L 428.46 290 L 447.69 290 L 447.69 290 L 466.92 290 L 466.92 211.03 L 486.15 211.03 L 486.15 101.03 L 505.38 101.03 L 505.38 92.56 L 524.62 92.56 L 524.62 92.56 L 543.85 92.56 L 543.85 92.56 L 563.08 92.56 L 563.08 92.56 L 582.31 92.56 L 582.31 92.56 L 601.54 92.56 L 601.54 92.56 L 620.77 92.56 L 620.77 92.56 L 640 92.56 L 640 92.56" fill="none" stroke="#E69F00" stroke-width="1.5" stroke-dasharray="2,3"/>
+<path d="M 390 290 L 390 290 L 390 290 L 409.23 290 L 409.23 281.54 L 428.46 281.54 L 428.46 244.87 L 447.69 244.87 L 447.69 211.03 L 466.92 211.03 L 466.92 146.15 L 486.15 146.15 L 486.15 101.03 L 505.38 101.03 L 505.38 92.56 L 524.62 92.56 L 524.62 92.56 L 543.85 92.56 L 543.85 92.56 L 563.08 92.56 L 563.08 92.56 L 582.31 92.56 L 582.31 92.56 L 601.54 92.56 L 601.54 92.56 L 620.77 92.56 L 620.77 92.56 L 640 92.56 L 640 92.56" fill="none" stroke="#CC79A7" stroke-width="1.5" stroke-dasharray="8,3,2,3"/>
+<rect x="393" y="73" width="118" height="60" fill="#ffffff" stroke="#cccccc" stroke-width="0.6" rx="2"/>
+<line x1="396" y1="79" x2="412" y2="79" stroke="#7f7f7f" stroke-width="1.8"/>
+<text x="416" y="82" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RTN (mean 1.000)</text>
+<line x1="396" y1="90" x2="412" y2="90" stroke="#0072B2" stroke-width="1.8"/>
+<text x="416" y="93" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">FROB (mean 0.599)</text>
+<line x1="396" y1="101" x2="412" y2="101" stroke="#009E73" stroke-width="1.8" stroke-dasharray="6,3"/>
+<text x="416" y="104" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RAW (mean 0.574)</text>
+<line x1="396" y1="112" x2="412" y2="112" stroke="#E69F00" stroke-width="1.8" stroke-dasharray="2,3"/>
+<text x="416" y="115" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">GAIN (mean 0.582)</text>
+<line x1="396" y1="123" x2="412" y2="123" stroke="#CC79A7" stroke-width="1.8" stroke-dasharray="8,3,2,3"/>
+<text x="416" y="126" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">ACT (mean 0.532)</text>
+<text x="90" y="336" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9" fill="#6b6b6b" text-anchor="start" font-weight="normal" font-style="normal">Legacy: FROB, RAW and GAIN coincide at 70/70 blocks at alpha=0.65; RTN is fixed at 1.00.</text>
+<text x="20" y="402" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="12" fill="#D55E00" text-anchor="start" font-weight="bold" font-style="normal">Model I</text>
+<text x="90" y="382" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">legacy grid (alpha 0.65-1)</text>
+<rect x="90" y="390" width="250" height="220" fill="none" stroke="#1a1a1a" stroke-width="1" rx="0"/>
+<rect x="90" y="390" width="115.38" height="220" fill="#efefef" stroke="none" stroke-width="1" rx="0"/>
+<text x="147.69" y="496" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9" fill="#6b6b6b" text-anchor="middle" font-weight="normal" font-style="normal">excluded</text>
+<text x="147.69" y="508" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#6b6b6b" text-anchor="middle" font-weight="normal" font-style="normal">(below 0.65)</text>
+<line x1="90" y1="610" x2="90" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="90" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.35</text>
+<line x1="147.69" y1="610" x2="147.69" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="147.69" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="205.38" y1="610" x2="205.38" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="205.38" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.65</text>
+<line x1="263.08" y1="610" x2="263.08" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="263.08" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.8</text>
+<line x1="340" y1="610" x2="340" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="340" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="90" y1="610" x2="340" y2="610" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="610" x2="90" y2="610" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="613" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="90" y1="511.28" x2="340" y2="511.28" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="511.28" x2="90" y2="511.28" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="514.28" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">35</text>
+<line x1="90" y1="412.56" x2="340" y2="412.56" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="86" y1="412.56" x2="90" y2="412.56" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84" y="415.56" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">70</text>
+<text x="215" y="640" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">clipping scale alpha</text>
+<text x="60" y="500" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal" transform="rotate(-90 60 500)">blocks selected (of 70)</text>
+<path d="M 90 610 L 205.38 610 L 205.38 610 L 224.62 610 L 224.62 610 L 243.85 610 L 243.85 610 L 263.08 610 L 263.08 610 L 282.31 610 L 282.31 610 L 301.54 610 L 301.54 610 L 320.77 610 L 320.77 610 L 340 610 L 340 412.56" fill="none" stroke="#7f7f7f" stroke-width="1.5"/>
+<path d="M 90 610 L 205.38 610 L 205.38 412.56 L 224.62 412.56 L 224.62 412.56 L 243.85 412.56 L 243.85 412.56 L 263.08 412.56 L 263.08 412.56 L 282.31 412.56 L 282.31 412.56 L 301.54 412.56 L 301.54 412.56 L 320.77 412.56 L 320.77 412.56 L 340 412.56 L 340 412.56" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M 90 610 L 205.38 610 L 205.38 412.56 L 224.62 412.56 L 224.62 412.56 L 243.85 412.56 L 243.85 412.56 L 263.08 412.56 L 263.08 412.56 L 282.31 412.56 L 282.31 412.56 L 301.54 412.56 L 301.54 412.56 L 320.77 412.56 L 320.77 412.56 L 340 412.56 L 340 412.56" fill="none" stroke="#009E73" stroke-width="1.5" stroke-dasharray="6,3"/>
+<path d="M 90 610 L 205.38 610 L 205.38 412.56 L 224.62 412.56 L 224.62 412.56 L 243.85 412.56 L 243.85 412.56 L 263.08 412.56 L 263.08 412.56 L 282.31 412.56 L 282.31 412.56 L 301.54 412.56 L 301.54 412.56 L 320.77 412.56 L 320.77 412.56 L 340 412.56 L 340 412.56" fill="none" stroke="#E69F00" stroke-width="1.5" stroke-dasharray="2,3"/>
+<path d="M 90 610 L 205.38 610 L 205.38 423.85 L 224.62 423.85 L 224.62 415.38 L 243.85 415.38 L 243.85 412.56 L 263.08 412.56 L 263.08 412.56 L 282.31 412.56 L 282.31 412.56 L 301.54 412.56 L 301.54 412.56 L 320.77 412.56 L 320.77 412.56 L 340 412.56 L 340 412.56" fill="none" stroke="#CC79A7" stroke-width="1.5" stroke-dasharray="8,3,2,3"/>
+<rect x="93" y="393" width="118" height="60" fill="#ffffff" stroke="#cccccc" stroke-width="0.6" rx="2"/>
+<line x1="96" y1="399" x2="112" y2="399" stroke="#7f7f7f" stroke-width="1.8"/>
+<text x="116" y="402" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RTN (mean 1.000)</text>
+<line x1="96" y1="410" x2="112" y2="410" stroke="#0072B2" stroke-width="1.8"/>
+<text x="116" y="413" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">FROB (mean 0.650)</text>
+<line x1="96" y1="421" x2="112" y2="421" stroke="#009E73" stroke-width="1.8" stroke-dasharray="6,3"/>
+<text x="116" y="424" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RAW (mean 0.650)</text>
+<line x1="96" y1="432" x2="112" y2="432" stroke="#E69F00" stroke-width="1.8" stroke-dasharray="2,3"/>
+<text x="116" y="435" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">GAIN (mean 0.650)</text>
+<line x1="96" y1="443" x2="112" y2="443" stroke="#CC79A7" stroke-width="1.8" stroke-dasharray="8,3,2,3"/>
+<text x="116" y="446" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">ACT (mean 0.654)</text>
+<text x="390" y="382" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">extended grid (alpha 0.35-1)</text>
+<rect x="390" y="390" width="250" height="220" fill="none" stroke="#1a1a1a" stroke-width="1" rx="0"/>
+<line x1="390" y1="610" x2="390" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="390" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.35</text>
+<line x1="447.69" y1="610" x2="447.69" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="447.69" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="505.38" y1="610" x2="505.38" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="505.38" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.65</text>
+<line x1="563.08" y1="610" x2="563.08" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="563.08" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.8</text>
+<line x1="640" y1="610" x2="640" y2="614" stroke="#1a1a1a" stroke-width="1"/>
+<text x="640" y="625" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="390" y1="610" x2="640" y2="610" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="610" x2="390" y2="610" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="613" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="390" y1="511.28" x2="640" y2="511.28" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="511.28" x2="390" y2="511.28" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="514.28" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">35</text>
+<line x1="390" y1="412.56" x2="640" y2="412.56" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="386" y1="412.56" x2="390" y2="412.56" stroke="#1a1a1a" stroke-width="1"/>
+<text x="384" y="415.56" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">70</text>
+<text x="515" y="640" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">clipping scale alpha</text>
+<text x="360" y="500" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal" transform="rotate(-90 360 500)">blocks selected (of 70)</text>
+<path d="M 390 610 L 390 610 L 390 610 L 409.23 610 L 409.23 610 L 428.46 610 L 428.46 610 L 447.69 610 L 447.69 610 L 466.92 610 L 466.92 610 L 486.15 610 L 486.15 610 L 505.38 610 L 505.38 610 L 524.62 610 L 524.62 610 L 543.85 610 L 543.85 610 L 563.08 610 L 563.08 610 L 582.31 610 L 582.31 610 L 601.54 610 L 601.54 610 L 620.77 610 L 620.77 610 L 640 610 L 640 412.56" fill="none" stroke="#7f7f7f" stroke-width="1.5"/>
+<path d="M 390 610 L 390 610 L 390 610 L 409.23 610 L 409.23 610 L 428.46 610 L 428.46 610 L 447.69 610 L 447.69 610 L 466.92 610 L 466.92 604.36 L 486.15 604.36 L 486.15 412.56 L 505.38 412.56 L 505.38 412.56 L 524.62 412.56 L 524.62 412.56 L 543.85 412.56 L 543.85 412.56 L 563.08 412.56 L 563.08 412.56 L 582.31 412.56 L 582.31 412.56 L 601.54 412.56 L 601.54 412.56 L 620.77 412.56 L 620.77 412.56 L 640 412.56 L 640 412.56" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M 390 610 L 390 610 L 390 610 L 409.23 610 L 409.23 610 L 428.46 610 L 428.46 610 L 447.69 610 L 447.69 610 L 466.92 610 L 466.92 511.28 L 486.15 511.28 L 486.15 415.38 L 505.38 415.38 L 505.38 412.56 L 524.62 412.56 L 524.62 412.56 L 543.85 412.56 L 543.85 412.56 L 563.08 412.56 L 563.08 412.56 L 582.31 412.56 L 582.31 412.56 L 601.54 412.56 L 601.54 412.56 L 620.77 412.56 L 620.77 412.56 L 640 412.56 L 640 412.56" fill="none" stroke="#009E73" stroke-width="1.5" stroke-dasharray="6,3"/>
+<path d="M 390 610 L 390 610 L 390 610 L 409.23 610 L 409.23 610 L 428.46 610 L 428.46 610 L 447.69 610 L 447.69 610 L 466.92 610 L 466.92 519.74 L 486.15 519.74 L 486.15 421.03 L 505.38 421.03 L 505.38 412.56 L 524.62 412.56 L 524.62 412.56 L 543.85 412.56 L 543.85 412.56 L 563.08 412.56 L 563.08 412.56 L 582.31 412.56 L 582.31 412.56 L 601.54 412.56 L 601.54 412.56 L 620.77 412.56 L 620.77 412.56 L 640 412.56 L 640 412.56" fill="none" stroke="#E69F00" stroke-width="1.5" stroke-dasharray="2,3"/>
+<path d="M 390 610 L 390 610 L 390 607.18 L 409.23 607.18 L 409.23 601.54 L 428.46 601.54 L 428.46 550.77 L 447.69 550.77 L 447.69 505.64 L 466.92 505.64 L 466.92 466.15 L 486.15 466.15 L 486.15 421.03 L 505.38 421.03 L 505.38 412.56 L 524.62 412.56 L 524.62 412.56 L 543.85 412.56 L 543.85 412.56 L 563.08 412.56 L 563.08 412.56 L 582.31 412.56 L 582.31 412.56 L 601.54 412.56 L 601.54 412.56 L 620.77 412.56 L 620.77 412.56 L 640 412.56 L 640 412.56" fill="none" stroke="#CC79A7" stroke-width="1.5" stroke-dasharray="8,3,2,3"/>
+<rect x="393" y="393" width="118" height="60" fill="#ffffff" stroke="#cccccc" stroke-width="0.6" rx="2"/>
+<line x1="396" y1="399" x2="412" y2="399" stroke="#7f7f7f" stroke-width="1.8"/>
+<text x="416" y="402" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RTN (mean 1.000)</text>
+<line x1="396" y1="410" x2="412" y2="410" stroke="#0072B2" stroke-width="1.8"/>
+<text x="416" y="413" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">FROB (mean 0.599)</text>
+<line x1="396" y1="421" x2="412" y2="421" stroke="#009E73" stroke-width="1.8" stroke-dasharray="6,3"/>
+<text x="416" y="424" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">RAW (mean 0.576)</text>
+<line x1="396" y1="432" x2="412" y2="432" stroke="#E69F00" stroke-width="1.8" stroke-dasharray="2,3"/>
+<text x="416" y="435" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">GAIN (mean 0.579)</text>
+<line x1="396" y1="443" x2="412" y2="443" stroke="#CC79A7" stroke-width="1.8" stroke-dasharray="8,3,2,3"/>
+<text x="416" y="446" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">ACT (mean 0.521)</text>
+<text x="90" y="656" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9" fill="#6b6b6b" text-anchor="start" font-weight="normal" font-style="normal">Extended: I ACT selects the new floor in 1 block(s) at alpha=0.35; the coincident legacy rules separate.</text>
+<text x="700" y="48" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Held-out KL of assembled 2-bit matrices</text>
+<text x="700" y="62" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9" fill="#6b6b6b" text-anchor="start" font-weight="normal" font-style="normal">circle = legacy 2L, triangle = extended 2X</text>
+<rect x="700" y="70" width="250" height="560" fill="none" stroke="#1a1a1a" stroke-width="1" rx="0"/>
+<line x1="700" y1="630" x2="700" y2="634" stroke="#1a1a1a" stroke-width="1"/>
+<text x="700" y="645" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.1</text>
+<line x1="700" y1="70" x2="700" y2="630" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="789.05" y1="630" x2="789.05" y2="634" stroke="#1a1a1a" stroke-width="1"/>
+<text x="789.05" y="645" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.2</text>
+<line x1="789.05" y1="70" x2="789.05" y2="630" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="841.14" y1="630" x2="841.14" y2="634" stroke="#1a1a1a" stroke-width="1"/>
+<text x="841.14" y="645" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.3</text>
+<line x1="841.14" y1="70" x2="841.14" y2="630" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="906.77" y1="630" x2="906.77" y2="634" stroke="#1a1a1a" stroke-width="1"/>
+<text x="906.77" y="645" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.5</text>
+<line x1="906.77" y1="70" x2="906.77" y2="630" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="950" y1="630" x2="950" y2="634" stroke="#1a1a1a" stroke-width="1"/>
+<text x="950" y="645" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">0.7</text>
+<line x1="950" y1="70" x2="950" y2="630" stroke="#d9d9d9" stroke-width="0.7"/>
+<text x="825" y="660" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">prose KL (nats, log scale)</text>
+<text x="692" y="129.5" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">RTN</text>
+<line x1="700" y1="126" x2="950" y2="126" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="933.92" y1="126" x2="933.92" y2="126" stroke="#0072B2" stroke-width="1"/>
+<circle cx="933.92" cy="126" r="4.5" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polygon points="933.92,120.25 928.42,130.25 939.42,130.25" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="937.72" y1="126" x2="937.72" y2="126" stroke="#D55E00" stroke-width="1"/>
+<circle cx="937.72" cy="126" r="4.5" fill="#D55E00" stroke="none" stroke-width="1"/>
+<polygon points="937.72,120.25 932.22,130.25 943.22,130.25" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="692" y="241.5" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">FROB</text>
+<line x1="700" y1="238" x2="950" y2="238" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="754.09" y1="238" x2="730.61" y2="238" stroke="#0072B2" stroke-width="1"/>
+<circle cx="754.09" cy="238" r="4.5" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polygon points="730.61,232.25 725.11,242.25 736.11,242.25" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="751.94" y1="238" x2="742.64" y2="238" stroke="#D55E00" stroke-width="1"/>
+<circle cx="751.94" cy="238" r="4.5" fill="#D55E00" stroke="none" stroke-width="1"/>
+<polygon points="742.64,232.25 737.14,242.25 748.14,242.25" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="692" y="353.5" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">RAW</text>
+<line x1="700" y1="350" x2="950" y2="350" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="754.09" y1="350" x2="732.36" y2="350" stroke="#0072B2" stroke-width="1"/>
+<circle cx="754.09" cy="350" r="4.5" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polygon points="732.36,344.25 726.86,354.25 737.86,354.25" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="751.94" y1="350" x2="729.03" y2="350" stroke="#D55E00" stroke-width="1"/>
+<circle cx="751.94" cy="350" r="4.5" fill="#D55E00" stroke="none" stroke-width="1"/>
+<polygon points="729.03,344.25 723.53,354.25 734.53,354.25" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="692" y="465.5" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">GAIN</text>
+<line x1="700" y1="462" x2="950" y2="462" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="754.09" y1="462" x2="743.1" y2="462" stroke="#0072B2" stroke-width="1"/>
+<circle cx="754.09" cy="462" r="4.5" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polygon points="743.1,456.25 737.6,466.25 748.6,466.25" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="751.94" y1="462" x2="749.61" y2="462" stroke="#D55E00" stroke-width="1"/>
+<circle cx="751.94" cy="462" r="4.5" fill="#D55E00" stroke="none" stroke-width="1"/>
+<polygon points="749.61,456.25 744.11,466.25 755.11,466.25" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="692" y="577.5" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="9.5" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">ACT</text>
+<line x1="700" y1="574" x2="950" y2="574" stroke="#d9d9d9" stroke-width="0.7"/>
+<line x1="749.63" y1="574" x2="765.98" y2="574" stroke="#0072B2" stroke-width="1"/>
+<circle cx="749.63" cy="574" r="4.5" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polygon points="765.98,568.25 760.48,578.25 771.48,578.25" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="756.01" y1="574" x2="755.37" y2="574" stroke="#D55E00" stroke-width="1"/>
+<circle cx="756.01" cy="574" r="4.5" fill="#D55E00" stroke="none" stroke-width="1"/>
+<polygon points="755.37,568.25 749.87,578.25 760.87,578.25" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="946" y="230" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#0072B2" text-anchor="end" font-weight="normal" font-style="normal">B 2X min 0.126903 (FROB)</text>
+<text x="946" y="364" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#D55E00" text-anchor="end" font-weight="normal" font-style="normal">I 2X min 0.125357 (RAW)</text>
+<text x="946" y="590" font-family="Georgia,'DejaVu Serif','Liberation Serif',serif" font-size="8.5" fill="#CC79A7" text-anchor="end" font-weight="normal" font-style="normal">ACT shift 2L-&gt;2X: B +0.019972, I -0.000768</text>
+</svg>

@@ -4,7 +4,7 @@
 
 Compiles ``main.tex`` with pdflatex + bibtex (fixed SOURCE_DATE_EPOCH, so the
 PDF is reproducible), then converts the same source with pandoc into
-``docs/paper/index.html`` using ``scripts/paper_page_template.html``.
+``docs/paper/sleep-consolidation-resolvent/index.html`` using ``scripts/paper_page_template.html``.
 
 Numbering in the reader is taken from LaTeX's own ``main.aux`` and the
 bibliography from BibTeX's ``main.bbl``, so sections, tables, theorems and
@@ -13,7 +13,7 @@ citation numbers match the PDF exactly.
 Usage:
     python3 scripts/build_paper_site.py [--src DIR] [--out DIR]
 
-Also writes ``cover.jpg``, the first page at 720 px wide, for the home page.
+Also writes ``cover.jpg``, the first page at 720 px wide, for the papers index.
 
 Requires pdflatex, bibtex, pdfinfo, pdftoppm and pandoc (3.1 or later) on PATH.
 """
@@ -32,9 +32,9 @@ import sys
 import tempfile
 
 REPO = Path(__file__).resolve().parent.parent
-SITE = "https://moissanite-labs.github.io/transverse-interp/"
+SITE = "https://moissanite-labs.github.io/interp/"
 ALPHAXIV = "https://www.alphaxiv.org/overview/2612.sleep-consolidation-woodbury-tikhonov-filteringv1"
-SOURCE_URL = "https://github.com/Moissanite-Labs/transverse-interp/tree/main/papers/sleep-consolidation-resolvent"
+SOURCE_URL = "https://github.com/Moissanite-Labs/interp/tree/main/papers/sleep-consolidation-resolvent"
 PDF_NAME = "sleep-consolidation-resolvent.pdf"
 THEOREM_KINDS = ("theorem", "proposition", "corollary", "definition", "remark")
 
@@ -320,7 +320,7 @@ def first_sentences(text: str, limit: int = 300) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src", type=Path, default=REPO / "papers" / "sleep-consolidation-resolvent")
-    ap.add_argument("--out", type=Path, default=REPO / "docs" / "paper")
+    ap.add_argument("--out", type=Path, default=REPO / "docs" / "paper" / "sleep-consolidation-resolvent")
     ap.add_argument("--template", type=Path, default=REPO / "scripts" / "paper_page_template.html")
     args = ap.parse_args()
 
