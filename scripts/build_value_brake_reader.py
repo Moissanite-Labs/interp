@@ -160,7 +160,7 @@ def convert(md: str) -> dict[str, str]:
     used: set[str] = set()
     il = lambda t: inline(t, key2num, used)
 
-    title = author = ""
+    title = author = note = ""
     abstract: list[str] = []
     body: list[str] = []
     toc: list[tuple[int, str, str, str]] = []
@@ -196,6 +196,11 @@ def convert(md: str) -> dict[str, str]:
             continue
         if title and not author and "·" in s and not body and not abstract:
             author = s
+            i += 1
+            continue
+        if author and not note and not body and not abstract and re.match(r"^\*[^*].*[^*]\*$", s):
+            # italic version note between the author line and the abstract; shown in the page header
+            note = il(s[1:-1])
             i += 1
             continue
         if s.startswith("## "):
@@ -310,7 +315,8 @@ def convert(md: str) -> dict[str, str]:
     close_to(1)
 
     need(bool(title) and bool(author) and bool(abstract), "title, author line or abstract missing")
-    need(n_tab > 0 and n_fig == 4, "expected tables and four figures")
+    n_fig_src = len(re.findall(r"^!\[Figure \d+: ", md, flags=re.M))
+    need(n_tab > 0 and n_fig > 0 and n_fig == n_fig_src, "expected tables and every source figure in the reader")
     unused = [k for k in key2num if k not in used]
 
     ref_items = ['          <li id="ref-%s"><span class="k">[%d]</span><span class="t">%s</span></li>' % (k, key2num[k], il(t)) for k, t in refs]
@@ -345,6 +351,7 @@ def convert(md: str) -> dict[str, str]:
         "AUTHOR": html.escape(aparts[0]),
         "AFFIL": html.escape(aparts[1]),
         "DATE": html.escape(aparts[2]),
+        "NOTE": '<p class="vnote">%s</p>' % note if note else "",
         "ABSTRACT": "\n        ".join(abstract),
         "BODY": "\n".join(body),
         "TOC": "\n".join(toc_h),

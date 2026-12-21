@@ -67,6 +67,7 @@ nav.top a:hover,nav.top a[aria-current]{color:var(--ink);background:rgba(148,174
 .head .subtitle{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.3vw,30px);line-height:1.3;color:var(--mute);margin:16px 0 0;max-width:46ch}
 .byline{margin-top:26px;font-size:16px;color:var(--mute)}
 .byline b{color:var(--ink);font-weight:600}
+.vnote{margin:10px 0 0;font-size:15px;font-style:italic;color:var(--mute);max-width:62ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid rgba(148,174,212,.22);background:rgba(148,174,212,.05);font-weight:500;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.2}
 .btn:hover{border-color:rgba(148,174,212,.4);background:rgba(148,174,212,.1);color:var(--ink)}
@@ -217,7 +218,7 @@ td{border-bottom:1px solid rgba(148,174,212,.07)}
       <a href="../../#ledger">Ledger</a>
       <a href="../../#proofs">Proofs</a>
       <a href="../" aria-current="page">Papers</a>
-      <a href="https://github.com/Moissanite-Labs/interp">GitHub</a>
+      <a href="{{SOURCE_URL}}">GitHub</a>
     </nav>
   </div>
   <div id="progress" aria-hidden="true"></div>
@@ -229,6 +230,7 @@ td{border-bottom:1px solid rgba(148,174,212,.07)}
     <div class="kicker"><span>Paper</span><span>{{DATE}}</span><span>{{PAGES}} pages</span><span>{{NREFS}} references</span></div>
     <h1>{{TITLE}}</h1>
     <p class="byline"><b>{{AUTHOR}}</b> · {{AFFIL}}</p>
+    {{NOTE}}
     <div class="cta">
       <a class="btn primary" href="{{PDF_NAME}}" download>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -266,11 +268,10 @@ td{border-bottom:1px solid rgba(148,174,212,.07)}
         This reader is generated from the paper's Markdown source, the same source the PDF is typeset from, so its sections, tables, figures, propositions and citation numbers match the PDF. The PDF is the version of record.
         <div class="cta">
           <a class="btn primary" href="{{PDF_NAME}}" download>Download PDF <small>{{PDF_SIZE}}</small></a>
-          <a class="btn" href="{{ALPHAXIV}}" rel="noopener">Read on alphaXiv</a>
           <a class="btn" href="../">All papers</a>
           <a class="btn" href="../../">Home</a>
         </div>
-        <p class="meta-line">PDF <code>{{PDF_SHA}}</code> · source <a href="{{SOURCE_URL}}" rel="noopener">papers/value-brake-bit-allocation</a></p>
+        <p class="meta-line">PDF <code>{{PDF_SHA}}</code> · source <code>papers/value-brake-bit-allocation</code></p>
       </div>
     </article>
   </div>

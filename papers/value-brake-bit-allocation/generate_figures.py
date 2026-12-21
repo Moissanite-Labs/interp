@@ -2,7 +2,7 @@
 """Deterministic vector figures for the Qwen2.5 Value-brake / bit-allocation paper.
 
 Pure Python stdlib. Reads only the archived JSON result files located one
-directory above this script (the campaign root) and emits four publication-grade
+directory above this script (the campaign root) and emits six publication-grade
 SVG figures into ./figures/. No matplotlib, no network, no randomness, no
 timestamps: byte-identical output across runs and interpreter modes.
 
@@ -37,6 +37,7 @@ W16 = load("w16a_results.json")
 W18 = load("w18a_results.json")
 W18C = load("w18a5c_results_complete.json")
 W17C = load(os.path.join("w17c_peel8_deep_theory", "analysis.json"))
+W19 = load("w18_s1s2_radial_kronecker_results.json")
 
 MODELS = ("B", "I")
 
@@ -57,6 +58,10 @@ def model16(m):
 def model18(m):
     need(m in W18.get("models", {}), "w18a model %s" % m)
     return W18["models"][m]
+
+def model19(m):
+    need(m in W19.get("models", {}), "w19 model %s" % m)
+    return W19["models"][m]
 
 def suite(m):
     need(m in W18C.get("models", {}), "w18a5c model %s" % m)
@@ -740,15 +745,186 @@ def fig_04():
         lx += 62
     return s.save("fig_04.svg")
 
+# ---------------------------------------------------------------- figure 5
+
+def fig_05():
+    s = SVG(980, 470)
+    s.text(20, 26, "Radial suppression and tangential dominance", size=15, weight="bold")
+
+    # left panel: log-scale radial/tangential KL ratio
+    lx, ly, lw, lh = 150, 70, 330, 250
+    s.text(lx, ly - 12, "Matched-norm radial vs tangential KL ratio", size=11.5, weight="bold")
+    s.rect(lx, ly, lw, lh, fill="none", stroke=INK, sw=1.0)
+    llo, lhi = -16.0, 0.0
+
+    def kx(v):
+        lv = math.log10(max(v, 1e-300))
+        lv = max(llo, min(lhi, lv))
+        return lx + (lv - llo) / (lhi - llo) * lw
+
+    for e in (-16, -14, -12, -10, -8, -6, -4, -2, 0):
+        xx = lx + (e - llo) / (lhi - llo) * lw
+        s.line(xx, ly, xx, ly + lh, stroke=GRID, sw=0.6)
+        s.line(xx, ly + lh, xx, ly + lh + 4, stroke=INK)
+        s.text(xx, ly + lh + 15, ("1e%d" % e) if e < 0 else "1", size=8, anchor="middle")
+    s.text(lx + lw / 2.0, ly + lh + 30, "Magnitude of KL ratio (log scale)", size=10, anchor="middle")
+
+    gx = lx + (math.log10(0.1) - llo) / (lhi - llo) * lw
+    s.line(gx, ly, gx, ly + lh, stroke="#CC0000", sw=1.4, dash="5,3")
+    s.text(gx - 4, ly + 12, "falsification gate 0.1", size=8.5, anchor="end", fill="#CC0000")
+
+    ypos = {"B": ly + lh * 0.32, "I": ly + lh * 0.62}
+    for m, col, kind in (("B", C_B, "circle"), ("I", C_I, "triangle")):
+        mm = model19(m)
+        need("h1" in mm and "h2" in mm, "w19 h1/h2 %s" % m)
+        pred = mm["h1"]["median_linearized_predicted_ratio"]
+        meas = abs(mm["h1"]["median_ratio_overall"])
+        need(pred > 0 and meas > 0, "positive ratios %s" % m)
+        yy = ypos[m]
+        s.text(lx - 8, yy + 4, "Model %s" % m, size=9.5, anchor="end", fill=col)
+        s.marker("square", kx(pred), yy, 5.0, fill=col)
+        s.marker(kind, kx(meas), yy, 6.0, fill=col)
+        s.line(kx(pred), yy, kx(meas), yy, stroke=col, sw=1.0)
+        s.text(kx(meas) + 8, yy + 4, "|median| %.2e" % meas, size=8, fill=col)
+    s.marker("square", lx + 10, ly + 14, 5.0, fill=INK)
+    s.text(lx + 20, ly + 18, "predicted (eps/rho^2)^2", size=8.5)
+    s.marker("circle", lx + 165, ly + 14, 5.5, fill=INK)
+    s.text(lx + 175, ly + 18, "measured |median| ratio (noise floor)", size=8.5)
+
+    # right panel: radial vs tangential error energy (100% stacked bars)
+    rx, ry, rw = 640, 70, 300
+    s.text(rx, ry - 12, "2-bit L27 down-projection error energy", size=11.5, weight="bold")
+    s.text(rx, ry + 4, "radial fraction of the true error at round-to-nearest", size=9, fill=MUTED)
+    bar_w = rw - 70
+    for i, m in enumerate(MODELS):
+        mm = model19(m)
+        frac = mm["h2"]["radial_energy_fraction_at_rtn"]
+        need(0.0 < frac < 0.25, "radial fraction < 0.25 %s" % m)
+        col = C_B if m == "B" else C_I
+        yy = ry + 40 + i * 80
+        s.text(rx - 8, yy + 22, "Model %s" % m, size=10, anchor="end", fill=col)
+        s.rect(rx, yy, bar_w, 34, fill="#d9d9d9", stroke=INK, sw=1.0)
+        s.rect(rx, yy, bar_w * (1.0 - frac), 34, fill=col, stroke="none")
+        s.rect(rx + bar_w * (1.0 - frac), yy, max(bar_w * frac, 1.5), 34, fill="#CC0000", stroke="none")
+        s.text(rx + bar_w / 2.0, yy + 22, "tangential %.2f%%" % (100.0 * (1.0 - frac)),
+               size=9.5, anchor="middle", fill="#ffffff")
+        s.text(rx + bar_w + 6, yy + 22, "radial %.2f%%" % (100.0 * frac), size=9, fill="#CC0000")
+    return s.save("fig_05_radial_vs_tangential.svg")
+
+# ---------------------------------------------------------------- figure 6
+
+OBJ_ORDER = ["RTN", "RAW", "ACT_DIAG", "KRON_SIGMA",
+             "SHUFFLED_SIGMA_0", "SHUFFLED_SIGMA_1", "SHUFFLED_SIGMA_2", "TANG_KRON"]
+OBJ_LABEL = {
+    "RTN": "RTN", "RAW": "RAW", "ACT_DIAG": "ACT_DIAG", "KRON_SIGMA": "KRON_SIGMA",
+    "SHUFFLED_SIGMA_0": "SHUFFLED 1", "SHUFFLED_SIGMA_1": "SHUFFLED 2",
+    "SHUFFLED_SIGMA_2": "SHUFFLED 3", "TANG_KRON": "TANG_KRON",
+}
+
+
+def fig06_kl(m, obj):
+    mm = model19(m)
+    if obj == "RTN":
+        return mm["reference_w18a5c"]["rtn_max_kl_nats"]
+    need(obj in mm["h3"]["objectives"], "h3 objective %s %s" % (m, obj))
+    return mm["h3"]["objectives"][obj]["test_kl_nats"]
+
+
+def fig06_arith(m, obj):
+    mm = model19(m)
+    if obj == "RTN":
+        return mm["h2"]["per_c"]["1.00"]["arithmetic_correct"]
+    need(obj in mm["h3"]["objectives"], "h3 objective %s %s" % (m, obj))
+    a = mm["h3"]["objectives"][obj]["arithmetic"]
+    need(a["n"] == 142, "arith n=142 %s %s" % (m, obj))
+    return a["correct"]
+
+
+def fig06_fp32_arith(m):
+    a = model19(m)["prose_fp32"]["arithmetic"]
+    need(a["n"] == 142, "fp32 arith n=142 %s" % m)
+    return a["correct"]
+
+
+def fig_06():
+    s = SVG(980, 560)
+    s.text(20, 26, "Coupled tangential-Kronecker benchmark (2-bit L27 down projection)",
+           size=15, weight="bold")
+
+    # left panel: held-out KL, log scale
+    lx, ly, lw, lh = 150, 70, 330, 400
+    s.text(lx, ly - 12, "Held-out prose KL (log scale)", size=11.5, weight="bold")
+    s.rect(lx, ly, lw, lh, fill="none", stroke=INK, sw=1.0)
+    llo, lhi = math.log10(0.1), math.log10(0.7)
+
+    def kx(v):
+        return lx + (math.log10(v) - llo) / (lhi - llo) * lw
+
+    for t in (0.1, 0.2, 0.3, 0.5, 0.7):
+        xx = kx(t)
+        s.line(xx, ly, xx, ly + lh, stroke=GRID, sw=0.6)
+        s.line(xx, ly + lh, xx, ly + lh + 4, stroke=INK)
+        s.text(xx, ly + lh + 15, "%g" % t, size=8, anchor="middle")
+    s.text(lx + lw / 2.0, ly + lh + 30, "prose KL (nats, log scale)", size=10, anchor="middle")
+    n = len(OBJ_ORDER)
+    for i, obj in enumerate(OBJ_ORDER):
+        yy = ly + (i + 0.5) * lh / n
+        s.text(lx - 8, yy + 3.5, OBJ_LABEL[obj], size=8.5, anchor="end")
+        s.line(lx, yy, lx + lw, yy, stroke=GRID, sw=0.5)
+        for m, col, kind in (("B", C_B, "circle"), ("I", C_I, "triangle")):
+            kl = fig06_kl(m, obj)
+            need(0.1 <= kl <= 0.7, "KL in range %s %s" % (m, obj))
+            xx = kx(kl)
+            off = -3 if m == "B" else 3
+            s.marker(kind, xx, yy + off, 4.5 if kind == "circle" else 5.0, fill=col)
+        if obj == "TANG_KRON":
+            s.text(lx + lw - 4, yy - 6, "lowest KL", size=8, anchor="end", fill=INK)
+
+    # right panel: arithmetic correct of 142
+    rx, ry, rw, rh = 640, 70, 300, 400
+    s.text(rx, ry - 12, "Exact arithmetic correct (of 142)", size=11.5, weight="bold")
+    s.rect(rx, ry, rw, rh, fill="none", stroke=INK, sw=1.0)
+    for t in (110, 120, 130, 140, 142):
+        xx = rx + (t - 110) / (142 - 110) * rw
+        s.line(xx, ry, xx, ry + rh, stroke=GRID, sw=0.6)
+        s.line(xx, ry + rh, xx, ry + rh + 4, stroke=INK)
+        s.text(xx, ry + rh + 15, str(t), size=8, anchor="middle")
+    s.text(rx + rw / 2.0, ry + rh + 30, "arithmetic correct (of 142)", size=10, anchor="middle")
+    ROWS = ["FP32"] + OBJ_ORDER
+    n2 = len(ROWS)
+    for i, obj in enumerate(ROWS):
+        yy = ry + (i + 0.5) * rh / n2
+        label = "FP32 (ref)" if obj == "FP32" else OBJ_LABEL[obj]
+        s.text(rx - 8, yy + 3.5, label, size=8.5, anchor="end")
+        s.line(rx, yy, rx + rw, yy, stroke=GRID, sw=0.5)
+        for m, col, kind in (("B", C_B, "circle"), ("I", C_I, "triangle")):
+            val = fig06_fp32_arith(m) if obj == "FP32" else fig06_arith(m, obj)
+            need(110 <= val <= 142, "arith in range %s %s" % (m, obj))
+            xx = rx + (val - 110) / (142 - 110) * rw
+            off = -3 if m == "B" else 3
+            s.marker(kind, xx, yy + off, 4.5 if kind == "circle" else 5.0, fill=col)
+        if obj == "TANG_KRON":
+            s.text(rx + rw - 4, yy - 6, "FP32 total", size=8, anchor="end", fill=INK)
+
+    ly2 = ry + rh + 50
+    s.marker("circle", 150, ly2, 5.5, fill=C_B)
+    s.text(160, ly2 + 4, "B (Base)", size=9.5)
+    s.marker("triangle", 250, ly2, 6.0, fill=C_I)
+    s.text(260, ly2 + 4, "I (Instruct)", size=9.5)
+    s.text(150, ly2 + 22,
+           "TANG_KRON matches FP32 correct counts (140/142 B, 141/142 I) and beats all three shuffled controls.",
+           size=9, fill=MUTED)
+    return s.save("fig_06_tang_kron_benchmark.svg")
+
 # ---------------------------------------------------------------- main
 
 def main():
     results = []
-    for fn in (fig_01, fig_02, fig_03, fig_04):
+    for fn in (fig_01, fig_02, fig_03, fig_04, fig_05, fig_06):
         path, digest = fn()
         results.append((os.path.basename(path), digest))
         sys.stdout.write("%s  %s\n" % (digest, os.path.basename(path)))
-    need(len(results) == 4, "four figures")
+    need(len(results) == 6, "six figures")
     return 0
 
 if __name__ == "__main__":
