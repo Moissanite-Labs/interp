@@ -1,0 +1,437 @@
+'I2.low_zero' does not depend on any axioms
+'I2.low_congr' depends on axioms: [propext, Quot.sound]
+'I2.low_lin' depends on axioms: [propext, Quot.sound]
+'I2.low_mono' depends on axioms: [propext, Quot.sound]
+'I2.low_true' depends on axioms: [propext, Quot.sound]
+'I2.low_neg' depends on axioms: [propext, Quot.sound]
+'I2.alt_congr' does not depend on any axioms
+'I2.alt_sub' depends on axioms: [propext, Quot.sound]
+'I2.alt_neg' depends on axioms: [propext, Quot.sound]
+'I2.alt_low' depends on axioms: [propext, Quot.sound]
+'I2.v_zero' depends on axioms: [propext, Quot.sound]
+'I2.v_congr' depends on axioms: [propext]
+'I2.violators' depends on axioms: [propext, Quot.sound]
+'I2.low_const' depends on axioms: [propext, Quot.sound]
+'I2.low_one_mul' depends on axioms: [propext, Quot.sound]
+'I2.low_two_mul' depends on axioms: [propext, Quot.sound]
+'I2.literal' depends on axioms: [propext, Quot.sound]
+'I2.sm_cons' does not depend on any axioms
+'I2.side_cons' depends on axioms: [propext, Quot.sound]
+'I2.pos_cons' depends on axioms: [propext, Quot.sound]
+'I2.mem_side' depends on axioms: [propext, Quot.sound]
+'I2.sm_split' depends on axioms: [propext, Quot.sound]
+'I2.pos_split' depends on axioms: [propext, Quot.sound]
+'I2.good_side' depends on axioms: [propext, Quot.sound]
+'I2.side_comm' depends on axioms: [propext, Quot.sound]
+'I2.ann_sum' does not depend on any axioms
+'I2.ann_pred' does not depend on any axioms
+'I2.two_sides' depends on axioms: [propext, Quot.sound]
+'I2.pos_of_zero' depends on axioms: [propext, Quot.sound]
+'I2.one_sided' depends on axioms: [propext, Quot.sound]
+'I2.fib_side' depends on axioms: [propext, Quot.sound]
+'I2.good_fib' depends on axioms: [propext, Quot.sound]
+'I2.mem_fib' depends on axioms: [propext, Quot.sound]
+'I2.tw_split' depends on axioms: [propext, Quot.sound]
+'I2.tw_low' depends on axioms: [propext, Quot.sound]
+'I2.pivots' depends on axioms: [propext, Quot.sound]
+'I2.count_two' depends on axioms: [propext, Quot.sound]
+'I2.count_part' depends on axioms: [propext, Quot.sound]
+'I2.chi_sq' depends on axioms: [propext, Quot.sound]
+'I2.ind_sm' depends on axioms: [propext, Quot.sound]
+'I2.fibre_signs' depends on axioms: [propext, Quot.sound]
+'I2.v_pow' depends on axioms: [propext, Quot.sound]
+'I2.nil_or' does not depend on any axioms
+'I2.nil_of' does not depend on any axioms
+'I2.ones_side' depends on axioms: [propext, Quot.sound]
+'I2.ann_iff_monomials' depends on axioms: [propext, Quot.sound]
+'I2.gap' depends on axioms: [propext, Quot.sound]
+'I2.fib_count' depends on axioms: [propext, Quot.sound]
+'I2.mem_own_fib' depends on axioms: [propext, Quot.sound]
+'I2.gap_shape' depends on axioms: [propext, Quot.sound]
+'I2.sm_append' depends on axioms: [propext]
+'I2.side_append' depends on axioms: [propext]
+'I2.pos_append' depends on axioms: [propext]
+'I2.sm_lft' depends on axioms: [propext]
+'I2.side_lft_same' depends on axioms: [propext, Quot.sound]
+'I2.side_lft_opp' depends on axioms: [propext, Quot.sound]
+'I2.side_lft_ne' depends on axioms: [propext, Quot.sound]
+'I2.ann_nil' does not depend on any axioms
+'I2.ann_lft' depends on axioms: [propext, Quot.sound]
+'I2.ann_dbl' depends on axioms: [propext, Quot.sound]
+'I2.pos_lft_one' depends on axioms: [propext, Quot.sound]
+'I2.neg_cons' depends on axioms: [propext, Quot.sound]
+'I2.pos_lft_neg' depends on axioms: [propext, Quot.sound]
+'I2.neg_lft_one' depends on axioms: [propext, Quot.sound]
+'I2.neg_lft_neg' depends on axioms: [propext, Quot.sound]
+'I2.sep_lft' depends on axioms: [propext, Quot.sound]
+'I2.sep_dbl' depends on axioms: [propext, Quot.sound]
+'I2.sep_base' depends on axioms: [propext, Quot.sound]
+'I2.base_high' depends on axioms: [propext, Quot.sound]
+'I2.side_all' depends on axioms: [propext, Quot.sound]
+'I2.ann_low' depends on axioms: [propext, Quot.sound]
+'I2.base_ann' depends on axioms: [propext, Quot.sound]
+'I2.sharp' depends on axioms: [propext, Quot.sound]
+'I2.sharp_good' depends on axioms: [propext, Quot.sound]
+'I2.v_af' depends on axioms: [propext]
+'I2.low_af' depends on axioms: [propext, Quot.sound]
+'I2.VL_perm' depends on axioms: [propext, Quot.sound]
+'I2.NZ_perm' depends on axioms: [propext, Quot.sound]
+'I2.VL_both' depends on axioms: [propext, Quot.sound]
+'I2.VL_zero' depends on axioms: [propext, Quot.sound]
+'I2.NZ_zeros' depends on axioms: [propext, Quot.sound]
+'I2.act_cons' does not depend on any axioms
+'I2.act_ne' depends on axioms: [propext]
+'I2.act_perm' depends on axioms: [propext, Quot.sound]
+'I2.flip_pos' depends on axioms: [propext, Quot.sound]
+'I2.pair_ind' depends on axioms: [propext, Quot.sound]
+'I2.six_false' depends on axioms: [propext, Quot.sound]
+'I2.six_true' depends on axioms: [propext, Quot.sound]
+'I2.VL_six' depends on axioms: [propext, Quot.sound]
+'I2.VL_active' depends on axioms: [propext, Quot.sound]
+'I2.NZ_unequal' depends on axioms: [propext, Quot.sound]
+'I2.NZ_equal' depends on axioms: [propext, Quot.sound]
+'I2.NZ_const5' depends on axioms: [propext, Quot.sound]
+'I2.NZ_const4' depends on axioms: [propext, Quot.sound]
+'I2.NZ_const3' depends on axioms: [propext, Quot.sound]
+'I2.lt_of_mul_lt' does not depend on any axioms
+'I2.NZ_five' depends on axioms: [propext, Quot.sound]
+'I2.NZ_active' depends on axioms: [propext, Quot.sound]
+'I2.lit_01' does not depend on any axioms
+'I2.lit_not' does not depend on any axioms
+'I2.evs_shift' does not depend on any axioms
+'I2.af_evs' depends on axioms: [propext, Quot.sound]
+'I2.lit_coef' depends on axioms: [propext, Quot.sound]
+'I2.NZ_norm' depends on axioms: [propext, Quot.sound]
+'I2.af_shift' depends on axioms: [propext, Quot.sound]
+'I2.shape' depends on axioms: [propext, Quot.sound]
+'I2.low_fun_const' depends on axioms: [propext]
+'I2.low_up' depends on axioms: [propext, Quot.sound]
+'I2.low_aff_mul' depends on axioms: [propext, Quot.sound]
+'I2.low_lit' depends on axioms: [propext, Quot.sound]
+'I2.low_sub' depends on axioms: [propext, Quot.sound]
+'I2.low_one_sub' depends on axioms: [propext, Quot.sound]
+'I2.co_upd_same' does not depend on any axioms
+'I2.co_upd_ne' does not depend on any axioms
+'I2.cube_ext' does not depend on any axioms
+'I2.co_cp' does not depend on any axioms
+'I2.lit_cp' does not depend on any axioms
+'I2.lit_upd_same' does not depend on any axioms
+'I2.lit_upd_not' does not depend on any axioms
+'I2.lit_upd_ne' does not depend on any axioms
+'I2.para' depends on axioms: [propext, Quot.sound]
+'I2.tot_le' does not depend on any axioms
+'I2.tot_add' depends on axioms: [propext, Quot.sound]
+'I2.v_tot' depends on axioms: [propext, Quot.sound]
+'I2.pos_tot' depends on axioms: [propext, Quot.sound]
+'I2.v_units' depends on axioms: [propext, Quot.sound]
+'I2.cost_comp' depends on axioms: [propext, Quot.sound]
+'I2.cost_zero' depends on axioms: [propext, Quot.sound]
+'I2.low_cost' depends on axioms: [propext, Quot.sound]
+'I2.ind_zero' does not depend on any axioms
+'I2.outside' depends on axioms: [propext, Quot.sound]
+'I2.chi_mul_pos' does not depend on any axioms
+'I2.pos_of_mul' depends on axioms: [propext]
+'I2.mul_self_pos' depends on axioms: [propext]
+'I2.ind_scale' depends on axioms: [propext, Quot.sound]
+'I2.inside_two' depends on axioms: [propext, Quot.sound]
+'I2.lit_prod_nonneg' does not depend on any axioms
+'I2.cost_three' depends on axioms: [propext, Quot.sound]
+'I2.cost_three_cp' depends on axioms: [propext, Quot.sound]
+'I2.inside_pair' depends on axioms: [propext, Quot.sound]
+'I2.exc_low' depends on axioms: [propext, Quot.sound]
+'I2.exc3_point' depends on axioms: [propext, Quot.sound]
+'I2.exc2_point' depends on axioms: [propext, Quot.sound]
+'I2.cost_two' depends on axioms: [propext, Quot.sound]
+'I2.lit_one' does not depend on any axioms
+'I2.same_two' depends on axioms: [propext, Quot.sound]
+'I2.pick3' depends on axioms: [propext, Quot.sound]
+'I2.same_three' depends on axioms: [propext, Quot.sound]
+'I2.agree' depends on axioms: [propext, Quot.sound]
+'I2.ann_side_sub' depends on axioms: [propext, Quot.sound]
+'I2.side_empty' depends on axioms: [propext, Quot.sound]
+'I2.pos_side_le' depends on axioms: [propext, Quot.sound]
+'I2.sm_side_le' depends on axioms: [propext, Quot.sound]
+'I2.chi_tw' depends on axioms: [propext, Quot.sound]
+'I2.Small.good' does not depend on any axioms
+'I2.Small.ann' does not depend on any axioms
+'I2.Small.small' does not depend on any axioms
+'I2.Small.ne' does not depend on any axioms
+'I2.Small.mar' does not depend on any axioms
+'I2.Small.split' depends on axioms: [propext, Quot.sound]
+'I2.Small.low' depends on axioms: [propext, Quot.sound]
+'I2.Small.vc' depends on axioms: [propext, Quot.sound]
+'I2.Small.tots' depends on axioms: [propext, Quot.sound]
+'I2.Small.two' depends on axioms: [propext, Quot.sound]
+'I2.Small.cost' depends on axioms: [propext, Quot.sound]
+'I2.Small.sub_units' depends on axioms: [propext, Quot.sound]
+'I2.Small.hidden_const' depends on axioms: [propext, Quot.sound]
+'I2.Small.flat_coord' depends on axioms: [propext, Quot.sound]
+'I2.exc_base' depends on axioms: [propext, Quot.sound]
+'I2.duplicate' depends on axioms: [propext, Quot.sound]
+'I2.Small.twins' depends on axioms: [propext, Quot.sound]
+'I2.cube_search' does not depend on any axioms
+'I2.form_of_coords' depends on axioms: [propext, Quot.sound]
+'I2.tw_ext' depends on axioms: [propext, Quot.sound]
+'I2.negs_cons' depends on axioms: [propext, Quot.sound]
+'I2.negs_split' depends on axioms: [propext, Quot.sound]
+'I2.negs_tot' depends on axioms: [propext, Quot.sound]
+'I2.Form.counts' depends on axioms: [propext, Quot.sound]
+'I2.V_both_le' depends on axioms: [propext, Quot.sound]
+'I2.second_gap' depends on axioms: [propext, Quot.sound]
+'I2.dot_cons' does not depend on any axioms
+'I2.dot_append' depends on axioms: [propext]
+'I2.dot_congr' does not depend on any axioms
+'I2.dot_split' depends on axioms: [propext, Quot.sound]
+'I2.dot_side' depends on axioms: [propext, Quot.sound]
+'I2.sm_ones' depends on axioms: [propext, Quot.sound]
+'I2.ann_iff_dot' depends on axioms: [propext, Quot.sound]
+'I2.dot_alt' depends on axioms: [propext, Quot.sound]
+'I2.form_mon' depends on axioms: [propext, Quot.sound]
+'I2.form_ann' depends on axioms: [propext, Quot.sound]
+'I2.row1_ann' depends on axioms: [propext, Quot.sound]
+'I2.low_scale' depends on axioms: [propext, Quot.sound]
+'I2.low_plus' depends on axioms: [propext, Quot.sound]
+'I2.low_minus' depends on axioms: [propext, Quot.sound]
+'I2.row2_ann' depends on axioms: [propext, Quot.sound]
+'I2.row3_ann' depends on axioms: [propext, Quot.sound]
+'I2.slope' depends on axioms: [propext, Quot.sound]
+'I2.upd_self' does not depend on any axioms
+'I2.step_one' depends on axioms: [propext, Quot.sound]
+'I2.lit_setT' depends on axioms: [propext]
+'I2.f_setT' depends on axioms: [propext, Quot.sound]
+'I2.sum_upd' does not depend on any axioms
+'I2.sum_setT' depends on axioms: [propext]
+'I2.rigid_const' depends on axioms: [propext, Quot.sound]
+'I2.layer_eqs' depends on axioms: [propext, Quot.sound]
+'I2.rigid3' depends on axioms: [propext, Quot.sound]
+'I2.rigid4' depends on axioms: [propext, Quot.sound]
+'I2.rigid5' depends on axioms: [propext, Quot.sound]
+'I2.mem_allc' depends on axioms: [propext, Quot.sound]
+'I2.allc_length' depends on axioms: [propext, Quot.sound]
+'I2.allc_apart' depends on axioms: [propext, Quot.sound]
+'I2.supp_cons' does not depend on any axioms
+'I2.mem_supp' depends on axioms: [propext]
+'I2.dot_supp' depends on axioms: [propext]
+'I2.pos_supp' depends on axioms: [propext, Quot.sound]
+'I2.ann_supp' depends on axioms: [propext, Quot.sound]
+'I2.cube_dot' depends on axioms: [propext, Quot.sound]
+'I2.cube_mon' depends on axioms: [propext, Quot.sound]
+'I2.cubeArr_ann' depends on axioms: [propext, Quot.sound]
+'I2.cubeArr_good' depends on axioms: [propext, Quot.sound]
+'I2.mem_cubeArr' depends on axioms: [propext, Quot.sound]
+'I2.count_map' depends on axioms: [propext, Quot.sound]
+'I2.cubeArr_counts' depends on axioms: [propext, Quot.sound]
+'I2.layer_low' depends on axioms: [propext, Quot.sound]
+'I2.layer_counts' depends on axioms: [propext, Quot.sound]
+'I2.endpoint' depends on axioms: [propext, Quot.sound]
+'I2.circuits_exist' depends on axioms: [propext, Quot.sound]
+'I2.af_ones_mod' depends on axioms: [propext, Quot.sound]
+'I2.full_eq' depends on axioms: [propext]
+'I2.shared_positive' depends on axioms: [propext, Quot.sound]
+'I2.shared_rays' depends on axioms: [propext, Quot.sound]
+'I2.shared_sizes' depends on axioms: [propext, Quot.sound]
+'I2.order_one_break' depends on axioms: [propext, Quot.sound]
+'I2.classify' depends on axioms: [propext, Quot.sound]
+'I2.listed_ann' depends on axioms: [propext, Quot.sound]
+'I2.listed_rigid' depends on axioms: [propext, Quot.sound]
+'I2.mem_arrOn' depends on axioms: [propext, Quot.sound]
+'I2.arrOn_good' depends on axioms: [propext, Quot.sound]
+'I2.dot_arrOn' depends on axioms: [propext]
+'I2.sum_lin' depends on axioms: [propext, Quot.sound]
+'I2.arrOn_lin' depends on axioms: [propext, Quot.sound]
+'I2.support_circuit' depends on axioms: [propext, Quot.sound]
+'I2.pos_le_wins' depends on axioms: [propext, Quot.sound]
+'I2.single_ray' depends on axioms: [propext, Quot.sound]
+'I2.sub_length' depends on axioms: [propext, Quot.sound]
+'I2.points_apart' depends on axioms: [propext, Quot.sound]
+'I2.pos_le_of_in' depends on axioms: [propext, Quot.sound]
+'I2.cap_ge' depends on axioms: [propext, Quot.sound]
+'I2.neg_arr' depends on axioms: [propext, Quot.sound]
+'I2.pos_negs_length' depends on axioms: [propext, Quot.sound]
+'I2.small_nonface' depends on axioms: [propext, Quot.sound]
+'I2.dot_add' depends on axioms: [propext, Quot.sound]
+'I2.dot_scale' depends on axioms: [propext]
+'I2.dot_poly' depends on axioms: [propext, Quot.sound]
+'I2.face_no_array' depends on axioms: [propext, Quot.sound]
+'I2.mon_enc' does not depend on any axioms
+'I2.dot_enc' depends on axioms: [propext]
+'I2.cann_iff' depends on axioms: [propext, Quot.sound]
+'I2.enc_good' depends on axioms: [propext, Quot.sound]
+'I2.enc_pos' depends on axioms: [propext, Quot.sound]
+'I2.categorical' depends on axioms: [propext, Quot.sound]
+'I2.two_levels' depends on axioms: [propext, Quot.sound]
+'I2.sumN_congr' does not depend on any axioms
+'I2.sumN_lin' depends on axioms: [propext, Quot.sound]
+'I2.sumN_neg' depends on axioms: [propext, Quot.sound]
+'I2.list_neg' depends on axioms: [propext, Quot.sound]
+'I2.sum_swap' depends on axioms: [propext, Quot.sound]
+'I2.search' depends on axioms: [propext, Quot.sound]
+'I2.RaySys.disj' does not depend on any axioms
+'I2.RaySys.inside' does not depend on any axioms
+'I2.RaySys.outside' does not depend on any axioms
+'I2.RaySys.mass' does not depend on any axioms
+'I2.Sol.nn' does not depend on any axioms
+'I2.Sol.ray' does not depend on any axioms
+'I2.Sol.zero' does not depend on any axioms
+'I2.edgeB_iff' depends on axioms: [propext, Quot.sound]
+'I2.RaySys.win' depends on axioms: [propext, Quot.sound]
+'I2.RaySys.others' depends on axioms: [propext, Quot.sound]
+'I2.pos_factor' depends on axioms: [propext, Quot.sound]
+'I2.Sol.no_leak' depends on axioms: [propext, Quot.sound]
+'I2.Sol.closed' depends on axioms: [propext, Quot.sound]
+'I2.Sol.restrict' depends on axioms: [propext, Quot.sound]
+'I2.Sol.no_inflow' depends on axioms: [propext, Quot.sound]
+'I2.unmarked_set' depends on axioms: [propext, Quot.sound]
+'I2.closure' depends on axioms: [propext, Quot.sound]
+'I2.Comp.closed' does not depend on any axioms
+'I2.Comp.strong' does not depend on any axioms
+'I2.Comp.some' does not depend on any axioms
+'I2.Comp.sol' does not depend on any axioms
+'I2.reach_mono' does not depend on any axioms
+'I2.reach_trans' does not depend on any axioms
+'I2.reach_in' does not depend on any axioms
+'I2.component' depends on axioms: [propext, Quot.sound]
+'I2.complement' depends on axioms: [propext, Quot.sound]
+'I2.comp_eq' does not depend on any axioms
+'I2.le_of_mul_le' depends on axioms: [propext, Quot.sound]
+'I2.comp_unique' depends on axioms: [propext, Quot.sound]
+'I2.comp_unit' depends on axioms: [propext, Quot.sound]
+'I2.coreB_iff' depends on axioms: [propext, Quot.sound]
+'I2.cores_disjoint' depends on axioms: [propext, Quot.sound]
+'I2.core_some' depends on axioms: [propext, Quot.sound]
+'I2.hit_cost' depends on axioms: [propext, Quot.sound]
+'I2.Cert.ann' does not depend on any axioms
+'I2.Cert.sign' does not depend on any axioms
+'I2.Cert.zero' does not depend on any axioms
+'I2.Cert.some' does not depend on any axioms
+'I2.cert_blocks' depends on axioms: [propext, Quot.sound]
+'I2.Rays.ann' does not depend on any axioms
+'I2.Rays.sign' does not depend on any axioms
+'I2.Rays.full' does not depend on any axioms
+'I2.Rays.sys' depends on axioms: [propext, Quot.sound]
+'I2.zero_or' depends on axioms: [propext]
+'I2.cert_sol' depends on axioms: [propext, Quot.sound]
+'I2.ann_scale' depends on axioms: [propext, Quot.sound]
+'I2.comp_cert' depends on axioms: [propext, Quot.sound]
+'I2.recognition' depends on axioms: [propext, Quot.sound]
+'I2.core_obstructs' depends on axioms: [propext, Quot.sound]
+'I2.errors_hit' depends on axioms: [propext, Quot.sound]
+'I2.repair_lower' depends on axioms: [propext, Quot.sound]
+'I2.sum_ones' depends on axioms: [propext, Quot.sound]
+'I2.repair_count' depends on axioms: [propext, Quot.sound]
+'I2.relabel_count' depends on axioms: [propext, Quot.sound]
+'I2.sum_filter' depends on axioms: [propext]
+'I2.ann_filter' depends on axioms: [propext, Quot.sound]
+'I2.deletion' depends on axioms: [propext, Quot.sound]
+'I2.sgn_cases' depends on axioms: [propext, Quot.sound]
+'I2.unit_ray' depends on axioms: [propext, Quot.sound]
+'I2.sumN_le' depends on axioms: [propext, Quot.sound]
+'I2.sumN_delta' depends on axioms: [propext, Quot.sound]
+'I2.partition_iff' depends on axioms: [propext, Quot.sound]
+'I2.partition_tiles' depends on axioms: [propext, Quot.sound]
+'I2.mon_append' depends on axioms: [propext]
+'I2.ev_cons' does not depend on any axioms
+'I2.ev_append' depends on axioms: [propext]
+'I2.ev_pmul' depends on axioms: [propext]
+'I2.mem_pmul' depends on axioms: [propext, Quot.sound]
+'I2.mon_agree' does not depend on any axioms
+'I2.stp_eq' depends on axioms: [propext, Quot.sound]
+'I2.mem_arrF' depends on axioms: [propext, Quot.sound]
+'I2.pnt_low' depends on axioms: [propext, Quot.sound]
+'I2.pnt_high' depends on axioms: [propext, Quot.sound]
+'I2.dot_stp' depends on axioms: [propext]
+'I2.dot_null' depends on axioms: [propext]
+'I2.dotF_lin' depends on axioms: [propext, Quot.sound]
+'I2.mon_set1' does not depend on any axioms
+'I2.mon_off' depends on axioms: [propext]
+'I2.ann_down' depends on axioms: [propext, Quot.sound]
+'I2.rank_full' depends on axioms: [propext, Quot.sound]
+'I2.Base.all' does not depend on any axioms
+'I2.Base.b0' does not depend on any axioms
+'I2.Base.b1' does not depend on any axioms
+'I2.Base.b2' does not depend on any axioms
+'I2.Base.b3' does not depend on any axioms
+'I2.complete' depends on axioms: [propext, Quot.sound]
+'I2.Obst.ann' depends on axioms: [propext]
+'I2.Obst.sign' depends on axioms: [propext]
+'I2.Obst.some' depends on axioms: [propext]
+'I2.chi_cz' does not depend on any axioms
+'I2.packing_one' depends on axioms: [propext, Quot.sound]
+'I2.arrF_neg' depends on axioms: [propext]
+'I2.sq_ann' depends on axioms: [propext, Quot.sound]
+'I2.sq_obst' depends on axioms: [propext, Quot.sound]
+'I2.sq_meet' depends on axioms: [propext]
+'I2.sum_nonpos' depends on axioms: [propext, Quot.sound]
+'I2.sq_error' depends on axioms: [propext, Quot.sound]
+'I2.bits_inj' depends on axioms: [propext]
+'I2.two_needed' depends on axioms: [propext, Quot.sound]
+'I2.ev_pnt_skip' depends on axioms: [propext, Quot.sound]
+'I2.vars_pmul' depends on axioms: [propext, Quot.sound]
+'I2.vars_two' depends on axioms: [propext, Quot.sound]
+'I2.vars_chiP' depends on axioms: [propext, Quot.sound]
+'I2.vars_diffP' depends on axioms: [propext, Quot.sound]
+'I2.ev_two' depends on axioms: [propext]
+'I2.ev_chiP' depends on axioms: [propext, Quot.sound]
+'I2.ev_diffP' depends on axioms: [propext, Quot.sound]
+'I2.len_chiP' depends on axioms: [propext, Quot.sound]
+'I2.len_diffP' depends on axioms: [propext, Quot.sound]
+'I2.best_order' depends on axioms: [propext, Quot.sound]
+'I2.cnt_eq' depends on axioms: [propext]
+'I2.cnt_congr' depends on axioms: [propext]
+'I2.cnt_corner' does not depend on any axioms
+'I2.chi_corner' does not depend on any axioms
+'I2.two_enough' depends on axioms: [propext, Quot.sound]
+'I2.two_label' depends on axioms: [propext, Quot.sound]
+'I2.table_size' depends on axioms: [propext, Quot.sound]
+'I2.wins_total' depends on axioms: [propext, Quot.sound]
+'I2.token_law' depends on axioms: [propext, Quot.sound]
+'I2.cube_size' depends on axioms: [propext, Quot.sound]
+'I2.gray_lo' does not depend on any axioms
+'I2.gray_hi' does not depend on any axioms
+'I2.idx_lt' depends on axioms: [propext, Quot.sound]
+'I2.gray_idx' depends on axioms: [propext, Quot.sound]
+'I2.idx_gray' depends on axioms: [propext, Quot.sound]
+'I2.Flip.symm' does not depend on any axioms
+'I2.flip_head' does not depend on any axioms
+'I2.flip_tail' does not depend on any axioms
+'I2.gray_step' depends on axioms: [propext, Quot.sound]
+'I2.nxt_lt' does not depend on any axioms
+'I2.prv_lt' depends on axioms: [propext, Quot.sound]
+'I2.prv_nxt' depends on axioms: [propext, Quot.sound]
+'I2.nxt_prv' depends on axioms: [propext, Quot.sound]
+'I2.prv_ne' depends on axioms: [propext, Quot.sound]
+'I2.gray_cycle' depends on axioms: [propext, Quot.sound]
+'I2.gp_join' does not depend on any axioms
+'I2.wp_join' does not depend on any axioms
+'I2.join_eta' does not depend on any axioms
+'I2.low_fix' depends on axioms: [propext, Quot.sound]
+'I2.face' depends on axioms: [propext, Quot.sound]
+'I2.low_poly_sum' depends on axioms: [propext, Quot.sound]
+'I2.alt_pos' depends on axioms: [propext, Quot.sound]
+'I2.win_start' does not depend on any axioms
+'I2.gray_blocks' depends on axioms: [propext, Quot.sound]
+'I2.mon_shift' does not depend on any axioms
+'I2.ev_shift' does not depend on any axioms
+'I2.low_poly' depends on axioms: [propext, Quot.sound]
+'I2.low_top' depends on axioms: [propext, Quot.sound]
+'I2.low_of_alt' depends on axioms: [propext, Quot.sound]
+'I2.low_free' depends on axioms: [propext, Quot.sound]
+'I2.low_free.low_up_zero' depends on axioms: [propext, Quot.sound]
+'I2.low_free'' depends on axioms: [propext, Quot.sound]
+'I2.co_gp' does not depend on any axioms
+'I2.dist_low' depends on axioms: [propext, Quot.sound]
+'I2.far_low' depends on axioms: [propext, Quot.sound]
+'I2.dist_spec' depends on axioms: [propext, Quot.sound]
+'I2.far_spec' depends on axioms: [propext, Quot.sound]
+'I2.tsum_succ' depends on axioms: [propext, Quot.sound]
+'I2.tsum_lin' depends on axioms: [propext, Quot.sound]
+'I2.tsum_zero' depends on axioms: [propext, Quot.sound]
+'I2.tsum_one' depends on axioms: [propext, Quot.sound]
+'I2.tsum_spike' depends on axioms: [propext, Quot.sound]
+'I2.spike_val' does not depend on any axioms
+'I2.cube_bound' depends on axioms: [propext, Quot.sound]
+'I2.nat_bound' depends on axioms: [propext, Quot.sound]
+'I2.carry_total' depends on axioms: [propext, Quot.sound]
+'I2.edge_level' depends on axioms: [propext, Quot.sound]
+'I2.gray_restore' depends on axioms: [propext, Quot.sound]
+leanchecker_fresh_exit=0

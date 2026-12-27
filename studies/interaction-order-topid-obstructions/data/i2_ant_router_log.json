@@ -1,0 +1,7 @@
+{
+  "model_family": "claude-opus-5-6",
+  "route": "ROUTE_AMBER_FAIL_CLOSED",
+  "task_modified": false,
+  "task_sha256": "5ff3ef741e3822d201544493d403686074d4d269fc4b96001bdf57a8136da744",
+  "timestamp": "2026-12-27T09:44:38Z"
+}
