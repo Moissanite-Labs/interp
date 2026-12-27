@@ -1,0 +1,16 @@
+name = "topid_obstructions"
+version = "0.1.0"
+defaultTargets = ["TopIdObstructions"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "TopIdObstructions"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Check", "KernelAudit"]
+moreLeanArgs = ["-DwarningAsError=true"]

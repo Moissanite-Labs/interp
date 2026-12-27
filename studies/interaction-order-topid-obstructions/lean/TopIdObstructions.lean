@@ -1,0 +1,13 @@
+import TopIdObstructions.Cube
+import TopIdObstructions.Arrays
+import TopIdObstructions.FirstGap
+import TopIdObstructions.Affine
+import TopIdObstructions.Events
+import TopIdObstructions.SecondGap
+import TopIdObstructions.Circuits
+import TopIdObstructions.Explicit
+import TopIdObstructions.Rays
+import TopIdObstructions.Conservation
+import TopIdObstructions.Repair
+import TopIdObstructions.TwoLabel
+import TopIdObstructions.GrayCycle
